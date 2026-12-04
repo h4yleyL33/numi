@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#111111" stroke-width="1.4"/>
+    </marker>
+    <marker id="diamond" viewBox="0 0 12 10" refX="1" refY="5" markerWidth="9" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 6 1 L 11 5 L 6 9 z" fill="#111111"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #111111; }
+      .title { font-size: 16px; font-weight: 700; }
+      .h2 { font-size: 13px; font-weight: 700; }
+      .body { font-size: 11.5px; font-weight: 400; }
+      .small { font-size: 10.5px; font-weight: 400; }
+      .mono { font-family: Consolas, "Courier New", monospace; font-size: 10.5px; }
+      .box { fill: #FFFFFF; stroke: #111111; stroke-width: 1.4; }
+      .box-dash { fill: #FFFFFF; stroke: #111111; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .line { fill: none; stroke: #111111; stroke-width: 1.3; }
+      .line-dash { fill: none; stroke: #111111; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="960" height="250" fill="#FFFFFF"/>
+  <text x="480" y="28" text-anchor="middle" class="title">Alur Build, Verifikasi, dan Rilis Aplikasi Numi</text>
+
+  <rect x="28" y="84" width="158" height="76" rx="8" class="box"/>
+  <text x="107" y="111" text-anchor="middle" class="h2">1. Pengembangan</text>
+<text x="107" y="126" text-anchor="middle" class="body">Kode Flutter &amp;</text>
+<text x="107" y="141" text-anchor="middle" class="body">Aturan Firestore</text><line x1="186" y1="122" x2="214" y2="122" class="line" marker-end="url(#arrow)"/>
+  <rect x="214" y="84" width="158" height="76" rx="8" class="box"/>
+  <text x="293" y="111" text-anchor="middle" class="h2">2. Gerbang Uji</text>
+<text x="293" y="126" text-anchor="middle" class="body">analyze, 194+ tes,</text>
+<text x="293" y="141" text-anchor="middle" class="body">probe OS, rules</text><line x1="372" y1="122" x2="400" y2="122" class="line" marker-end="url(#arrow)"/>
+  <rect x="400" y="84" width="158" height="76" rx="8" class="box"/>
+  <text x="479" y="111" text-anchor="middle" class="h2">3. Build Artefak</text>
+<text x="479" y="126" text-anchor="middle" class="body">APK Release,</text>
+<text x="479" y="141" text-anchor="middle" class="body">Web &amp; SHA-256</text><line x1="558" y1="122" x2="586" y2="122" class="line" marker-end="url(#arrow)"/>
+  <rect x="586" y="84" width="158" height="76" rx="8" class="box"/>
+  <text x="665" y="111" text-anchor="middle" class="h2">4. Distribusi</text>
+<text x="665" y="126" text-anchor="middle" class="body">GitHub Releases</text>
+<text x="665" y="141" text-anchor="middle" class="body">(Ring 0 / QA)</text><line x1="744" y1="122" x2="772" y2="122" class="line" marker-end="url(#arrow)"/>
+  <rect x="772" y="84" width="158" height="76" rx="8" class="box"/>
+  <text x="851" y="111" text-anchor="middle" class="h2">5. Evaluasi</text>
+<text x="851" y="126" text-anchor="middle" class="body">Validasi Guru &amp;</text>
+<text x="851" y="141" text-anchor="middle" class="body">Pilot Ring 1</text><path d="M 304 160 L 304 196 L 107 196 L 107 160" class="line-dash" marker-end="url(#arrow)"/><text x="206" y="212" text-anchor="middle" class="small">[Gagal -> Perbaiki]</text><path d="M 851 160 L 851 196 L 479 196 L 479 160" class="line-dash" marker-end="url(#arrow)"/><text x="665" y="212" text-anchor="middle" class="small">[Temuan -> Rilis Korektif versionCode+1]</text></svg>

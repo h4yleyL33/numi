@@ -1,8 +1,15 @@
 # Implementasi 9 Latar Pulau Sisa, Polesan Intro Pulau, dan Verifikasi Akhir 4 Lapis (Termasuk Uji Visual Chrome)
 
 Type: task
-Status: open
+Status: resolved
 Blocked by: 03, 05
+
+## Answer
+
+Seluruh 9 latar Pulau sisa (`T02`–`T06`, `T08`–`T11`) dan polesan ringan `PanggungIntroPulau` (pil header kontras adaptif, kartu dialog `alpha 0.94`, transisi `fade + slide-up`) telah diimplementasikan dan diverifikasi pada 4 Desember 2026:
+- `flutter analyze --no-pub`: 0 issue.
+- `flutter test --no-pub`: 194/194 tes lulus (37 berkas uji termasuk 6 tes performa 60 fps dan 5 tes E2E & smoke 12 Pulau Portrait/Landscape).
+- Build Web & APK Release terverifikasi beserta tangkapan layar nyata seluruh layar utama.
 
 ## Question
 

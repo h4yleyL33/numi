@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="540" viewBox="0 0 980 540">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#111111" stroke-width="1.4"/>
+    </marker>
+    <marker id="diamond" viewBox="0 0 12 10" refX="1" refY="5" markerWidth="9" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 6 1 L 11 5 L 6 9 z" fill="#111111"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #111111; }
+      .title { font-size: 16px; font-weight: 700; }
+      .h2 { font-size: 13px; font-weight: 700; }
+      .body { font-size: 11.5px; font-weight: 400; }
+      .small { font-size: 10.5px; font-weight: 400; }
+      .mono { font-family: Consolas, "Courier New", monospace; font-size: 10.5px; }
+      .box { fill: #FFFFFF; stroke: #111111; stroke-width: 1.4; }
+      .box-dash { fill: #FFFFFF; stroke: #111111; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .line { fill: none; stroke: #111111; stroke-width: 1.3; }
+      .line-dash { fill: none; stroke: #111111; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="980" height="540" fill="#FFFFFF"/>
+  <text x="490" y="28" text-anchor="middle" class="title">Alur Navigasi Antarlayar Numi</text>
+
+  <rect x="30" y="68" width="130" height="44" rx="8" class="box"/>
+  <text x="95" y="94" text-anchor="middle" class="body">01a Login Google</text>
+  <rect x="195" y="68" width="145" height="44" rx="8" class="box"/>
+  <text x="267.5" y="94" text-anchor="middle" class="body">01b Pilih Profil</text>
+  <rect x="375" y="68" width="120" height="44" rx="8" class="box"/>
+  <text x="435" y="94" text-anchor="middle" class="body">01 Splash</text>
+  <rect x="530" y="68" width="175" height="44" rx="8" class="box"/>
+  <text x="617.5" y="86.5" text-anchor="middle" class="body">02-05 Cerita &amp; Profil</text>
+<text x="617.5" y="101.5" text-anchor="middle" class="body">(Konfirmasi Kelas 1-6)</text>
+  <rect x="740" y="68" width="200" height="44" rx="8" class="box"/>
+  <text x="840" y="86.5" text-anchor="middle" class="body">06-08 Tes Diagnostik</text>
+<text x="840" y="101.5" text-anchor="middle" class="body">(Intro, &lt;=12 Soal, Hasil)</text><line x1="160" y1="90" x2="195" y2="90" class="line" marker-end="url(#arrow)"/><line x1="340" y1="90" x2="375" y2="90" class="line" marker-end="url(#arrow)"/><line x1="495" y1="90" x2="530" y2="90" class="line" marker-end="url(#arrow)"/><line x1="705" y1="90" x2="740" y2="90" class="line" marker-end="url(#arrow)"/><rect x="355" y="176" width="270" height="54" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="2.4"/><text x="490" y="199" text-anchor="middle" class="h2">09 Peta Samudra Angka</text>
+<text x="490" y="215" text-anchor="middle" class="h2">(Hub Utama: MAIN, Pulau, Pil Atas)</text><path d="M 840 112 L 840 148 L 490 148 L 490 176" class="line" marker-end="url(#arrow)"/><path d="M 435 112 L 435 176" class="line-dash" marker-end="url(#arrow)"/><text x="342" y="152" class="small">[Sudah diagnostik]</text>
+  <rect x="685" y="180" width="180" height="44" rx="8" class="box-dash"/>
+  <text x="775" y="198.5" text-anchor="middle" class="body">10 Pesan Maskot</text>
+<text x="775" y="213.5" text-anchor="middle" class="body">(Overlay 7 dtk)</text><line x1="625" y1="202" x2="685" y2="202" class="line-dash" marker-end="url(#open-arrow)"/>
+  <rect x="65" y="180" width="205" height="44" rx="8" class="box-dash"/>
+  <text x="167.5" y="198.5" text-anchor="middle" class="body">Bar Ruang Wali</text>
+<text x="167.5" y="213.5" text-anchor="middle" class="body">(Gerbang Wali -&gt; 01b)</text><line x1="355" y1="202" x2="270" y2="202" class="line" marker-end="url(#arrow)"/><path d="M 167 180 L 167 132 L 267 132 L 267 112" class="line" marker-end="url(#arrow)"/>
+  <rect x="40" y="294" width="210" height="48" rx="8" class="box"/>
+  <text x="145" y="314.5" text-anchor="middle" class="body">11 Sheet Topik</text>
+<text x="145" y="329.5" text-anchor="middle" class="body">(Ketuk Pulau)</text>
+  <rect x="300" y="294" width="205" height="48" rx="8" class="box"/>
+  <text x="402.5" y="314.5" text-anchor="middle" class="body">11a Intro Pulau</text>
+<text x="402.5" y="329.5" text-anchor="middle" class="body">(2 ketukan, Lewati t=0)</text>
+  <rect x="555" y="294" width="175" height="48" rx="8" class="box"/>
+  <text x="642.5" y="314.5" text-anchor="middle" class="body">19 Progres Anak</text>
+<text x="642.5" y="329.5" text-anchor="middle" class="body">(Pil kiri-atas)</text>
+  <rect x="765" y="294" width="180" height="48" rx="8" class="box"/>
+  <text x="855" y="314.5" text-anchor="middle" class="body">19a Lemari Petualang</text>
+<text x="855" y="329.5" text-anchor="middle" class="body">(Pil kanan-atas)</text><path d="M 430 230 L 430 262 L 145 262 L 145 294" class="line" marker-end="url(#arrow)"/><path d="M 470 230 L 470 262 L 402 262 L 402 294" class="line" marker-end="url(#arrow)"/><path d="M 520 230 L 520 262 L 642 262 L 642 294" class="line" marker-end="url(#arrow)"/><path d="M 560 230 L 560 262 L 855 262 L 855 294" class="line" marker-end="url(#arrow)"/><line x1="250" y1="318" x2="300" y2="318" class="line" marker-end="url(#arrow)"/>
+  <rect x="40" y="412" width="235" height="54" rx="8" class="box"/>
+  <text x="157.5" y="435.5" text-anchor="middle" class="body">12-15 Lesson</text>
+<text x="157.5" y="450.5" text-anchor="middle" class="body">(Kenalan, 5 Soal + Feedback, Hasil)</text>
+  <rect x="310" y="412" width="235" height="54" rx="8" class="box"/>
+  <text x="427.5" y="435.5" text-anchor="middle" class="body">16-18 Mastery Test</text>
+<text x="427.5" y="450.5" text-anchor="middle" class="body">(Pembuka, 5 Soal, Hasil &amp; Bahas)</text>
+  <rect x="585" y="412" width="270" height="54" rx="8" class="box"/>
+  <text x="720" y="435.5" text-anchor="middle" class="body">20a Gerbang Wali -&gt; 20 Ruang Wali</text>
+<text x="720" y="450.5" text-anchor="middle" class="body">(Bukti, Cek Ulang +5h, Audio, Reset)</text><path d="M 145 342 L 145 412" class="line" marker-end="url(#arrow)"/><path d="M 402 342 L 402 378 L 195 378 L 195 412" class="line" marker-end="url(#arrow)"/><path d="M 402 342 L 402 412" class="line" marker-end="url(#arrow)"/><path d="M 642 342 L 642 378 L 720 378 L 720 412" class="line" marker-end="url(#arrow)"/><text x="40" y="505" class="small">Setiap layar hasil (15, 17, 18), Progres (19), dan Lemari (19a) kembali ke 09 Peta Samudra Angka. Tombol X menyimpan checkpoint.</text></svg>

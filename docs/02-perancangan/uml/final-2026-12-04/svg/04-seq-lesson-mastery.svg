@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="570" viewBox="0 0 960 570">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#111111" stroke-width="1.4"/>
+    </marker>
+    <marker id="diamond" viewBox="0 0 12 10" refX="1" refY="5" markerWidth="9" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 6 1 L 11 5 L 6 9 z" fill="#111111"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #111111; }
+      .title { font-size: 16px; font-weight: 700; }
+      .h2 { font-size: 13px; font-weight: 700; }
+      .body { font-size: 11.5px; font-weight: 400; }
+      .small { font-size: 10.5px; font-weight: 400; }
+      .mono { font-family: Consolas, "Courier New", monospace; font-size: 10.5px; }
+      .box { fill: #FFFFFF; stroke: #111111; stroke-width: 1.4; }
+      .box-dash { fill: #FFFFFF; stroke: #111111; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .line { fill: none; stroke: #111111; stroke-width: 1.3; }
+      .line-dash { fill: none; stroke: #111111; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="960" height="570" fill="#FFFFFF"/>
+  <text x="480" y="28" text-anchor="middle" class="title">Sequence Diagram Lesson dan Mastery Test</text>
+
+  <rect x="64" y="52" width="172" height="38" rx="0" class="box"/>
+  <text x="150" y="75" text-anchor="middle" class="h2">Lesson / MasteryScreen</text><line x1="150" y1="90" x2="150" y2="546" class="line-dash"/>
+  <rect x="284" y="52" width="172" height="38" rx="0" class="box"/>
+  <text x="370" y="75" text-anchor="middle" class="h2">NumiController</text><line x1="370" y1="90" x2="370" y2="546" class="line-dash"/>
+  <rect x="504" y="52" width="172" height="38" rx="0" class="box"/>
+  <text x="590" y="75" text-anchor="middle" class="h2">ProgressService</text><line x1="590" y1="90" x2="590" y2="546" class="line-dash"/>
+  <rect x="724" y="52" width="172" height="38" rx="0" class="box"/>
+  <text x="810" y="75" text-anchor="middle" class="h2">Sembast Lokal</text><line x1="810" y1="90" x2="810" y2="546" class="line-dash"/><rect x="60" y="170" width="840" height="240" class="box"/><rect x="60" y="170" width="54" height="20" class="box"/><text x="68" y="184" class="h2">alt</text><text x="120" y="184" class="small">[Konteks = Lesson]</text><line x1="60" y1="318" x2="900" y2="318" class="line-dash"/><text x="72" y="333" class="small">[Konteks = Mastery Test]</text><line x1="150" y1="120" x2="370" y2="120" class="line" marker-end="url(#arrow)"/><text x="260" y="114" text-anchor="middle" class="small">1. mulaiSesi(topikId / lessonId)</text><line x1="370" y1="148" x2="810" y2="148" class="line" marker-end="url(#arrow)"/><text x="590" y="142" text-anchor="middle" class="small">2. simpan snapshot 5 soal baru</text><line x1="150" y1="206" x2="370" y2="206" class="line" marker-end="url(#arrow)"/><text x="260" y="200" text-anchor="middle" class="small">3. jawabLesson(cmdId, jawaban)</text><line x1="370" y1="234" x2="810" y2="234" class="line" marker-end="url(#arrow)"/><text x="590" y="228" text-anchor="middle" class="small">4. simpan jawaban (menungguLanjut = true)</text><line x1="370" y1="262" x2="150" y2="262" class="line-dash" marker-end="url(#open-arrow)"/><text x="260" y="256" text-anchor="middle" class="small">5. tampilkan umpan balik / PenjelasanInteraktif</text><line x1="150" y1="290" x2="370" y2="290" class="line" marker-end="url(#arrow)"/><text x="260" y="284" text-anchor="middle" class="small">6. lanjutLesson(cmdId) -&gt; simpan posisi</text><line x1="150" y1="356" x2="370" y2="356" class="line" marker-end="url(#arrow)"/><text x="260" y="350" text-anchor="middle" class="small">7. jawabMastery(cmdId, jawaban) [tanpa feedback]</text><line x1="370" y1="384" x2="810" y2="384" class="line" marker-end="url(#arrow)"/><text x="590" y="378" text-anchor="middle" class="small">8. simpan checkpoint per jawaban (1..5)</text><line x1="150" y1="440" x2="370" y2="440" class="line" marker-end="url(#arrow)"/><text x="260" y="434" text-anchor="middle" class="small">9. finalisasiSesi()</text><line x1="370" y1="468" x2="590" y2="468" class="line" marker-end="url(#arrow)"/><text x="480" y="462" text-anchor="middle" class="small">10. hitung XP, level, streak &amp; lencana</text><line x1="370" y1="496" x2="810" y2="496" class="line" marker-end="url(#arrow)"/><text x="590" y="490" text-anchor="middle" class="small">11. simpan BuktiSkill (jika 5/5) &amp; hasil 1x</text><line x1="370" y1="524" x2="150" y2="524" class="line-dash" marker-end="url(#open-arrow)"/><text x="260" y="518" text-anchor="middle" class="small">12. tampilkan HasilSesiView &amp; PembahasanSesi</text></svg>

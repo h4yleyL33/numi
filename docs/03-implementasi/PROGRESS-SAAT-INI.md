@@ -45,7 +45,7 @@ Lihat rincian keputusan di [`.scratch/numi-adventure-experience/map.md`](../../.
 - **Audio 3 Lapisan (`LayananAudioNumi`):** `bgmBus` (4 BGM Ogg Opus), `sfxBus` (12 SFX non-hukuman), guard TTS `id-ID` offline, mute cepat anak, serta 3 slider audio di Ruang Wali (`ProgresWaliScreen`).
 - **Optimasi Aset:** Menghapus `app/assets/images/` (`−4,28 MB`) dan mengonversi 6 PNG besar `app/assets/krayon/` ke WebP.
 
-### B. Peta 2 — *Stabilitas, Performa 60 FPS & Dunia Latar Kaya* (**Selesai 4 / 6 Tiket**)
+### B. Peta 2 — *Stabilitas, Performa 60 FPS & Dunia Latar Kaya* (**Selesai 6 / 6 Tiket**)
 Lihat peta aktif di [`.scratch/numi-stabilitas-performa-dan-dunia/map.md`](../../.scratch/numi-stabilitas-performa-dan-dunia/map.md):
 
 | Tiket | Status | Ringkasan Hasil / Rencana |
@@ -54,8 +54,8 @@ Lihat peta aktif di [`.scratch/numi-stabilitas-performa-dan-dunia/map.md`](../..
 | **[02 — Eliminasi 5 Bottleneck Performa 60 FPS](../../.scratch/numi-stabilitas-performa-dan-dunia/issues/02-eliminasi-bottleneck-60fps-peta-numi-dan-latar.md)** | `resolved` | Rebuild 60 fps pada 12 `PulauTopik` di `SkillMapScreen` diputus; 11 ticker `_denyut` idle dimatikan; `LatarLautStatisPetaPainter`, `PulauIsometrik25D`, dan `PelukisLatarStatisPulau` dipisah ke `RepaintBoundary` statis (0 `computeMetrics()` per frame); 4× `MaskFilter.blur` di `Numi` diganti radial gradient halus. |
 | **[03 — Suite Tes E2E & Audit Keamanan 12 Pulau](../../.scratch/numi-stabilitas-performa-dan-dunia/issues/03-suite-tes-e2e-dan-audit-alur-menyeluruh.md)** | `resolved` | Audit navigasi/ref/timer/animasi menambal timer bocor di `HomeShell` (`_tundaCek`) & guard `disableAnimations` di `_KartuStreak`; menambah suite E2E lengkap + smoke render seluruh 12 `Pulau` (`Intro Pulau` & `Kenalan`) di Portrait (`390×844`) dan Landscape (`1280×720`). |
 | **[04 — Rancangan Komposisi 12 Latar Pulau & Bioma Peta](../../.scratch/numi-stabilitas-performa-dan-dunia/issues/04-rancangan-komposisi-12-latar-pulau-dan-bioma-peta.md)** | `resolved` | Mengunci katalog 12 `Pulau` (rumah/bangunan khas, pohon/semak/perairan, fauna/gerak ringan, waktu fajar→malam), aturan bingkai tepi dengan scrim tipis (~24–34%), variasi bioma 3 `Wilayah` di peta, polesan ringan `Intro Pulau`, serta arsitektur 5 modul di `app/lib/core/widgets/latar/`. |
-| **[05 — Prototipe Visual 3 Pulau Percontohan (`T01`, `T07`, `T12`) & Bioma Peta](../../.scratch/numi-stabilitas-performa-dan-dunia/issues/05-prototipe-latar-kaya-pulau-percontohan-dan-peta.md)** | `open` *(berikutnya)* | Membangun *seam* modular latar statis ter-cache untuk `T01`, `T07`, `T12` + bioma 3 `Wilayah` peta dan meninjaunya langsung di Chrome. |
-| **[06 — Implementasi 9 Pulau Sisa & Verifikasi Akhir 4 Lapis](../../.scratch/numi-stabilitas-performa-dan-dunia/issues/06-implementasi-9-pulau-sisa-dan-verifikasi-akhir-4-lapis.md)** | `open` | Menuntaskan `T02`–`T06`, `T08`–`T11`, polesan `Intro Pulau`, lalu menguji penuh (`flutter analyze`, 194+ tes, audit 60 fps, dan uji klik & visual Chrome). |
+| **[05 — Prototipe Visual 3 Pulau Percontohan (`T01`, `T07`, `T12`) & Bioma Peta](../../.scratch/numi-stabilitas-performa-dan-dunia/issues/05-prototipe-latar-kaya-pulau-percontohan-dan-peta.md)** | `resolved` | Membangun *seam* modular latar statis ter-cache untuk `T01`, `T07`, `T12` + bioma 3 `Wilayah` peta. |
+| **[06 — Implementasi 9 Pulau Sisa & Verifikasi Akhir 4 Lapis](../../.scratch/numi-stabilitas-performa-dan-dunia/issues/06-implementasi-9-pulau-sisa-dan-verifikasi-akhir-4-lapis.md)** | `resolved` | Menuntaskan 9 latar `Pulau` sisa (`T02`–`T06`, `T08`–`T11`) dan polesan ringan `Intro Pulau`, lulus `flutter analyze` (0 issue), 194/194 tes otomatis, build Web & APK release, serta perekaman 17 tangkapan layar antarmuka final. |
 
 ---
 

@@ -1,7 +1,7 @@
 # Prototipe Visual Latar Kaya Multi-Lapis Ter-Cache pada 3 Pulau Percontohan (T01, T07, T12) & Bioma Peta
 
 Type: prototype
-Status: open
+Status: resolved
 Blocked by: 04
 
 ## Question

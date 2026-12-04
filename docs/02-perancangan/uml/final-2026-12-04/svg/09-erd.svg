@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#111111" stroke-width="1.4"/>
+    </marker>
+    <marker id="diamond" viewBox="0 0 12 10" refX="1" refY="5" markerWidth="9" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 6 1 L 11 5 L 6 9 z" fill="#111111"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #111111; }
+      .title { font-size: 16px; font-weight: 700; }
+      .h2 { font-size: 13px; font-weight: 700; }
+      .body { font-size: 11.5px; font-weight: 400; }
+      .small { font-size: 10.5px; font-weight: 400; }
+      .mono { font-family: Consolas, "Courier New", monospace; font-size: 10.5px; }
+      .box { fill: #FFFFFF; stroke: #111111; stroke-width: 1.4; }
+      .box-dash { fill: #FFFFFF; stroke: #111111; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .line { fill: none; stroke: #111111; stroke-width: 1.3; }
+      .line-dash { fill: none; stroke: #111111; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1000" height="680" fill="#FFFFFF"/>
+  <text x="500" y="28" text-anchor="middle" class="title">Desain Skema Database dan Penyimpanan Aktual Numi</text>
+<rect x="28" y="48" width="944" height="148" class="box-dash"/><text x="42" y="68" class="h2">1. Cloud Firestore (proyek numi-imun, asia-southeast2 - sinkronisasi opsional)</text>
+  <rect x="48" y="82" width="260" height="70" class="box"/>
+  <line x1="48" y1="108" x2="308" y2="108" class="line"/>
+  <text x="178" y="100" text-anchor="middle" class="h2">wali/{uid}</text>
+  <text x="58" y="125" text-anchor="start" class="mono">PK uid: string (Firebase UID)</text>
+<text x="58" y="141" text-anchor="start" class="mono">   versi: int (1)</text>
+
+  <rect x="380" y="82" width="565" height="102" class="box"/>
+  <line x1="380" y1="108" x2="945" y2="108" class="line"/>
+  <text x="662.5" y="100" text-anchor="middle" class="h2">wali/{uid}/profil/{profilId}</text>
+  <text x="390" y="125" text-anchor="start" class="mono">PK profilId: string (&quot;profil-&lt;micros&gt;&quot;)</text>
+<text x="390" y="141" text-anchor="start" class="mono">   versi: string (SHA-256 hex 64 karakter dari DataBelajar)</text>
+<text x="390" y="157" text-anchor="start" class="mono">   dasar: string | null (revisi induk untuk CAS transaksi)</text>
+<text x="390" y="173" text-anchor="start" class="mono">   data: map (snapshot utuh DataBelajar versi 5)</text>
+<line x1="308" y1="126" x2="380" y2="126" class="line"/><text x="315" y="118" class="small">1</text><text x="355" y="118" class="small">0..*</text><rect x="28" y="214" width="944" height="266" class="box"/><text x="42" y="234" class="h2">2. Agregat Tertanam DataBelajar (versi: 5) - Disimpan Atomik di Sembast Lokal &amp; Firestore</text>
+  <rect x="44" y="248" width="212" height="102" class="box"/>
+  <line x1="44" y1="274" x2="256" y2="274" class="line"/>
+  <text x="150" y="266" text-anchor="middle" class="h2">Siswa (1)</text>
+  <text x="54" y="291" text-anchor="start" class="mono">id, nama, waliUid</text>
+<text x="54" y="307" text-anchor="start" class="mono">kelas: int (1..6)</text>
+<text x="54" y="323" text-anchor="start" class="mono">dibuatPada: ISO-8601</text>
+<text x="54" y="339" text-anchor="start" class="mono">(usia/kelompok: null)</text>
+
+  <rect x="274" y="248" width="224" height="134" class="box"/>
+  <line x1="274" y1="274" x2="498" y2="274" class="line"/>
+  <text x="386" y="266" text-anchor="middle" class="h2">BuktiSkill (0..12)</text>
+  <text x="284" y="291" text-anchor="start" class="mono">topikId, skillId</text>
+<text x="284" y="307" text-anchor="start" class="mono">status: indikasiLatihan|</text>
+<text x="284" y="323" text-anchor="start" class="mono">  indikasiSiap|buktiAwal</text>
+<text x="284" y="339" text-anchor="start" class="mono">benar, total, bantuan</text>
+<text x="284" y="355" text-anchor="start" class="mono">sumberSesi, waktu</text>
+<text x="284" y="371" text-anchor="start" class="mono">versiKebijakan, versiButir[]</text>
+
+  <rect x="516" y="248" width="212" height="102" class="box"/>
+  <line x1="516" y1="274" x2="728" y2="274" class="line"/>
+  <text x="622" y="266" text-anchor="middle" class="h2">AksesMateri (0..12)</text>
+  <text x="526" y="291" text-anchor="start" class="mono">topikId: string</text>
+<text x="526" y="307" text-anchor="start" class="mono">terbuka: bool</text>
+<text x="526" y="323" text-anchor="start" class="mono">tersedia: bool</text>
+<text x="526" y="339" text-anchor="start" class="mono">alasan: string</text>
+
+  <rect x="746" y="248" width="212" height="118" class="box"/>
+  <line x1="746" y1="274" x2="958" y2="274" class="line"/>
+  <text x="852" y="266" text-anchor="middle" class="h2">Checkpoint &amp; SesiSoal</text>
+  <text x="756" y="291" text-anchor="start" class="mono">sesiDiagnostic (0..1)</text>
+<text x="756" y="307" text-anchor="start" class="mono">sesiLesson (0..24)</text>
+<text x="756" y="323" text-anchor="start" class="mono">sesiMastery (0..12)</text>
+<text x="756" y="339" text-anchor="start" class="mono">soal[], jawaban[], hasil</text>
+<text x="756" y="355" text-anchor="start" class="mono">menungguLanjut, mulaiPada</text>
+
+  <rect x="44" y="386" width="444" height="86" class="box"/>
+  <line x1="44" y1="412" x2="488" y2="412" class="line"/>
+  <text x="266" y="404" text-anchor="middle" class="h2">Progres &amp; Gamifikasi pada DataBelajar</text>
+  <text x="54" y="429" text-anchor="start" class="mono">xp: int   |   progresLesson[]: LessonProgress (selesai, skorTerbaik)</text>
+<text x="54" y="445" text-anchor="start" class="mono">hasilDiagnostic[]: DiagnosticResult   |   hasilMastery[]: MasteryResult</text>
+<text x="54" y="461" text-anchor="start" class="mono">lencana[]: SiswaLencana   |   streakLog[]: StreakLog   |   pesanMaskot[&lt;=50]</text>
+
+  <rect x="516" y="386" width="442" height="70" class="box"/>
+  <line x1="516" y1="412" x2="958" y2="412" class="line"/>
+  <text x="737" y="404" text-anchor="middle" class="h2">Jawaban (riwayatJawaban &lt;= 300 &amp; SesiSoal.jawaban)</text>
+  <text x="526" y="429" text-anchor="start" class="mono">soalId, topikId, skillId, jawaban, benar, waktu</text>
+<text x="526" y="445" text-anchor="start" class="mono">konteks: diagnostic|lesson|mastery, versiButir, bantuan: int</text>
+<rect x="28" y="498" width="464" height="158" class="box-dash"/><text x="42" y="518" class="h2">3. Store Lokal Perangkat (Tidak Disinkron ke Cloud)</text>
+  <rect x="44" y="530" width="214" height="102" class="box"/>
+  <line x1="44" y1="556" x2="258" y2="556" class="line"/>
+  <text x="151" y="548" text-anchor="middle" class="h2">Sembast Lokal (per UID)</text>
+  <text x="54" y="573" text-anchor="start" class="mono">store &quot;wali&quot; (cache profil)</text>
+<text x="54" y="589" text-anchor="start" class="mono">store &quot;sinkron-profil&quot; (CAS)</text>
+<text x="54" y="605" text-anchor="start" class="mono">store &quot;cadangan-konflik&quot;</text>
+<text x="54" y="621" text-anchor="start" class="mono">store &quot;preferensi-petualangan&quot;</text>
+
+  <rect x="270" y="530" width="208" height="102" class="box"/>
+  <line x1="270" y1="556" x2="478" y2="556" class="line"/>
+  <text x="374" y="548" text-anchor="middle" class="h2">SharedPreferences</text>
+  <text x="280" y="573" text-anchor="start" class="mono">izinCloud (per UID)</text>
+<text x="280" y="589" text-anchor="start" class="mono">numi.audio.* (7 kunci:</text>
+<text x="280" y="605" text-anchor="start" class="mono">  mute, bgm, sfx, suara)</text>
+<text x="280" y="621" text-anchor="start" class="mono">cadangan migrasi demo</text>
+<rect x="510" y="498" width="462" height="158" class="box-dash"/><text x="524" y="518" class="h2">4. Katalog Konten Statis (Kode Dart app/lib/data/content/)</text>
+  <rect x="526" y="530" width="430" height="102" class="box"/>
+  <line x1="526" y1="556" x2="956" y2="556" class="line"/>
+  <text x="741" y="548" text-anchor="middle" class="h2">Katalog Kurikulum &amp; Generator Lokal (Bukan Koleksi Firestore)</text>
+  <text x="536" y="573" text-anchor="start" class="mono">Topik (12: T01-T12, fase A-C, prasyarat, wilayah, capaian)</text>
+<text x="536" y="589" text-anchor="start" class="mono">Lesson (24: L1 Kenalan + 36 langkah interaktif, L2 Latihan)</text>
+<text x="536" y="605" text-anchor="start" class="mono">PaketKelas (6 kelas x 2 butir pengantar)  |  Lencana (8)</text>
+<text x="536" y="621" text-anchor="start" class="mono">GeneratorSoal (48 templat, statusValidasi: PENDING_EDUCATOR_REVIEW)</text>
+</svg>

@@ -129,22 +129,39 @@ class _PanggungIntroPulauState extends State<PanggungIntroPulau> {
                   children: [
                     widget.tombolAudioPojok ?? const SizedBox(width: 48),
                     Expanded(
-                      child: Column(
-                        children: [
-                          Text(
-                            topik.wilayah.nama,
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w800,
-                              color: NumiWarna.tintaPudar,
+                      child: Center(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            color: NumiWarna.kartu.withValues(alpha: 0.88),
+                            borderRadius: BorderRadius.circular(18),
+                            border: Border.all(
+                              color: NumiWarna.cahaya.withValues(alpha: 0.55),
+                              width: 1.4,
                             ),
                           ),
-                          Text(
-                            topik.namaPulau,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.headlineSmall,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                topik.wilayah.nama,
+                                style: const TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w800,
+                                  color: NumiWarna.tintaPudar,
+                                ),
+                              ),
+                              Text(
+                                topik.namaPulau,
+                                textAlign: TextAlign.center,
+                                style: Theme.of(context).textTheme.headlineSmall,
+                              ),
+                            ],
                           ),
-                        ],
+                        ),
                       ),
                     ),
                     TextButton(
@@ -216,16 +233,32 @@ class _PanggungIntroPulauState extends State<PanggungIntroPulau> {
                           ],
                         );
                         final kartuDialog = AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 250),
+                          duration: const Duration(milliseconds: 260),
+                          transitionBuilder: (child, animation) {
+                            final curved = CurvedAnimation(
+                              parent: animation,
+                              curve: Curves.easeOutCubic,
+                            );
+                            return FadeTransition(
+                              opacity: curved,
+                              child: SlideTransition(
+                                position: Tween<Offset>(
+                                  begin: const Offset(0, 0.08),
+                                  end: Offset.zero,
+                                ).animate(curved),
+                                child: child,
+                              ),
+                            );
+                          },
                           child: Container(
                             key: ValueKey('${widget.spec.topikId}-$_indeks'),
                             width: double.infinity,
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 20,
-                              vertical: 16,
+                              horizontal: 18,
+                              vertical: 14,
                             ),
                             decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.95),
+                              color: Colors.white.withValues(alpha: 0.94),
                               borderRadius: BorderRadius.circular(24),
                               border: Border.all(
                                 color: NumiWarna.cahaya,

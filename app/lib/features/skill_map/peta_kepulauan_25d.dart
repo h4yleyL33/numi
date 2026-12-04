@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
@@ -83,6 +84,11 @@ class LatarLautStatisPetaPainter extends CustomPainter {
       );
     }
 
+    // 2b. Bioma statis khas 3 Wilayah (Teluk Pagi, Selat Ramai, Lautan Bintang).
+    _gambarBiomaTelukPagiStatis(canvas, size);
+    _gambarBiomaSelatRamaiStatis(canvas, size);
+    _gambarBiomaLautanBintangStatis(canvas, size);
+
     // 3. Gugusan karang & pulau kecil dekoratif di pinggir jalur agar laut hidup.
     for (final k in _karangStatis) {
       final px = horizontal ? size.width * k.$1 : size.width * k.$2;
@@ -149,6 +155,156 @@ class LatarLautStatisPetaPainter extends CustomPainter {
           canvas.drawPath(seg, garis);
         }
       }
+    }
+  }
+
+  Offset _posisiBioma(Size size, double u, double v) => horizontal
+      ? Offset(size.width * u, size.height * v)
+      : Offset(size.width * v, size.height * (1.0 - u));
+
+  /// Teluk Pagi (`u: 0.04..0.38`): gosong pasir emas & gugusan terumbu dangkal pirus.
+  void _gambarBiomaTelukPagiStatis(Canvas canvas, Size size) {
+    const gosong = [
+      (0.08, 0.14, 38.0, -0.25),
+      (0.22, 0.87, 44.0, 0.22),
+      (0.35, 0.12, 34.0, -0.18),
+    ];
+    for (final g in gosong) {
+      final p = _posisiBioma(size, g.$1, g.$2);
+      canvas.save();
+      canvas.translate(p.dx, p.dy);
+      canvas.rotate(g.$4);
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset.zero, width: g.$3 * 2.4, height: g.$3 * 1.1),
+        Paint()..color = const Color(0x408DF5F2),
+      );
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset.zero, width: g.$3 * 1.55, height: g.$3 * 0.62),
+        Paint()..color = const Color(0x88F7E09E),
+      );
+      canvas.drawOval(
+        Rect.fromCenter(center: const Offset(-4, -2), width: g.$3 * 0.9, height: g.$3 * 0.30),
+        Paint()..color = const Color(0x99FFF2C7),
+      );
+      canvas.restore();
+    }
+
+    const terumbu = [
+      (0.14, 0.88, 22.0),
+      (0.28, 0.13, 24.0),
+      (0.37, 0.86, 20.0),
+    ];
+    for (final t in terumbu) {
+      final p = _posisiBioma(size, t.$1, t.$2);
+      final r = t.$3;
+      canvas.drawCircle(p, r * 1.15, Paint()..color = const Color(0x366CF2E8));
+      canvas.drawCircle(p.translate(-r * 0.45, r * 0.2), r * 0.68, Paint()..color = const Color(0x4A29B8B0));
+      canvas.drawCircle(p.translate(r * 0.42, -r * 0.15), r * 0.58, Paint()..color = const Color(0x4A38CFC2));
+      canvas.drawCircle(p.translate(-r * 0.2, -r * 0.1), 4.2, Paint()..color = const Color(0x99FF947D));
+      canvas.drawCircle(p.translate(r * 0.28, r * 0.18), 3.6, Paint()..color = const Color(0x99FFD575));
+    }
+  }
+
+  /// Selat Ramai (`u: 0.43..0.72`): pita arus selat & pelampung tanda alur laut.
+  void _gambarBiomaSelatRamaiStatis(Canvas canvas, Size size) {
+    final pitaArus = Paint()
+      ..color = const Color(0x28CFF8FF)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 6.5
+      ..strokeCap = StrokeCap.round;
+
+    for (final v in const [0.16, 0.50, 0.84]) {
+      final a = _posisiBioma(size, 0.43, v);
+      final m = _posisiBioma(size, 0.57, (v + 0.07).clamp(0.08, 0.92));
+      final b = _posisiBioma(size, 0.71, (v - 0.04).clamp(0.08, 0.92));
+      final path = Path()
+        ..moveTo(a.dx, a.dy)
+        ..quadraticBezierTo(m.dx, m.dy, b.dx, b.dy);
+      canvas.drawPath(path, pitaArus);
+    }
+
+    const pelampung = [
+      (0.47, 0.12),
+      (0.58, 0.88),
+      (0.68, 0.14),
+    ];
+    for (final b in pelampung) {
+      final p = _posisiBioma(size, b.$1, b.$2);
+      canvas.drawOval(
+        Rect.fromCenter(center: p.translate(0, 6), width: 22, height: 9),
+        Paint()..color = const Color(0x44D6FAFF),
+      );
+      canvas.drawCircle(p.translate(0, 2), 6.5, Paint()..color = const Color(0xFFE65B4C));
+      canvas.drawRect(
+        Rect.fromCenter(center: p.translate(0, 1), width: 12, height: 3.4),
+        Paint()..color = const Color(0xFFFFF8EC),
+      );
+      canvas.drawLine(
+        p.translate(0, -4),
+        p.translate(0, -11),
+        Paint()
+          ..color = const Color(0xFF425E75)
+          ..strokeWidth = 1.8,
+      );
+      canvas.drawCircle(p.translate(0, -12), 2.4, Paint()..color = const Color(0xFFFFE57F));
+    }
+  }
+
+  /// Lautan Bintang (`u: 0.75..0.98`): pantulan aurora/nebula air & garis rasi bintang.
+  void _gambarBiomaLautanBintangStatis(Canvas canvas, Size size) {
+    final pitaAurora = [
+      (0.77, 0.14, 0.94, 0.34, const Color(0x2843E6C8)),
+      (0.79, 0.66, 0.96, 0.86, const Color(0x26927AFF)),
+      (0.83, 0.30, 0.95, 0.68, const Color(0x1E65D8F5)),
+    ];
+    for (final a in pitaAurora) {
+      final p0 = _posisiBioma(size, a.$1, a.$2);
+      final p1 = _posisiBioma(size, a.$3, a.$4);
+      final pusat = Offset((p0.dx + p1.dx) / 2, (p0.dy + p1.dy) / 2);
+      final panjang = (p1 - p0).distance;
+      final sudut = atan2(p1.dy - p0.dy, p1.dx - p0.dx);
+      canvas.save();
+      canvas.translate(pusat.dx, pusat.dy);
+      canvas.rotate(sudut);
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset.zero, width: panjang * 1.1, height: 34),
+        Paint()..color = a.$5,
+      );
+      canvas.restore();
+    }
+
+    // Garis rasi bintang tipis terpantul di laut malam.
+    const rasi = [
+      (0.78, 0.12),
+      (0.83, 0.22),
+      (0.89, 0.16),
+      (0.94, 0.27),
+    ];
+    final garisRasi = Paint()
+      ..color = const Color(0x38FFE7A6)
+      ..strokeWidth = 1.2;
+    final titikRasi = Paint()..color = const Color(0x88FFF6CF);
+    for (var i = 0; i < rasi.length; i++) {
+      final p = _posisiBioma(size, rasi[i].$1, rasi[i].$2);
+      if (i > 0) {
+        final prev = _posisiBioma(size, rasi[i - 1].$1, rasi[i - 1].$2);
+        canvas.drawLine(prev, p, garisRasi);
+      }
+      canvas.drawCircle(p, 2.2, titikRasi);
+    }
+
+    const rasiBawah = [
+      (0.80, 0.85),
+      (0.86, 0.78),
+      (0.92, 0.88),
+    ];
+    for (var i = 0; i < rasiBawah.length; i++) {
+      final p = _posisiBioma(size, rasiBawah[i].$1, rasiBawah[i].$2);
+      if (i > 0) {
+        final prev = _posisiBioma(size, rasiBawah[i - 1].$1, rasiBawah[i - 1].$2);
+        canvas.drawLine(prev, p, garisRasi);
+      }
+      canvas.drawCircle(p, 2.0, titikRasi);
     }
   }
 
@@ -232,6 +388,31 @@ class LatarLautAnimasiPetaPainter extends CustomPainter {
     );
   }();
 
+  static const List<(double u, double v, double skala)> _camarTelukPagi = [
+    (0.09, 0.20, 0.90),
+    (0.17, 0.78, 0.78),
+    (0.27, 0.16, 0.85),
+    (0.35, 0.82, 0.72),
+  ];
+
+  static const List<(double u, double v, double skala)> _perahuSelatRamai = [
+    (0.46, 0.82, 0.92),
+    (0.56, 0.15, 0.84),
+    (0.66, 0.84, 0.88),
+  ];
+
+  static const List<(double u, double v)> _lenteraLautanBintang = [
+    (0.78, 0.84),
+    (0.82, 0.16),
+    (0.87, 0.88),
+    (0.91, 0.14),
+    (0.95, 0.78),
+  ];
+
+  Offset _posisiBioma(Size size, double u, double v) => horizontal
+      ? Offset(size.width * u, size.height * v)
+      : Offset(size.width * v, size.height * (1.0 - u));
+
   @override
   void paint(Canvas canvas, Size size) {
     final sudut = faseOmbak * 2 * pi;
@@ -254,6 +435,41 @@ class LatarLautAnimasiPetaPainter extends CustomPainter {
         Offset(rx + geser + r.$3, ry),
         riakCat,
       );
+    }
+
+    // 1b. Bioma ambient ringan khas 3 Wilayah:
+    //     - Teluk Pagi: siluet camar lembut melayang.
+    for (var i = 0; i < _camarTelukPagi.length; i++) {
+      final c = _camarTelukPagi[i];
+      final base = _posisiBioma(size, c.$1, c.$2);
+      final p = base.translate(
+        sin(sudut + i * 1.4) * 14.0,
+        cos(sudut * 1.2 + i) * 6.0,
+      );
+      _gambarCamarPeta(canvas, p, c.$3, sin(sudut * 3.0 + i * 1.6));
+    }
+
+    //     - Selat Ramai: perahu nelayan kecil bergoyang + riak arus.
+    for (var i = 0; i < _perahuSelatRamai.length; i++) {
+      final b = _perahuSelatRamai[i];
+      final base = _posisiBioma(size, b.$1, b.$2);
+      final p = base.translate(
+        sin(sudut + i * 1.9) * 8.0,
+        cos(sudut * 1.4 + i) * 3.0,
+      );
+      _gambarPerahuNelayanKecil(canvas, p, b.$3, sin(sudut + i) * 0.08);
+    }
+
+    //     - Lautan Bintang: lentera apung hangat berpendar.
+    for (var i = 0; i < _lenteraLautanBintang.length; i++) {
+      final l = _lenteraLautanBintang[i];
+      final base = _posisiBioma(size, l.$1, l.$2);
+      final p = base.translate(
+        sin(sudut * 0.8 + i * 1.5) * 4.5,
+        cos(sudut * 1.3 + i * 1.1) * 3.0,
+      );
+      final denyut = 0.78 + 0.22 * sin(sudut * 1.6 + i * 1.4);
+      _gambarLenteraApung(canvas, p, denyut);
     }
 
     // 2. Kilau bintang pada zona Lautan Bintang.
@@ -286,6 +502,75 @@ class LatarLautAnimasiPetaPainter extends CustomPainter {
         catAwan,
       );
     }
+  }
+
+  void _gambarCamarPeta(Canvas canvas, Offset p, double skala, double kepak) {
+    final dy = -4.0 * skala * kepak;
+    final path = Path()
+      ..moveTo(p.dx - 11 * skala, p.dy + dy)
+      ..quadraticBezierTo(p.dx - 5 * skala, p.dy - 5 * skala - dy * 0.3, p.dx, p.dy)
+      ..quadraticBezierTo(p.dx + 5 * skala, p.dy - 5 * skala - dy * 0.3, p.dx + 11 * skala, p.dy + dy);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = Colors.white.withValues(alpha: 0.76)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.0 * skala
+        ..strokeCap = StrokeCap.round,
+    );
+  }
+
+  void _gambarPerahuNelayanKecil(
+    Canvas canvas,
+    Offset p,
+    double skala,
+    double miring,
+  ) {
+    canvas.save();
+    canvas.translate(p.dx, p.dy);
+    canvas.scale(skala);
+    canvas.rotate(miring);
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(0, 7), width: 30, height: 8),
+      Paint()..color = const Color(0x36D4FFFF),
+    );
+    final lambung = Path()
+      ..moveTo(-14, 1)
+      ..lineTo(14, 1)
+      ..lineTo(9, 7)
+      ..lineTo(-9, 7)
+      ..close();
+    canvas.drawPath(lambung, Paint()..color = const Color(0xFF9C5E35));
+    final layar = Path()
+      ..moveTo(-1, -15)
+      ..lineTo(10, 0)
+      ..lineTo(-1, 0)
+      ..close();
+    canvas.drawPath(layar, Paint()..color = const Color(0xEEFFF5DF));
+    canvas.restore();
+  }
+
+  void _gambarLenteraApung(Canvas canvas, Offset p, double denyut) {
+    canvas.drawCircle(
+      p,
+      15 * denyut,
+      Paint()
+        ..shader = ui.Gradient.radial(p, 15 * denyut, const [
+          Color(0x66FFE28A),
+          Color(0x00FFE28A),
+        ]),
+    );
+    canvas.drawOval(
+      Rect.fromCenter(center: p.translate(0, 5), width: 12, height: 4.5),
+      Paint()..color = const Color(0x40FFD67A),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromCenter(center: p, width: 7.5, height: 8.5),
+        const Radius.circular(3),
+      ),
+      Paint()..color = const Color(0xFFFFEEA6),
+    );
   }
 
   void _gambarAwan(
