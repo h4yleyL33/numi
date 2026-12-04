@@ -1,3 +1,5 @@
+import 'penjelasan_interaktif.dart';
+
 enum TipeLesson {
   kenalan('Kenalan'),
   latihan('Latihan');
@@ -6,8 +8,8 @@ enum TipeLesson {
   final String label;
 }
 
-/// Entitas Lesson. Lesson kenalan diawali penjelasan maskot, lesson latihan
-/// langsung ke soal.
+/// Entitas Lesson. Lesson kenalan diawali `Penjelasan Interaktif` 3 langkah
+/// bersama Numi, lesson latihan langsung ke soal.
 class Lesson {
   const Lesson({
     required this.id,
@@ -15,6 +17,7 @@ class Lesson {
     required this.judul,
     required this.tipe,
     this.penjelasan = const [],
+    this.langkahKenalan = const [],
     this.contoh,
   });
 
@@ -23,6 +26,9 @@ class Lesson {
   final String judul;
   final TipeLesson tipe;
   final List<String> penjelasan;
+
+  /// 2–3 langkah mini-eksperimen interaktif untuk tahap `Kenalan`.
+  final List<LangkahPenjelasan> langkahKenalan;
 
   /// Contoh kalimat matematika yang ditampilkan besar di kartu penjelasan.
   final String? contoh;

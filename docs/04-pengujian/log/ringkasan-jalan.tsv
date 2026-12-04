@@ -1,0 +1,23 @@
+file	exit	waktu	baris_terakhir
+test/data/database_checkpoint_test.dart	0	13s	00:00 +6: All tests passed!
+test/data/firebase_akun_repository_test.dart	0	6s	00:00 +5: All tests passed!
+test/data/local_numi_repository_test.dart	0	5s	00:00 +3: All tests passed!
+test/data/local_profil_repository_test.dart	0	4s	00:00 +9: All tests passed!
+test/data/profil_kelas_test.dart	0	4s	00:00 +2: All tests passed!
+test/domain/bukti_skill_test.dart	0	4s	00:00 +6: All tests passed!
+test/domain/checkpoint_diagnostic_test.dart	0	4s	00:00 +13: All tests passed!
+test/domain/diagnostic_engine_test.dart	0	4s	00:00 +5: All tests passed!
+test/domain/generator_soal_test.dart	0	5s	00:00 +26: All tests passed!
+test/domain/progress_service_test.dart	0	4s	00:00 +7: All tests passed!
+test/domain/sesi_lesson_test.dart	0	4s	00:00 +2: All tests passed!
+test/domain/sesi_mastery_test.dart	0	5s	00:00 +3: All tests passed!
+test/state/checkpoint_alur_test.dart	0	6s	00:00 +5: All tests passed!
+test/state/checkpoint_mastery_test.dart	0	5s	00:00 +5: All tests passed!
+test/state/numi_controller_test.dart	0	6s	00:00 +10: All tests passed!
+test/widget/akun_app_test.dart	0	13s	00:07 +7: All tests passed!
+test/widget/alur_awal_test.dart	0	8s	00:01 +2: All tests passed!
+test/widget/asesmen_test.dart	0	5s	00:01 +3: All tests passed!
+test/widget/bukti_skill_ui_test.dart	0	5s	00:01 +2: All tests passed!
+test/widget/checkpoint_alur_ui_test.dart	0	6s	00:01 +3: All tests passed!
+test/widget/checkpoint_mastery_ui_test.dart	0	6s	00:01 +3: All tests passed!
+test/widget/responsive_test.dart	0	8s	00:03 +11: All tests passed!

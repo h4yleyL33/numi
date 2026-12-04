@@ -42,3 +42,17 @@ node_modules/
 /blobs/
 docs/03-presentasi/figma-rpl-2026-10-30/screenshots.json
 docs/02-perancangan/responsive-2026-10-29/raw-output.json
+
+# Artefak build/cache prototipe & file backup sementara pengujian
+.scratch/**/.dart_tool/
+.scratch/**/.flutter-plugins
+.scratch/**/.flutter-plugins-dependencies
+.scratch/**/.packages
+.scratch/**/build/
+.scratch/**/android/.gradle/
+.scratch/**/flutter_scene_generated/
+docs/04-pengujian/*.tmp.xlsx
+docs/04-pengujian/*.bak*
+docs/04-pengujian/write-probe.xlsx
+app/graphify-out/
+graphify-out/.rebuild.lock

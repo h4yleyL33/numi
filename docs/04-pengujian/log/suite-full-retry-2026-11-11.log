@@ -1,0 +1,140 @@
+00:00 +0: loading E:/belajar/rpl/numi/app/test/data/database_checkpoint_test.dart
+00:00 +0: E:/belajar/rpl/numi/app/test/data/database_checkpoint_test.dart: file profil memulihkan blok adaptif berikutnya dan pembahasan lesson, saudara tetap terpisah
+00:00 +1: E:/belajar/rpl/numi/app/test/data/database_checkpoint_test.dart: database dibuka sesudah UID diperiksa dan kegagalan buka bisa dicoba lagi
+00:00 +2: E:/belajar/rpl/numi/app/test/data/database_checkpoint_test.dart: migrasi cache ber-UID menjaga progres dan checkpoint pulih dari file
+00:00 +3: E:/belajar/rpl/numi/app/test/data/database_checkpoint_test.dart: snapshot dari sesi lain ditolak, perubahan profil saudara tetap utuh
+00:00 +4: E:/belajar/rpl/numi/app/test/data/database_checkpoint_test.dart: database tertutup menolak simpan dan demo reset tidak menghidupkan cache lama
+00:00 +5: E:/belajar/rpl/numi/app/test/data/database_checkpoint_test.dart: cache ber-UID rusak tidak diimpor atau ditimpa database
+00:01 +6: E:/belajar/rpl/numi/app/test/data/firebase_akun_repository_test.dart: batal popup web dibedakan dari galat jaringan
+00:01 +7: E:/belajar/rpl/numi/app/test/data/firebase_akun_repository_test.dart: batal native tidak membentuk sesi Firebase
+00:01 +8: E:/belajar/rpl/numi/app/test/data/firebase_akun_repository_test.dart: token kosong ditolak sebelum membentuk sesi Firebase
+00:01 +9: E:/belajar/rpl/numi/app/test/data/firebase_akun_repository_test.dart: native memakai identitas Firebase dan menginisialisasi Google sekali
+00:01 +10: E:/belajar/rpl/numi/app/test/data/firebase_akun_repository_test.dart: kegagalan pembersihan Google tidak membiarkan Firebase tetap masuk
+00:02 +11: E:/belajar/rpl/numi/app/test/data/local_numi_repository_test.dart: hasil tulis false menjadi gagal simpan, bukan keberhasilan
+00:02 +12: E:/belajar/rpl/numi/app/test/data/local_numi_repository_test.dart: hasil hapus false menjadi kegagalan yang dapat ditangani
+00:02 +13: E:/belajar/rpl/numi/app/test/data/local_numi_repository_test.dart: profil kelas dan progres dapat dimuat ulang melalui repository lokal
+00:05 +14: E:/belajar/rpl/numi/app/test/data/local_profil_repository_test.dart: tulis tertunda saat logout tidak diterbitkan ke akun baru
+00:05 +15: E:/belajar/rpl/numi/app/test/data/local_profil_repository_test.dart: sesi profil yang sudah ditutup menolak akses dan simpan lama
+00:05 +16: E:/belajar/rpl/numi/app/test/data/local_profil_repository_test.dart: gagal tulis menahan perubahan dan antrean tetap bisa dipakai untuk retry
+00:05 +17: E:/belajar/rpl/numi/app/test/data/local_profil_repository_test.dart: tanpa login dan UID berbeda tidak dapat membuka daftar atau data profil
+00:05 +18: E:/belajar/rpl/numi/app/test/data/local_profil_repository_test.dart: dua profil mempertahankan riwayat sendiri saat kelas diubah dan data dimuat ulang
+00:05 +19: E:/belajar/rpl/numi/app/test/data/local_profil_repository_test.dart: data profil lain tidak dapat ditulis ke konteks profil aktif
+00:05 +20: E:/belajar/rpl/numi/app/test/data/local_profil_repository_test.dart: penambahan serentak tidak saling menimpa dan nama/kelas tidak sah ditolak
+00:05 +21: E:/belajar/rpl/numi/app/test/data/local_profil_repository_test.dart: reset progres menjaga identitas profil dan profil saudara
+00:05 +22: E:/belajar/rpl/numi/app/test/data/local_profil_repository_test.dart: cache rusak ditampilkan sebagai galat dan tidak ditimpa
+00:06 +23: E:/belajar/rpl/numi/app/test/data/profil_kelas_test.dart: enam kelas diturunkan menjadi tiga kelompok fase
+00:06 +24: E:/belajar/rpl/numi/app/test/data/profil_kelas_test.dart: usia lama tidak ditebak menjadi kelas dan riwayat tidak terhapus
+00:07 +25: E:/belajar/rpl/numi/app/test/domain/bukti_skill_test.dart: cache dua butir tidak dapat mengklaim bukti penguasaan awal
+00:07 +26: E:/belajar/rpl/numi/app/test/domain/bukti_skill_test.dart: rekomendasi untuk jangkar belum diuji tetap tersedia dan menjelaskan alasannya
+00:07 +27: E:/belajar/rpl/numi/app/test/domain/bukti_skill_test.dart: akses terbuka tidak berarti sudah diuji atau dikuasai
+00:07 +28: E:/belajar/rpl/numi/app/test/domain/bukti_skill_test.dart: status gabungan lama tidak diangkat menjadi bukti penguasaan
+00:07 +29: E:/belajar/rpl/numi/app/test/domain/bukti_skill_test.dart: bukti dan akses disimpan terpisah saat dimuat ulang
+00:07 +30: E:/belajar/rpl/numi/app/test/domain/bukti_skill_test.dart: prasyarat indikasi siap membuka akses tanpa memberi bukti ke anak topik
+00:09 +31: E:/belajar/rpl/numi/app/test/domain/checkpoint_diagnostic_test.dart: rute kelas 1 (true) pulih tiap respons tanpa mengganti blok
+00:09 +32: E:/belajar/rpl/numi/app/test/domain/checkpoint_diagnostic_test.dart: rute kelas 1 (false) pulih tiap respons tanpa mengganti blok
+00:09 +33: E:/belajar/rpl/numi/app/test/domain/checkpoint_diagnostic_test.dart: rute kelas 2 (true) pulih tiap respons tanpa mengganti blok
+00:09 +34: E:/belajar/rpl/numi/app/test/domain/checkpoint_diagnostic_test.dart: rute kelas 2 (false) pulih tiap respons tanpa mengganti blok
+00:09 +35: E:/belajar/rpl/numi/app/test/domain/checkpoint_diagnostic_test.dart: rute kelas 3 (true) pulih tiap respons tanpa mengganti blok
+00:09 +36: E:/belajar/rpl/numi/app/test/domain/checkpoint_diagnostic_test.dart: rute kelas 3 (false) pulih tiap respons tanpa mengganti blok
+00:09 +37: E:/belajar/rpl/numi/app/test/domain/checkpoint_diagnostic_test.dart: rute kelas 4 (true) pulih tiap respons tanpa mengganti blok
+00:09 +38: E:/belajar/rpl/numi/app/test/domain/checkpoint_diagnostic_test.dart: rute kelas 4 (false) pulih tiap respons tanpa mengganti blok
+00:09 +39: E:/belajar/rpl/numi/app/test/domain/checkpoint_diagnostic_test.dart: rute kelas 5 (true) pulih tiap respons tanpa mengganti blok
+00:09 +40: E:/belajar/rpl/numi/app/test/domain/checkpoint_diagnostic_test.dart: rute kelas 5 (false) pulih tiap respons tanpa mengganti blok
+00:09 +41: E:/belajar/rpl/numi/app/test/domain/checkpoint_diagnostic_test.dart: rute kelas 6 (true) pulih tiap respons tanpa mengganti blok
+00:09 +42: E:/belajar/rpl/numi/app/test/domain/checkpoint_diagnostic_test.dart: rute kelas 6 (false) pulih tiap respons tanpa mengganti blok
+00:09 +43: E:/belajar/rpl/numi/app/test/domain/checkpoint_diagnostic_test.dart: jawaban batas blok idempoten dan snapshot rute palsu ditolak
+00:10 +44: E:/belajar/rpl/numi/app/test/domain/diagnostic_engine_test.dart: enam kelas memakai butir awal berversi yang berbeda
+00:10 +45: E:/belajar/rpl/numi/app/test/domain/diagnostic_engine_test.dart: semua benar hanya memberi indikasi siap pada paling banyak enam jangkar
+00:10 +46: E:/belajar/rpl/numi/app/test/domain/diagnostic_engine_test.dart: turun mencari prasyarat tidak menguasai topik yang tidak diuji
+00:10 +47: E:/belajar/rpl/numi/app/test/domain/diagnostic_engine_test.dart: salah terus tidak mengubah kelas dan semua hasil hanya indikasi latihan
+00:10 +48: E:/belajar/rpl/numi/app/test/domain/diagnostic_engine_test.dart: hasil belum selesai dan jumlah benar di luar batas ditolak
+00:12 +49: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T01 Mengenal bilangan sampai 20 200 soal tingkat 1 selalu bisa dijawab
+00:12 +50: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T01 Mengenal bilangan sampai 20 200 soal tingkat 2 selalu bisa dijawab
+00:12 +51: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T02 Bilangan sampai 100 dan nilai tempat 200 soal tingkat 1 selalu bisa dijawab
+00:12 +52: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T02 Bilangan sampai 100 dan nilai tempat 200 soal tingkat 2 selalu bisa dijawab
+00:12 +53: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T03 Penjumlahan sampai 20 200 soal tingkat 1 selalu bisa dijawab
+00:12 +54: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T03 Penjumlahan sampai 20 200 soal tingkat 2 selalu bisa dijawab
+00:12 +55: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T04 Pengurangan sampai 20 200 soal tingkat 1 selalu bisa dijawab
+00:12 +56: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T04 Pengurangan sampai 20 200 soal tingkat 2 selalu bisa dijawab
+00:12 +57: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T05 Pecahan setengah dan seperempat 200 soal tingkat 1 selalu bisa dijawab
+00:12 +58: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T05 Pecahan setengah dan seperempat 200 soal tingkat 2 selalu bisa dijawab
+00:12 +59: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T06 Penjumlahan dan pengurangan sampai 1.000 200 soal tingkat 1 selalu bisa dijawab
+00:12 +60: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T06 Penjumlahan dan pengurangan sampai 1.000 200 soal tingkat 2 selalu bisa dijawab
+00:12 +61: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T07 Perkalian sampai 100 200 soal tingkat 1 selalu bisa dijawab
+00:12 +62: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T07 Perkalian sampai 100 200 soal tingkat 2 selalu bisa dijawab
+00:12 +63: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T08 Pembagian sampai 100 200 soal tingkat 1 selalu bisa dijawab
+00:12 +64: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T08 Pembagian sampai 100 200 soal tingkat 2 selalu bisa dijawab
+00:12 +65: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T09 Pecahan senilai dan membandingkan pecahan 200 soal tingkat 1 selalu bisa dijawab
+00:12 +66: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T09 Pecahan senilai dan membandingkan pecahan 200 soal tingkat 2 selalu bisa dijawab
+00:12 +67: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T10 Operasi hitung sampai 100.000 dan soal cerita 200 soal tingkat 1 selalu bisa dijawab
+00:12 +68: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T10 Operasi hitung sampai 100.000 dan soal cerita 200 soal tingkat 2 selalu bisa dijawab
+00:12 +69: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T11 Penjumlahan dan pengurangan pecahan 200 soal tingkat 1 selalu bisa dijawab
+00:12 +70: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T11 Penjumlahan dan pengurangan pecahan 200 soal tingkat 2 selalu bisa dijawab
+00:12 +71: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T12 KPK dan FPB 200 soal tingkat 1 selalu bisa dijawab
+00:12 +72: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T12 KPK dan FPB 200 soal tingkat 2 selalu bisa dijawab
+00:12 +73: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T04 tidak pernah menghasilkan pengurangan dengan hasil negatif
+00:12 +74: E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart: T05 hanya memakai pecahan setengah dan seperempat sesuai Fase A
+00:13 +75: E:/belajar/rpl/numi/app/test/domain/progress_service_test.dart: level naik setiap 100 XP
+00:13 +76: E:/belajar/rpl/numi/app/test/domain/progress_service_test.dart: streak dihitung dari hari berturut-turut sampai hari ini
+00:13 +77: E:/belajar/rpl/numi/app/test/domain/progress_service_test.dart: streak berakhir kemarin masih hidup tetapi terancam
+00:13 +78: E:/belajar/rpl/numi/app/test/domain/progress_service_test.dart: streak putus kalau satu hari terlewat
+00:13 +79: E:/belajar/rpl/numi/app/test/domain/progress_service_test.dart: catat aktivitas menambah hari baru atau menambah hitungan hari yang sama
+00:13 +80: E:/belajar/rpl/numi/app/test/domain/progress_service_test.dart: lencana pemula, teliti, dan cepat terbuka setelah lesson sempurna yang cepat
+00:13 +81: E:/belajar/rpl/numi/app/test/domain/progress_service_test.dart: lencana yang sudah dimiliki tidak diberikan lagi
+00:15 +82: E:/belajar/rpl/numi/app/test/domain/sesi_lesson_test.dart: checkpoint mastery versi 4 tetap terbaca saat metadata lesson belum ada
+00:15 +83: E:/belajar/rpl/numi/app/test/domain/sesi_lesson_test.dart: lesson memulihkan pembahasan dan Lanjut idempoten sebelum respons berikutnya
+00:17 +84: E:/belajar/rpl/numi/app/test/domain/sesi_mastery_test.dart: seluruh bentuk soal tetap sama setelah snapshot JSON
+00:17 +85: E:/belajar/rpl/numi/app/test/domain/sesi_mastery_test.dart: blok/identitas/konteks palsu dan respons di luar urutan ditolak
+00:17 +86: E:/belajar/rpl/numi/app/test/domain/sesi_mastery_test.dart: snapshot pulih persis dan command retry tidak mengganti respons pertama
+00:18 +87: E:/belajar/rpl/numi/app/test/state/checkpoint_alur_test.dart: commit lesson berhasil tetapi konfirmasi hilang: restart memakai receipt tanpa XP ganda
+00:18 +88: E:/belajar/rpl/numi/app/test/state/checkpoint_alur_test.dart: batas blok diagnostic: gagal tidak memajukan rute, retry/restart menjaga blok berikutnya
+00:18 +89: E:/belajar/rpl/numi/app/test/state/checkpoint_alur_test.dart: hasil diagnostic/referensi sesi hanya sekali; kelas profil berubah tidak mengganti titik awal sesi
+00:18 +90: E:/belajar/rpl/numi/app/test/state/checkpoint_alur_test.dart: lesson menahan pembahasan saat Lanjut gagal dan memulihkannya sesudah restart
+00:18 +91: E:/belajar/rpl/numi/app/test/state/checkpoint_alur_test.dart: lesson finalisasi gagal/retry/ganda tidak menggandakan XP, percobaan, riwayat atau bukti
+00:19 +92: E:/belajar/rpl/numi/app/test/state/checkpoint_mastery_test.dart: gagal/tertunda menahan cursor; retry dan restart mempertahankan respons pertama
+00:19 +93: E:/belajar/rpl/numi/app/test/state/checkpoint_mastery_test.dart: commit hasil+XP atomik dan finalisasi ganda tetap sekali setelah restart
+00:19 +94: E:/belajar/rpl/numi/app/test/state/numi_controller_test.dart: gagal simpan tidak menerbitkan profil dan dapat dicoba lagi
+00:19 +95: E:/belajar/rpl/numi/app/test/state/numi_controller_test.dart: gagal simpan tidak menerbitkan profil dan dapat dicoba lagi
+00:19 +96: E:/belajar/rpl/numi/app/test/state/numi_controller_test.dart: gagal simpan tidak menerbitkan profil dan dapat dicoba lagi
+00:19 +97: E:/belajar/rpl/numi/app/test/state/numi_controller_test.dart: gagal simpan tidak menerbitkan profil dan dapat dicoba lagi
+00:19 +98: E:/belajar/rpl/numi/app/test/state/numi_controller_test.dart: profil belum dianggap tersimpan ketika repository masih menunggu
+00:19 +99: E:/belajar/rpl/numi/app/test/state/numi_controller_test.dart: pendaftaran dan diagnostic tersimpan, dan topik berprasyarat T01 terbuka
+00:19 +100: E:/belajar/rpl/numi/app/test/state/numi_controller_test.dart: lesson lulus memberi XP, menandai selesai, dan membuka lencana
+00:19 +101: E:/belajar/rpl/numi/app/test/state/numi_controller_test.dart: lesson dengan benar kurang dari minimum tidak dianggap selesai
+00:19 +102: E:/belajar/rpl/numi/app/test/state/numi_controller_test.dart: maskot menyapa sekali sehari dan mengingatkan saat streak terancam
+00:19 +103: E:/belajar/rpl/numi/app/test/state/numi_controller_test.dart: data disimpan setiap aktivitas selesai
+00:19 +104: E:/belajar/rpl/numi/app/test/state/numi_controller_test.dart: lesson memberi XP tanpa mengubah bukti kemampuan
+00:19 +105: E:/belajar/rpl/numi/app/test/state/numi_controller_test.dart: kelas dan nama tidak sah ditolak sebelum menyimpan
+00:19 +106: E:/belajar/rpl/numi/app/test/state/numi_controller_test.dart: ubah kelas menjaga ID dan seluruh riwayat, gagal simpan menjaga kelas lama
+00:19 +107: E:/belajar/rpl/numi/app/test/widget/akun_app_test.dart: bootstrap tanpa konfigurasi tidak membuka demo atau data lama
+00:20 +108: E:/belajar/rpl/numi/app/test/widget/alur_awal_test.dart: siswa baru melewati cerita lalu mengisi profil sampai diagnostic
+00:22 +109: E:/belajar/rpl/numi/app/test/widget/akun_app_test.dart: wali dapat membuat dan mengubah profil dari form enam kelas
+00:22 +110: E:/belajar/rpl/numi/app/test/widget/akun_app_test.dart: wali dapat membuat dan mengubah profil dari form enam kelas
+00:22 +111: E:/belajar/rpl/numi/app/test/widget/akun_app_test.dart: wali dapat membuat dan mengubah profil dari form enam kelas
+00:22 +112: E:/belajar/rpl/numi/app/test/widget/akun_app_test.dart: wali dapat membuat dan mengubah profil dari form enam kelas
+00:22 +113: E:/belajar/rpl/numi/app/test/widget/akun_app_test.dart: wali dapat membuat dan mengubah profil dari form enam kelas
+00:23 +114: E:/belajar/rpl/numi/app/test/widget/bukti_skill_ui_test.dart: hasil diagnostic tidak menampilkan penguasaan topik yang belum diuji
+00:23 +115: E:/belajar/rpl/numi/app/test/widget/checkpoint_alur_ui_test.dart: diagnostic pulih lengkap: gagal simpan hasil terlihat dan retry tidak mengulang respons
+00:23 +116: E:/belajar/rpl/numi/app/test/widget/checkpoint_alur_ui_test.dart: diagnostic pulih lengkap: gagal simpan hasil terlihat dan retry tidak mengulang respons
+00:23 +117: E:/belajar/rpl/numi/app/test/widget/checkpoint_alur_ui_test.dart: diagnostic pulih lengkap: gagal simpan hasil terlihat dan retry tidak mengulang respons
+00:23 +118: E:/belajar/rpl/numi/app/test/widget/checkpoint_alur_ui_test.dart: diagnostic pulih lengkap: gagal simpan hasil terlihat dan retry tidak mengulang respons
+00:24 +119: E:/belajar/rpl/numi/app/test/widget/checkpoint_alur_ui_test.dart: diagnostic pulih lengkap: gagal simpan hasil terlihat dan retry tidak mengulang respons
+00:24 +120: E:/belajar/rpl/numi/app/test/widget/checkpoint_mastery_ui_test.dart: lima respons pulih tanpa hasil: finalisasi gagal dapat dicoba lagi
+00:24 +121: E:/belajar/rpl/numi/app/test/widget/responsive_test.dart: profil dan navigasi dapat dipakai pada Size(320.0, 568.0)
+00:24 +122: E:/belajar/rpl/numi/app/test/widget/responsive_test.dart: profil dan navigasi dapat dipakai pada Size(320.0, 568.0)
+00:24 +123: E:/belajar/rpl/numi/app/test/widget/responsive_test.dart: profil dan navigasi dapat dipakai pada Size(320.0, 568.0)
+00:24 +124: E:/belajar/rpl/numi/app/test/widget/responsive_test.dart: profil dan navigasi dapat dipakai pada Size(320.0, 568.0)
+00:24 +125: E:/belajar/rpl/numi/app/test/widget/responsive_test.dart: profil dan navigasi dapat dipakai pada Size(320.0, 568.0)
+00:24 +126: E:/belajar/rpl/numi/app/test/widget/responsive_test.dart: profil dan navigasi dapat dipakai pada Size(320.0, 568.0)
+00:25 +127: E:/belajar/rpl/numi/app/test/widget/akun_app_test.dart: ganti profil membuang route soal dan memuat progres anak tujuan
+00:25 +128: E:/belajar/rpl/numi/app/test/widget/akun_app_test.dart: ganti profil membuang route soal dan memuat progres anak tujuan
+00:26 +129: E:/belajar/rpl/numi/app/test/widget/responsive_test.dart: profil dan navigasi dapat dipakai pada Size(390.0, 844.0)
+00:26 +130: E:/belajar/rpl/numi/app/test/widget/responsive_test.dart: soal, feedback, dan navigasi utama tidak terpotong pada Size(390.0, 844.0)
+00:26 +131: E:/belajar/rpl/numi/app/test/widget/responsive_test.dart: profil dan navigasi dapat dipakai pada Size(844.0, 390.0)
+00:27 +132: E:/belajar/rpl/numi/app/test/widget/responsive_test.dart: soal, feedback, dan navigasi utama tidak terpotong pada Size(844.0, 390.0)
+00:27 +133: E:/belajar/rpl/numi/app/test/widget/responsive_test.dart: profil dan navigasi dapat dipakai pada Size(1024.0, 768.0)
+00:28 +134: E:/belajar/rpl/numi/app/test/widget/responsive_test.dart: soal, feedback, dan navigasi utama tidak terpotong pada Size(1024.0, 768.0)
+00:28 +135: E:/belajar/rpl/numi/app/test/widget/responsive_test.dart: profil dan navigasi dapat dipakai pada Size(1440.0, 900.0)
+00:28 +136: E:/belajar/rpl/numi/app/test/widget/responsive_test.dart: soal, feedback, dan navigasi utama tidak terpotong pada Size(1440.0, 900.0)
+00:29 +137: E:/belajar/rpl/numi/app/test/widget/responsive_test.dart: soal landscape tetap terbaca dengan pembesaran teks
+00:29 +138: All tests passed!

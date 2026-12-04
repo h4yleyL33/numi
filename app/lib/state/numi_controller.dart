@@ -33,6 +33,9 @@ final dataAwalProvider = Provider<DataBelajar>((ref) => const DataBelajar());
 /// Sumber waktu. Diganti di pengujian supaya streak bisa diuji per tanggal.
 final jamProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
+/// Aksi opsional dari `AkunApp` untuk kembali ke pemilih profil anak dari Ruang Wali.
+final aksiKelolaProfilProvider = Provider<void Function()?>((ref) => null);
+
 final learningPathProvider = Provider(
   (ref) => LearningPathService(daftarTopik),
 );

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/krayon.dart';
+import '../../core/widgets/latar_samudra_hidup.dart';
 import '../../data/models/companion_message.dart';
 import '../../state/numi_controller.dart';
 import '../diagnostic/diagnostic_intro_screen.dart';
@@ -42,7 +42,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: LatarKrayon(
+      body: LatarSamudraHidup(
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(16),
@@ -50,7 +50,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 const NumiMascot(
-                  ukuran: 170,
+                  ukuran: 164,
                   ekspresi: EkspresiMaskot.senang,
                   melayang: false,
                 ),
@@ -67,11 +67,22 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                     ),
                   ),
                   child: Container(
-                    constraints: const BoxConstraints(maxWidth: 320),
+                    constraints: const BoxConstraints(maxWidth: 300),
                     width: double.infinity,
-                    decoration: kertasKrayon('panel-cerita'),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.94),
+                      borderRadius: BorderRadius.circular(28),
+                      border: Border.all(color: NumiWarna.cahaya, width: 2.4),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0x280D3644),
+                          blurRadius: 18,
+                          offset: Offset(0, 8),
+                        ),
+                      ],
+                    ),
                     padding: const EdgeInsets.symmetric(
-                      vertical: 18,
+                      vertical: 16,
                       horizontal: 14,
                     ),
                     child: Column(
@@ -79,14 +90,14 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                         Text(
                           'Numi',
                           style: Theme.of(context).textTheme.displaySmall
-                              ?.copyWith(fontSize: 56, letterSpacing: 2),
+                              ?.copyWith(fontSize: 52, letterSpacing: 2),
                         ),
                         const Text(
-                          'Petualangan di Samudra Angka',
+                          'Samudra Angka',
                           style: TextStyle(
-                            color: NumiWarna.tinta,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
+                            color: NumiWarna.tintaPudar,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w800,
                           ),
                         ),
                       ],

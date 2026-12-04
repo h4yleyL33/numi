@@ -1,0 +1,8 @@
+00:00 +0: loading E:/belajar/rpl/numi/app/test/data/database_checkpoint_test.dart
+00:00 +0: file profil memulihkan blok adaptif berikutnya dan pembahasan lesson, saudara tetap terpisah
+00:00 +1: database dibuka sesudah UID diperiksa dan kegagalan buka bisa dicoba lagi
+00:00 +2: migrasi cache ber-UID menjaga progres dan checkpoint pulih dari file
+00:00 +3: snapshot dari sesi lain ditolak, perubahan profil saudara tetap utuh
+00:00 +4: database tertutup menolak simpan dan demo reset tidak menghidupkan cache lama
+00:00 +5: cache ber-UID rusak tidak diimpor atau ditimpa database
+00:00 +6: All tests passed!

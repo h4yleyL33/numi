@@ -1,0 +1,13 @@
+00:00 +0: loading E:/belajar/rpl/numi/app/test/widget/responsive_test.dart
+00:00 +0: profil dan navigasi dapat dipakai pada Size(320.0, 568.0)
+00:01 +1: soal, feedback, dan navigasi utama tidak terpotong pada Size(320.0, 568.0)
+00:01 +2: profil dan navigasi dapat dipakai pada Size(390.0, 844.0)
+00:01 +3: soal, feedback, dan navigasi utama tidak terpotong pada Size(390.0, 844.0)
+00:02 +4: profil dan navigasi dapat dipakai pada Size(844.0, 390.0)
+00:02 +5: soal, feedback, dan navigasi utama tidak terpotong pada Size(844.0, 390.0)
+00:02 +6: profil dan navigasi dapat dipakai pada Size(1024.0, 768.0)
+00:02 +7: soal, feedback, dan navigasi utama tidak terpotong pada Size(1024.0, 768.0)
+00:02 +8: profil dan navigasi dapat dipakai pada Size(1440.0, 900.0)
+00:03 +9: soal, feedback, dan navigasi utama tidak terpotong pada Size(1440.0, 900.0)
+00:03 +10: soal landscape tetap terbaca dengan pembesaran teks
+00:03 +11: All tests passed!

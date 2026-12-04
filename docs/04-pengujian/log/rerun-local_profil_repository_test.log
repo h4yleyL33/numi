@@ -1,0 +1,11 @@
+00:00 +0: loading E:/belajar/rpl/numi/app/test/data/local_profil_repository_test.dart
+00:00 +0: tulis tertunda saat logout tidak diterbitkan ke akun baru
+00:00 +1: sesi profil yang sudah ditutup menolak akses dan simpan lama
+00:00 +2: gagal tulis menahan perubahan dan antrean tetap bisa dipakai untuk retry
+00:00 +3: tanpa login dan UID berbeda tidak dapat membuka daftar atau data profil
+00:00 +4: dua profil mempertahankan riwayat sendiri saat kelas diubah dan data dimuat ulang
+00:00 +5: data profil lain tidak dapat ditulis ke konteks profil aktif
+00:00 +6: penambahan serentak tidak saling menimpa dan nama/kelas tidak sah ditolak
+00:00 +7: reset progres menjaga identitas profil dan profil saudara
+00:00 +8: cache rusak ditampilkan sebagai galat dan tidak ditimpa
+00:00 +9: All tests passed!

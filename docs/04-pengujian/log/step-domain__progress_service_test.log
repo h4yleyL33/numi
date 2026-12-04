@@ -1,0 +1,9 @@
+00:00 +0: loading E:/belajar/rpl/numi/app/test/domain/progress_service_test.dart
+00:00 +0: level naik setiap 100 XP
+00:00 +1: streak dihitung dari hari berturut-turut sampai hari ini
+00:00 +2: streak berakhir kemarin masih hidup tetapi terancam
+00:00 +3: streak putus kalau satu hari terlewat
+00:00 +4: catat aktivitas menambah hari baru atau menambah hitungan hari yang sama
+00:00 +5: lencana pemula, teliti, dan cepat terbuka setelah lesson sempurna yang cepat
+00:00 +6: lencana yang sudah dimiliki tidak diberikan lagi
+00:00 +7: All tests passed!

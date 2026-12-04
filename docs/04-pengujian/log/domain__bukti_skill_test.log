@@ -1,0 +1,8 @@
+00:00 +0: loading E:/belajar/rpl/numi/app/test/domain/bukti_skill_test.dart
+00:00 +0: cache dua butir tidak dapat mengklaim bukti penguasaan awal
+00:00 +1: rekomendasi untuk jangkar belum diuji tetap tersedia dan menjelaskan alasannya
+00:00 +2: akses terbuka tidak berarti sudah diuji atau dikuasai
+00:00 +3: status gabungan lama tidak diangkat menjadi bukti penguasaan
+00:00 +4: bukti dan akses disimpan terpisah saat dimuat ulang
+00:00 +5: prasyarat indikasi siap membuka akses tanpa memberi bukti ke anak topik
+00:00 +6: All tests passed!

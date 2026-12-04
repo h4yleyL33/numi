@@ -3,15 +3,15 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/theme/app_theme.dart';
 import '../../data/models/companion_message.dart';
+import '../../data/models/topik.dart';
 import '../../state/numi_controller.dart';
 import '../mascot/mascot_bubble.dart';
-import '../progress/progress_screen.dart';
 import '../skill_map/skill_map_screen.dart';
 
-/// Kerangka halaman utama: peta dan progres, ditambah pesan maskot yang muncul
-/// saat aplikasi dibuka (UC-007).
+/// Kerangka beranda tunggal **`Samudra Angka`** tanpa tab bawah:
+/// 1 tombol utama `MAIN` + 2 tombol sudut atas (`Progres` & `Lemari Petualang`)
+/// dikelola langsung di [SkillMapScreen], dilengkapi sapaan `Numi` adaptif fase.
 class HomeShell extends ConsumerStatefulWidget {
   const HomeShell({super.key});
 
@@ -20,18 +20,28 @@ class HomeShell extends ConsumerStatefulWidget {
 }
 
 class _HomeShellState extends ConsumerState<HomeShell> {
-  int _tab = 0;
   CompanionMessage? _pesan;
+  Timer? _tundaCek;
   Timer? _tutup;
+
+  static const _pemicuPentingFaseBKeAtas = {
+    JenisTrigger.streakTerancam,
+    JenisTrigger.lamaTidakAktif,
+    JenisTrigger.masteryLulus,
+    JenisTrigger.levelNaik,
+    JenisTrigger.badgeBaru,
+  };
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _cekPesan());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _tundaCek = Timer(const Duration(milliseconds: 700), _cekPesan);
+    });
   }
 
   Future<void> _cekPesan() async {
-    await Future<void>.delayed(const Duration(milliseconds: 700));
     if (!mounted) return;
     CompanionMessage? pesan;
     try {
@@ -39,10 +49,20 @@ class _HomeShellState extends ConsumerState<HomeShell> {
           .read(numiControllerProvider.notifier)
           .periksaPesanMaskot();
     } catch (_) {
-      // Sesi yang ditutup atau simpan gagal tidak boleh membuka pesan lama.
       return;
     }
     if (!mounted || pesan == null) return;
+    final data = ref.read(numiControllerProvider);
+    final rek = ref.read(learningPathProvider).rekomendasi(data);
+    final faseAktif = rek?.topik.fase ?? Fase.a;
+    // Keramaian adaptif fase: Fase B–C hanya tampilkan momen penting.
+    if (faseAktif != Fase.a &&
+        !_pemicuPentingFaseBKeAtas.contains(pesan.trigger)) {
+      unawaited(
+        ref.read(numiControllerProvider.notifier).tandaiPesanDibaca(pesan.id),
+      );
+      return;
+    }
     setState(() => _pesan = pesan);
     _tutup = Timer(const Duration(seconds: 7), _sembunyikan);
   }
@@ -56,98 +76,42 @@ class _HomeShellState extends ConsumerState<HomeShell> {
           .read(numiControllerProvider.notifier)
           .tandaiPesanDibaca(pesan.id);
     } catch (_) {
-      // Pesan sudah ditutup; status baca dapat diperiksa pada pembukaan berikutnya.
+      // Pesan sudah ditutup.
     }
   }
 
   @override
   void dispose() {
+    _tundaCek?.cancel();
     _tutup?.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, batas) {
-        final mendatar = batas.maxWidth >= 700;
-        return Scaffold(
-          body: Row(
-            children: [
-              if (mendatar)
-                SafeArea(
-                  child: NavigationRail(
-                    backgroundColor: NumiWarna.kartu,
-                    indicatorColor: NumiWarna.cahayaMuda,
-                    labelType: NavigationRailLabelType.all,
-                    selectedIndex: _tab,
-                    onDestinationSelected: (i) => setState(() => _tab = i),
-                    destinations: const [
-                      NavigationRailDestination(
-                        icon: Icon(Icons.map_outlined),
-                        selectedIcon: Icon(Icons.map_rounded),
-                        label: Text('Peta'),
-                      ),
-                      NavigationRailDestination(
-                        icon: Icon(Icons.emoji_events_outlined),
-                        selectedIcon: Icon(Icons.emoji_events_rounded),
-                        label: Text('Progres'),
-                      ),
-                    ],
-                  ),
-                ),
-              Expanded(
-                child: Stack(
-                  children: [
-                    IndexedStack(
-                      index: _tab,
-                      children: const [SkillMapScreen(), ProgressScreen()],
+    return Scaffold(
+      body: Stack(
+        children: [
+          const SkillMapScreen(),
+          AnimatedPositioned(
+            duration: const Duration(milliseconds: 450),
+            curve: Curves.easeOutBack,
+            left: 12,
+            right: 12,
+            bottom: _pesan == null ? -240 : 104,
+            child: GestureDetector(
+              onTap: _sembunyikan,
+              child: _pesan == null
+                  ? const SizedBox(height: 120)
+                  : MascotBubble(
+                      teks: _pesan!.isi,
+                      ekspresi: _pesan!.ekspresi,
+                      ukuranMaskot: 76,
                     ),
-                    if (_tab == 0)
-                      AnimatedPositioned(
-                        duration: const Duration(milliseconds: 500),
-                        curve: Curves.easeOutBack,
-                        left: 12,
-                        right: 12,
-                        bottom: _pesan == null ? -220 : 12,
-                        child: GestureDetector(
-                          onTap: _sembunyikan,
-                          child: _pesan == null
-                              ? const SizedBox(height: 160)
-                              : MascotBubble(
-                                  teks: _pesan!.isi,
-                                  ekspresi: _pesan!.ekspresi,
-                                  ukuranMaskot: 88,
-                                ),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ],
+            ),
           ),
-          bottomNavigationBar: mendatar
-              ? null
-              : NavigationBar(
-                  backgroundColor: NumiWarna.kartu,
-                  indicatorColor: NumiWarna.cahayaMuda,
-                  selectedIndex: _tab,
-                  onDestinationSelected: (i) => setState(() => _tab = i),
-                  destinations: const [
-                    NavigationDestination(
-                      icon: Icon(Icons.map_outlined),
-                      selectedIcon: Icon(Icons.map_rounded),
-                      label: 'Peta',
-                    ),
-                    NavigationDestination(
-                      icon: Icon(Icons.emoji_events_outlined),
-                      selectedIcon: Icon(Icons.emoji_events_rounded),
-                      label: 'Progres',
-                    ),
-                  ],
-                ),
-        );
-      },
+        ],
+      ),
     );
   }
 }

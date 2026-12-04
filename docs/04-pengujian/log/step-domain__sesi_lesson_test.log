@@ -1,0 +1,4 @@
+00:00 +0: loading E:/belajar/rpl/numi/app/test/domain/sesi_lesson_test.dart
+00:00 +0: checkpoint mastery versi 4 tetap terbaca saat metadata lesson belum ada
+00:00 +1: lesson memulihkan pembahasan dan Lanjut idempoten sebelum respons berikutnya
+00:00 +2: All tests passed!

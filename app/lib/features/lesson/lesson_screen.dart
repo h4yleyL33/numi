@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/audio/layanan_audio_numi.dart';
+import '../../core/audio/tombol_audio_anak.dart';
 import '../../core/config/app_config.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/krayon.dart';
+import '../../core/widgets/latar_samudra_hidup.dart';
 import '../../core/widgets/teks_matematika.dart';
 import '../../core/widgets/tombol_numi.dart';
 import '../../data/content/daftar_topik.dart';
@@ -13,6 +17,10 @@ import '../../data/models/companion_message.dart';
 import '../../data/models/lesson.dart';
 import '../../data/models/soal.dart';
 import '../../data/models/sesi_soal.dart';
+import '../../data/models/topik.dart';
+import '../../domain/katalog_lemari_petualang.dart';
+import '../interactive/panggung_penjelasan_interaktif.dart';
+import '../mascot/numi_mascot.dart';
 import '../quiz/gagal_simpan_sesi.dart';
 import '../../state/numi_controller.dart';
 import '../mascot/mascot_bubble.dart';
@@ -38,12 +46,18 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   SesiSoal? _sesi;
   List<Soal>? _soalBaru;
   RingkasanSesi? _ringkasan;
+  List<ItemLemari> _hadiahLemariBaru = const [];
   Future<void> Function()? _cobaLagi;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _siapkan());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final topik = topikById(widget.lesson.topikId);
+      unawaited(ref.read(layananAudioProvider).putarBgmWilayah(topik.wilayah));
+      _siapkan();
+    });
   }
 
   Future<void> _jalankan(Future<void> Function() aksi) async {
@@ -102,12 +116,21 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   }
 
   Future<void> _finalisasi() async {
+    final sebelum = ref.read(numiControllerProvider);
     final ringkasan = await ref
         .read(numiControllerProvider.notifier)
         .finalisasiLesson(widget.lesson.id, _sesi!.id);
     if (mounted) {
+      final sesudah = ref.read(numiControllerProvider);
+      if (ringkasan.lulus) {
+        unawaited(ref.read(layananAudioProvider).putarSfx(SfxNumi.sesiLulus));
+      }
       setState(() {
         _ringkasan = ringkasan;
+        _hadiahLemariBaru = KatalogLemariPetualang.hadiahBaruDariPerubahan(
+          sebelum,
+          sesudah,
+        );
         _tahap = _Tahap.hasil;
       });
     }
@@ -123,12 +146,18 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     final topik = topikById(widget.lesson.topikId);
     final sesi = _sesi;
     return Scaffold(
-      body: LatarKrayon(
+      body: LatarSamudraHidup(
         topikId: topik.id,
+        scrimKontras: _tahap == _Tahap.soal || _tahap == _Tahap.kenalan,
+        mercusuarMenyala: _tahap == _Tahap.hasil && (_ringkasan?.lulus ?? false),
         child: switch (_tahap) {
           _Tahap.kenalan => _Kenalan(
             lesson: widget.lesson,
             namaPulau: topik.namaPulau,
+            fase: topik.fase,
+            sudahPernahSelesai: ref
+                .read(numiControllerProvider)
+                .lessonSelesai(widget.lesson.id),
             onMulai: () => _jalankan(_buatSesi),
           ),
           _Tahap.soal => SafeArea(
@@ -163,6 +192,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
           _Tahap.gagal => GagalSimpanSesi(onCobaLagi: _cobaLagi!),
           _Tahap.hasil => HasilSesiView(
             ringkasan: _ringkasan!,
+            hadiahLemariBaru: _hadiahLemariBaru,
             catatan: 'Hasil dan XP tersimpan di perangkat ini. Membuka hasil kembali tidak menambah XP.',
             judul: _ringkasan!.lulus ? 'Lesson selesai!' : 'Sedikit lagi!',
             tombolUtama: _ringkasan!.lulus ? 'Kembali ke Peta' : 'Coba lagi',
@@ -184,11 +214,15 @@ class _Kenalan extends StatefulWidget {
   const _Kenalan({
     required this.lesson,
     required this.namaPulau,
+    required this.fase,
+    required this.sudahPernahSelesai,
     required this.onMulai,
   });
 
   final Lesson lesson;
   final String namaPulau;
+  final Fase fase;
+  final bool sudahPernahSelesai;
   final VoidCallback onMulai;
 
   @override
@@ -196,98 +230,209 @@ class _Kenalan extends StatefulWidget {
 }
 
 class _KenalanState extends State<_Kenalan> {
-  int _terbuka = 0;
+  int _indeks = 0;
+  bool _langkahTuntas = false;
+  LayananAudioNumi? _audioTerakhir;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _putarSuaraLangkah();
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _audioTerakhir = AudioNumiScope.mungkinDari(context);
+  }
+
+  @override
+  void dispose() {
+    unawaited(_audioTerakhir?.hentikanSuara());
+    super.dispose();
+  }
+
+  void _putarSuaraLangkah() {
+    final audio = AudioNumiScope.mungkinDari(context);
+    if (audio == null) return;
+    final langkahInteraktif = widget.lesson.langkahKenalan;
+    if (langkahInteraktif.isEmpty || _indeks >= langkahInteraktif.length) return;
+    final langkah = langkahInteraktif[_indeks];
+    final teks = langkah.teksPendek;
+    if (langkah.kunciAudio != null) {
+      unawaited(
+        audio.putarNarasiOgg(
+          langkah.kunciAudio!,
+          teksFallback: teks,
+          fase: widget.fase,
+        ),
+      );
+    } else {
+      unawaited(audio.bacakanTeks(teks, fase: widget.fase));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final poin = widget.lesson.penjelasan;
-    final habis = _terbuka >= poin.length - 1;
+    final langkahInteraktif = widget.lesson.langkahKenalan;
+    final pakaiInteraktif = langkahInteraktif.isNotEmpty;
+    final total = pakaiInteraktif
+        ? langkahInteraktif.length
+        : widget.lesson.penjelasan.length;
+    final habis = _indeks >= total - 1;
+    final faseA = widget.fase == Fase.a;
+
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
               children: [
                 IconButton(
+                  tooltip: 'Keluar',
                   icon: const Icon(Icons.close_rounded, size: 30),
-                  onPressed: () => Navigator.of(context).pop(),
+                  onPressed: () {
+                    unawaited(
+                      AudioNumiScope.mungkinDari(context)?.hentikanSuara(),
+                    );
+                    Navigator.of(context).pop();
+                  },
                 ),
                 Expanded(
                   child: Text(
                     widget.namaPulau,
+                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       fontWeight: FontWeight.w800,
                       color: NumiWarna.tintaPudar,
                     ),
                   ),
                 ),
+                if (widget.sudahPernahSelesai)
+                  TextButton(
+                    onPressed: () {
+                      unawaited(
+                        AudioNumiScope.mungkinDari(context)?.hentikanSuara(),
+                      );
+                      widget.onMulai();
+                    },
+                    child: const Text(
+                      'Langsung latihan',
+                      style: TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                const TombolMuteAnak(),
               ],
             ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (var i = 0; i < total; i++)
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 240),
+                    margin: const EdgeInsets.symmetric(horizontal: 4),
+                    width: i == _indeks ? 28 : 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: i <= _indeks ? NumiWarna.cahaya : NumiWarna.garis,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 10),
             Expanded(
               child: ListView(
                 children: [
-                  Text(
-                    widget.lesson.judul,
-                    style: Theme.of(context).textTheme.headlineMedium,
+                  Row(
+                    children: [
+                      NumiMascot(
+                        ukuran: faseA ? 76 : 62,
+                        ekspresi: habis
+                            ? EkspresiMaskot.semangat
+                            : EkspresiMaskot.senang,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          widget.lesson.judul,
+                          style: Theme.of(context).textTheme.headlineSmall,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 16),
-                  if (widget.lesson.contoh != null)
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 24,
-                        horizontal: 12,
+                  const SizedBox(height: 12),
+                  if (pakaiInteraktif)
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 260),
+                      child: PanggungPenjelasanInteraktif(
+                        key: ValueKey('${widget.lesson.id}-$_indeks'),
+                        langkah: langkahInteraktif[_indeks],
+                        fase: widget.fase,
+                        mode: ModePenjelasanInteraktif.kenalan,
+                        onStatusTuntas: (tuntas) {
+                          if (_langkahTuntas != tuntas) {
+                            setState(() => _langkahTuntas = tuntas);
+                          }
+                        },
                       ),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(28),
-                        border: Border.all(color: NumiWarna.cahaya, width: 3),
+                    )
+                  else ...[
+                    if (widget.lesson.contoh != null)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 20,
+                          horizontal: 12,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(24),
+                          border: Border.all(color: NumiWarna.cahaya, width: 3),
+                        ),
+                        child: TeksMatematika(widget.lesson.contoh!, ukuran: 34),
                       ),
-                      child: TeksMatematika(widget.lesson.contoh!, ukuran: 38),
+                    const SizedBox(height: 12),
+                    MascotBubble(
+                      key: ValueKey(_indeks),
+                      teks: widget.lesson.penjelasan[_indeks],
+                      ukuranMaskot: 80,
+                      ekspresi: habis
+                          ? EkspresiMaskot.semangat
+                          : EkspresiMaskot.senang,
                     ),
-                  const SizedBox(height: 16),
-
-                  for (var i = 0; i < _terbuka && i < poin.length; i++)
-                    Container(
-                      margin: const EdgeInsets.only(bottom: 10),
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(18),
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Icon(
-                            Icons.check_circle_rounded,
-                            color: NumiWarna.benar,
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Text(
-                              poin[i],
-                              style: const TextStyle(fontSize: 16, height: 1.4),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  MascotBubble(
-                    key: ValueKey(_terbuka),
-                    teks: poin[_terbuka],
-                    ukuranMaskot: 84,
-                    ekspresi: habis
-                        ? EkspresiMaskot.semangat
-                        : EkspresiMaskot.senang,
-                  ),
+                  ],
                 ],
               ),
             ),
+            const SizedBox(height: 10),
             TombolNumi(
-              label: habis ? 'Ayo latihan!' : 'Lalu?',
+              label: habis ? 'Ayo latihan!' : 'Lanjut',
               lebar: double.infinity,
-              onTap: habis ? widget.onMulai : () => setState(() => _terbuka++),
+              tinggi: faseA ? 64 : 54,
+              warna: _langkahTuntas ? NumiWarna.benar : NumiWarna.cahaya,
+              warnaTeks: _langkahTuntas ? Colors.white : NumiWarna.tinta,
+              ikon: _langkahTuntas ? Icons.arrow_forward_rounded : null,
+              onTap: habis
+                  ? () {
+                      final audio = AudioNumiScope.mungkinDari(context);
+                      unawaited(audio?.hentikanSuara());
+                      unawaited(audio?.putarSfx(SfxNumi.kenalanSelesai));
+                      widget.onMulai();
+                    }
+                  : () {
+                      final audio = AudioNumiScope.mungkinDari(context);
+                      unawaited(audio?.hentikanSuara());
+                      unawaited(audio?.putarSfx(SfxNumi.tombolKetuk));
+                      setState(() {
+                        _indeks++;
+                        _langkahTuntas = false;
+                      });
+                      _putarSuaraLangkah();
+                    },
             ),
           ],
         ),

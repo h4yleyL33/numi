@@ -1,0 +1,9 @@
+00:00 +0: loading E:/belajar/rpl/numi/app/test/widget/akun_app_test.dart
+00:00 +0: bootstrap tanpa konfigurasi tidak membuka demo atau data lama
+00:00 +1: wali dapat membuat dan mengubah profil dari form enam kelas
+00:01 +2: gagal keluar memberi retry dan tidak kembali ke layar belajar
+00:01 +3: layar masuk terbaca pada Size(360.0, 640.0) dengan teks besar
+00:01 +4: layar masuk terbaca pada Size(844.0, 390.0) dengan teks besar
+00:01 +5: batal/gagal login tidak memuat profil, retry baru membuka profil
+00:01 +6: ganti profil membuang route soal dan memuat progres anak tujuan
+00:02 +7: All tests passed!

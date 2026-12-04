@@ -1,0 +1,39 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam dpi 160
+skinparam nodesep 25
+skinparam ranksep 35
+top to bottom direction
+title Deployment Diagram Numi - Android QA
+node "HP wali / siswa" as HP <<device>> {
+  node "Android 8.0+ / API 26+" as Android <<executionEnvironment>> {
+    artifact "numi.apk\nFlutter + Firebase SDK\nKonten belajar" as APK
+    database "Sembast\nProfil, progres, checkpoint\nTerpisah per UID" as DB
+    artifact "SharedPreferences\nIzin cloud / preferensi" as Pref
+  }
+}
+node "Google + Firebase Auth\n<<managed service>>" as Auth
+node "Firebase: numi-imun\n<<managed cloud>>" as Firebase {
+  database "Cloud Firestore (default)\nJakarta / asia-southeast2" as FS
+  artifact "firestore.rules\nfirestore.indexes.json" as Rules
+}
+APK -- DB : baca / tulis
+APK -- Pref : baca / tulis
+APK -- Auth : HTTPS / TLS\nlogin wali
+APK -- FS : SDK Firestore / TLS\nsinkronisasi opsional
+Rules ..> FS : konfigurasi akses / indeks
+note bottom of FS
+  Snapshot profil:
+  wali/{uid}/profil/{profilId}
+  Akses dibatasi UID wali.
+end note
+legend bottom
+  Node: perangkat / lingkungan eksekusi.
+  Artifact: berkas aplikasi atau konfigurasi.
+  Garis: komunikasi, bukan urutan proses.
+  Hasil belajar disimpan lokal sebelum sinkronisasi.
+endlegend
+@enduml

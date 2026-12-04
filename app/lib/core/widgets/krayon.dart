@@ -1,43 +1,38 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_theme.dart';
+import 'latar_samudra_hidup.dart';
 
 const _folder = 'assets/krayon';
 
+/// Pembungkus latar kompatibel-mundur yang kini mendelegasikan ke
+/// [LatarSamudraHidup] ber-animasi 2.5D dengan tekstur WebP ringan.
 class LatarKrayon extends StatelessWidget {
   const LatarKrayon({
     super.key,
     required this.child,
     this.topikId,
     this.ilustrasi,
+    this.scrimKontras = false,
+    this.mercusuarMenyala = false,
+    this.animasiAktif = true,
   });
 
   final Widget child;
   final String? topikId;
   final String? ilustrasi;
+  final bool scrimKontras;
+  final bool mercusuarMenyala;
+  final bool animasiAktif;
 
   @override
-  Widget build(BuildContext context) {
-    final latar =
-        ilustrasi ??
-        switch (topikId) {
-          'T03' => 'pulau-pelangi',
-          'T05' => 'pulau-pecahan',
-          _ => 'samudra',
-        };
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        const ColoredBox(color: NumiWarna.krem),
-        Image.asset(
-          '$_folder/$latar.png',
-          fit: BoxFit.cover,
-          excludeFromSemantics: true,
-        ),
-        child,
-      ],
-    );
-  }
+  Widget build(BuildContext context) => LatarSamudraHidup(
+    topikId: topikId,
+    ilustrasi: ilustrasi,
+    scrimKontras: scrimKontras,
+    mercusuarMenyala: mercusuarMenyala,
+    animasiAktif: animasiAktif,
+    child: child,
+  );
 }
 
 BoxDecoration kertasKrayon(String aset) => BoxDecoration(
@@ -55,7 +50,7 @@ int? kolomPulauKrayon(String topikId) => switch (topikId) {
   _ => null,
 };
 
-/// Menampilkan satu bagian atlas sesuai posisi dan potongan di Figma.
+/// Menampilkan satu bagian atlas WebP sesuai posisi dan potongan di Figma.
 class IlustrasiKrayon extends StatelessWidget {
   const IlustrasiKrayon({
     super.key,
@@ -86,7 +81,7 @@ class IlustrasiKrayon extends StatelessWidget {
         child: Transform.translate(
           offset: Offset(-lebar * kolom, -tinggi * posisiY),
           child: Image.asset(
-            '$_folder/atlas.png',
+            '$_folder/atlas.webp',
             fit: BoxFit.fill,
             excludeFromSemantics: true,
           ),

@@ -2,6 +2,7 @@ import 'dart:math';
 import 'dart:convert';
 
 import '../../core/utils/tanggal.dart';
+import '../models/penjelasan_interaktif.dart';
 import '../models/soal.dart';
 
 typedef _Templat = Soal Function(int tingkat);
@@ -45,7 +46,8 @@ class GeneratorSoal {
         ..remove('penjelasan')
         ..remove('versi')
         ..remove('tingkat')
-        ..remove('statusValidasi'),
+        ..remove('statusValidasi')
+        ..remove('penjelasanInteraktif'),
     );
     final isiTerpakai = hindariButir.map(isi).toSet();
     final mulai = _rng.nextInt(templat.length);
@@ -179,6 +181,21 @@ class GeneratorSoal {
       pilihan: _opsiAngka(n, sebar: 2, min: 1),
       jawabanBenar: '$n',
       penjelasan: 'Sentuh satu per satu sambil membilang. Semuanya ada $n.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: 'Ada $n $benda',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Ketuk benda satu per satu sampai $n.',
+            labelAksi: 'Hitung 1..$n',
+            spec: SpecMejaBenda(
+              mode: ModeMejaBenda.hitungUrut,
+              ikonBenda: benda,
+              jumlahA: n,
+              simbolAkhir: 'Semuanya ada $n',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -196,6 +213,23 @@ class GeneratorSoal {
       pilihan: const ['<', '=', '>'],
       jawabanBenar: tanda,
       penjelasan: '$a ${_kataBanding(tanda)} $b, jadi tandanya $tanda.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$a $tanda $b',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Bandingkan dua baris benda ini yuk!',
+            labelAksi: 'Sejajarkan',
+            spec: SpecMejaBenda(
+              mode: ModeMejaBenda.bandingDuaKumpulan,
+              ikonBenda: '🪨',
+              jumlahA: a,
+              jumlahB: b,
+              tandaBanding: tanda,
+              simbolAkhir: '$a $tanda $b',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -212,6 +246,22 @@ class GeneratorSoal {
       jawabanBenar: '${s + 2}',
       penjelasan:
           'Bilangannya naik satu-satu: $s, ${s + 1}, ${s + 2}, ${s + 3}.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$s, ${s + 1}, ${s + 2}, ${s + 3}',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Lompat satu-satu dari $s menuju ${s + 2}.',
+            labelAksi: 'Lompat +1',
+            spec: SpecJalurLompat(
+              mode: ModeJalurLompat.urutan,
+              mulai: s,
+              langkahA: 1,
+              target: s + 2,
+              simbolAkhir: 'Bilangan hilang: ${s + 2}',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -232,6 +282,24 @@ class GeneratorSoal {
       pilihan: _acakUrutan(pasangan.map((p) => p.kanan)),
       jawabanBenar: pasangan.map((p) => p.kanan).join('|'),
       penjelasan: 'Hitung benda di tiap baris, lalu cari angka yang sama.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: 'Hitung tiap kelompok benda',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Hitung satu pasangan dulu ya!',
+            labelAksi: 'Hitung pasangan',
+            spec: SpecMejaBenda(
+              mode: ModeMejaBenda.fokusPasangan,
+              ikonBenda: benda,
+              jumlahA: angka.first,
+              ringkasanPasangan: [
+                for (final p in pasangan) '${p.kiri} = ${p.kanan}',
+              ],
+              simbolAkhir: '${pasangan.first.kiri} = ${pasangan.first.kanan}',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -246,6 +314,22 @@ class GeneratorSoal {
       pilihan: _opsiAngka(n + 1, sebar: 2, min: 1),
       jawabanBenar: '${n + 1}',
       penjelasan: 'Sesudah $n berarti tambah satu, yaitu ${n + 1}.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$n -> ${n + 1}',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Lompat satu langkah dari $n ke ${n + 1}.',
+            labelAksi: 'Lompat +1',
+            spec: SpecJalurLompat(
+              mode: ModeJalurLompat.lompatMaju,
+              mulai: n,
+              langkahA: 1,
+              target: n + 1,
+              simbolAkhir: 'Sesudah $n adalah ${n + 1}',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -271,6 +355,20 @@ class GeneratorSoal {
       jawabanBenar: '${puluhan * 10}',
       penjelasan:
           'Angka $puluhan ada di tempat puluhan, jadi nilainya ${puluhan * 10}.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$n -> $puluhan puluhan = ${puluhan * 10}',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Lihat $puluhan batang puluhan nilainya ${puluhan * 10}.',
+            labelAksi: 'Sorot puluhan',
+            spec: SpecPapanNilaiTempat(
+              mode: ModeNilaiTempat.balokPuluhanSatuan,
+              angkaA: n,
+              simbolAkhir: '$puluhan puluhan = ${puluhan * 10}',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -288,6 +386,20 @@ class GeneratorSoal {
       pilihan: _lengkapi({'$satuan', '${n ~/ 10}', '$puluh'}, satuan),
       jawabanBenar: '$satuan',
       penjelasan: '$n terdiri dari $puluh dan $satuan.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$n = $puluh + $satuan',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Pecah $n jadi puluhan dan satuan.',
+            labelAksi: 'Urai bilangan',
+            spec: SpecPapanNilaiTempat(
+              mode: ModeNilaiTempat.uraiPuluhanSatuan,
+              angkaA: n,
+              simbolAkhir: '$n = $puluh + $satuan',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -305,6 +417,22 @@ class GeneratorSoal {
       pilihan: const ['<', '=', '>'],
       jawabanBenar: tanda,
       penjelasan: 'Bandingkan puluhannya dulu. $a ${_kataBanding(tanda)} $b.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$a $tanda $b',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Bandingkan batang puluhannya dulu ya!',
+            labelAksi: 'Bandingkan puluhan',
+            spec: SpecPapanNilaiTempat(
+              mode: ModeNilaiTempat.bandingPuluhan,
+              angkaA: a,
+              angkaB: b,
+              tandaBanding: tanda,
+              simbolAkhir: '$a $tanda $b',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -324,6 +452,21 @@ class GeneratorSoal {
       jawabanBenar: '$terbesar',
       penjelasan:
           'Lihat angka puluhannya dulu. Yang paling besar adalah $terbesar.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: 'Paling besar: $terbesar',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Urutkan batang dari kecil ke besar.',
+            labelAksi: 'Urutkan batang',
+            spec: SpecPapanNilaiTempat(
+              mode: ModeNilaiTempat.bandingEmpatBar,
+              angkaA: terbesar,
+              daftarBar: isi.toList()..sort(),
+              simbolAkhir: 'Terbesar = $terbesar',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -352,6 +495,22 @@ class GeneratorSoal {
       pilihan: _opsiAngka(a + b, sebar: 2, min: 1),
       jawabanBenar: '${a + b}',
       penjelasan: 'Hitung $a, lalu lanjutkan $b lagi. Semuanya ${a + b}.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$a + $b = ${a + b}',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Gabungkan $a dan $b jadi ${a + b}!',
+            labelAksi: 'Gabungkan',
+            spec: SpecMejaBenda(
+              mode: ModeMejaBenda.gabungDuaKelompok,
+              ikonBenda: benda,
+              jumlahA: a,
+              jumlahB: b,
+              simbolAkhir: '$a + $b = ${a + b}',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -370,6 +529,24 @@ class GeneratorSoal {
       penjelasan: cariTengah
           ? 'Dari $a ke ${a + b} kurang $b, jadi kotaknya $b.'
           : '$a ditambah $b sama dengan ${a + b}.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$a + $b = ${a + b}',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: cariTengah
+                ? 'Lompat dari $a ke ${a + b}: +$b langkah!'
+                : 'Mulai di $a, lompat maju $b langkah.',
+            labelAksi: 'Lompat +$b',
+            spec: SpecJalurLompat(
+              mode: ModeJalurLompat.lompatMaju,
+              mulai: a,
+              langkahA: b,
+              target: a + b,
+              simbolAkhir: '$a + $b = ${a + b}',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -390,6 +567,24 @@ class GeneratorSoal {
       pilihan: _acakUrutan(pasangan.map((p) => p.kanan)),
       jawabanBenar: pasangan.map((p) => p.kanan).join('|'),
       penjelasan: pasangan.map((p) => '${p.kiri} = ${p.kanan}').join(', '),
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '${pasangan.first.kiri} = ${pasangan.first.kanan}',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Lihat gabungan satu pasangan dulu!',
+            labelAksi: 'Lihat pasangan',
+            spec: SpecMejaBenda(
+              mode: ModeMejaBenda.fokusPasangan,
+              ikonBenda: '⭐',
+              jumlahA: int.parse(pasangan.first.kanan),
+              ringkasanPasangan: [
+                for (final p in pasangan) '${p.kiri} = ${p.kanan}',
+              ],
+              simbolAkhir: '${pasangan.first.kiri} = ${pasangan.first.kanan}',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -405,6 +600,22 @@ class GeneratorSoal {
       pilihan: _opsiAngka(a + b, sebar: 2, min: 1),
       jawabanBenar: '${a + b}',
       penjelasan: '$a + $b = ${a + b}.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$a + $b = ${a + b}',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Gabungkan $a dan $b jadi ${a + b}.',
+            labelAksi: 'Gabungkan',
+            spec: SpecMejaBenda(
+              mode: ModeMejaBenda.gabungDuaKelompok,
+              ikonBenda: '⭐',
+              jumlahA: a,
+              jumlahB: b,
+              simbolAkhir: '$a + $b = ${a + b}',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -432,6 +643,22 @@ class GeneratorSoal {
       pilihan: _opsiAngka(a - b, sebar: 2, min: 0),
       jawabanBenar: '${a - b}',
       penjelasan: 'Yang dicoret ada $b. Hitung yang tidak dicoret: ${a - b}.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$a - $b = ${a - b}',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Ambil $b benda, sisanya ${a - b}!',
+            labelAksi: 'Ambil $b',
+            spec: SpecMejaBenda(
+              mode: ModeMejaBenda.ambilCoret,
+              ikonBenda: benda,
+              jumlahA: a,
+              jumlahB: b,
+              simbolAkhir: '$a - $b = ${a - b}',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -450,6 +677,22 @@ class GeneratorSoal {
       penjelasan: cariTengah
           ? '$a dikurangi $b tinggal ${a - b}, jadi kotaknya $b.'
           : '$a dikurangi $b sama dengan ${a - b}.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$a - $b = ${a - b}',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Lompat mundur $b langkah dari $a.',
+            labelAksi: 'Mundur $b',
+            spec: SpecJalurLompat(
+              mode: ModeJalurLompat.lompatMundur,
+              mulai: a,
+              langkahA: b,
+              target: a - b,
+              simbolAkhir: '$a - $b = ${a - b}',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -470,6 +713,24 @@ class GeneratorSoal {
       pilihan: _acakUrutan(pasangan.map((p) => p.kanan)),
       jawabanBenar: pasangan.map((p) => p.kanan).join('|'),
       penjelasan: pasangan.map((p) => '${p.kiri} = ${p.kanan}').join(', '),
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '${pasangan.first.kiri} = ${pasangan.first.kanan}',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Lihat pengurangan satu pasangan dulu!',
+            labelAksi: 'Lihat sisa',
+            spec: SpecMejaBenda(
+              mode: ModeMejaBenda.fokusPasangan,
+              ikonBenda: '🐟',
+              jumlahA: int.parse(pasangan.first.kanan),
+              ringkasanPasangan: [
+                for (final p in pasangan) '${p.kiri} = ${p.kanan}',
+              ],
+              simbolAkhir: '${pasangan.first.kiri} = ${pasangan.first.kanan}',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -487,6 +748,24 @@ class GeneratorSoal {
       pilihan: const ['<', '=', '>'],
       jawabanBenar: tanda,
       penjelasan: '$a - $b = ${a - b}, dan ${a - b} ${_kataBanding(tanda)} $c.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$a - $b = ${a - b} $tanda $c',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Ambil $b dari $a, lalu bandingkan $c.',
+            labelAksi: 'Ambil & bandingkan',
+            spec: SpecMejaBenda(
+              mode: ModeMejaBenda.ambilLaluBanding,
+              ikonBenda: '🐟',
+              jumlahA: a,
+              jumlahB: b,
+              jumlahC: c,
+              tandaBanding: tanda,
+              simbolAkhir: '${a - b} $tanda $c',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -505,6 +784,22 @@ class GeneratorSoal {
       jawabanBenar: '1/$penyebut',
       penjelasan:
           'Kuenya dibagi $penyebut sama besar dan 1 bagian diwarnai, jadi 1/$penyebut.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '1 dari $penyebut bagian = 1/$penyebut',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Ada $penyebut potong sama, 1 diwarnai!',
+            labelAksi: 'Sorot 1/$penyebut',
+            spec: SpecPapanPecahan(
+              mode: ModePapanPecahan.potongLingkaran,
+              pembilangA: 1,
+              penyebutA: penyebut,
+              namaBenda: 'kue',
+              simbolAkhir: '1/$penyebut',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -523,6 +818,22 @@ class GeneratorSoal {
       jawabanBenar: jawaban,
       penjelasan:
           'Dibagi $penyebut sama besar, satu bagiannya disebut $jawaban.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '1/$penyebut = $jawaban',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Potong $benda jadi $penyebut sama besar!',
+            labelAksi: 'Potong $penyebut',
+            spec: SpecPapanPecahan(
+              mode: ModePapanPecahan.potongLingkaran,
+              pembilangA: 1,
+              penyebutA: penyebut,
+              namaBenda: benda,
+              simbolAkhir: '1/$penyebut = $jawaban',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -546,6 +857,23 @@ class GeneratorSoal {
       penjelasan:
           'Bagi $n benda menjadi ${seperempat ? 4 : 2} kelompok sama banyak. '
           'Tiap kelompok berisi $hasil.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$kata dari $n = $hasil',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Bagi rata $n ke ${seperempat ? 4 : 2} piring!',
+            labelAksi: 'Bagi rata',
+            spec: SpecPapanKelompok(
+              mode: ModePapanKelompok.bagiRataWadah,
+              jumlahWadah: seperempat ? 4 : 2,
+              isiPerWadah: hasil,
+              ikonA: '🍉',
+              labelWadah: 'piring',
+              simbolAkhir: '1 piring = $hasil',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -563,6 +891,24 @@ class GeneratorSoal {
       pilihan: const ['<', '=', '>'],
       jawabanBenar: tanda,
       penjelasan: 'Setengah kue lebih besar dari seperempat kue, karena dibagi lebih sedikit.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: setengahDulu ? '1/2 > 1/4' : '1/4 < 1/2',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Sejajarkan pita 1/2 dan 1/4 yuk!',
+            labelAksi: 'Bandingkan pita',
+            spec: SpecPapanPecahan(
+              mode: ModePapanPecahan.bandingDuaPita,
+              pembilangA: 1,
+              penyebutA: setengahDulu ? 2 : 4,
+              pembilangB: 1,
+              penyebutB: setengahDulu ? 4 : 2,
+              tandaBanding: tanda,
+              simbolAkhir: setengahDulu ? '1/2 > 1/4' : '1/4 < 1/2',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -584,6 +930,22 @@ class GeneratorSoal {
       pilihan: _opsiDekat(hasil, [10, 100, 1]),
       jawabanBenar: '$hasil',
       penjelasan: 'Kerjakan per kolom mulai dari satuan. $a $op $b = $hasil.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$a $op $b = $hasil',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Susun ratusan, puluhan, satuan lalu ketuk kolom kritis.',
+            labelAksi: 'Selesaikan kolom',
+            spec: SpecPapanNilaiTempat(
+              mode: ModeNilaiTempat.susunKolom,
+              angkaA: a,
+              angkaB: b,
+              operatorSimbol: op,
+              simbolAkhir: '$a $op $b = $hasil',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -600,13 +962,29 @@ class GeneratorSoal {
       pilihan: _opsiDekat(b, [10, 100, 1]),
       jawabanBenar: '$b',
       penjelasan: '${a + b} - $a = $b.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '${a + b} - $a = $b',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Balikkan jadi pengurangan susun kolom: ${a + b} - $a.',
+            labelAksi: 'Hitung kolom',
+            spec: SpecPapanNilaiTempat(
+              mode: ModeNilaiTempat.susunKolom,
+              angkaA: a + b,
+              angkaB: a,
+              operatorSimbol: '-',
+              simbolAkhir: '${a + b} - $a = $b',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
   Soal _t06Banding(int tingkat) {
     final a = _acak(100, 500);
     final b = _acak(100, 450);
-    final c = a + b + _pilih([-100, -10, 0, 10, 100]);
+    final int c = (a + b + _pilih(const [-100, -10, 0, 10, 100])).toInt();
     final tanda = _tanda(a + b, c);
     return Soal(
       id: 'T06-banding-$a-$b-$c',
@@ -618,6 +996,24 @@ class GeneratorSoal {
       pilihan: const ['<', '=', '>'],
       jawabanBenar: tanda,
       penjelasan: '$a + $b = ${a + b}, dan ${a + b} ${_kataBanding(tanda)} $c.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$a + $b = ${a + b} $tanda $c',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Hitung $a + $b per kolom dulu, lalu bandingkan dengan $c.',
+            labelAksi: 'Jumlah & bandingkan',
+            spec: SpecPapanNilaiTempat(
+              mode: ModeNilaiTempat.susunLaluBanding,
+              angkaA: a,
+              angkaB: b,
+              angkaC: c,
+              operatorSimbol: '+',
+              tandaBanding: tanda,
+              simbolAkhir: '${a + b} $tanda $c',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -636,6 +1032,22 @@ class GeneratorSoal {
       pilihan: _opsiDekat(a + b, [10, 100, 1]),
       jawabanBenar: '${a + b}',
       penjelasan: 'Seluruhnya berarti dijumlahkan: $a + $b = ${a + b}.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '📚 $a + $b = ${a + b}',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Gabungkan $a dan $b buku dengan susun kolom.',
+            labelAksi: 'Jumlahkan kolom',
+            spec: SpecPapanNilaiTempat(
+              mode: ModeNilaiTempat.susunKolom,
+              angkaA: a,
+              angkaB: b,
+              operatorSimbol: '+',
+              simbolAkhir: '$a + $b = ${a + b} buku',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -662,6 +1074,23 @@ class GeneratorSoal {
       ),
       jawabanBenar: '${a * b}',
       penjelasan: '$a × $b artinya $a kelompok berisi $b, hasilnya ${a * b}.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$a × $b = ${a * b}',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Sorot $a baris yang masing-masing berisi $b.',
+            labelAksi: 'Hitung baris',
+            spec: SpecPapanKelompok(
+              mode: ModePapanKelompok.arrayWadah,
+              jumlahWadah: a,
+              isiPerWadah: b,
+              ikonA: '🦋',
+              labelWadah: 'kelompok',
+              simbolAkhir: '$a × $b = ${a * b}',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -677,6 +1106,23 @@ class GeneratorSoal {
       pilihan: _opsiAngka(b, sebar: 2, min: 1),
       jawabanBenar: '$b',
       penjelasan: '$a × $b = ${a * b}, jadi kotaknya $b.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$a × $b = ${a * b}',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Bagi rata ${a * b} ke $a wadah: tiap wadah berisi $b.',
+            labelAksi: 'Isi $a wadah',
+            spec: SpecPapanKelompok(
+              mode: ModePapanKelompok.bagiRataWadah,
+              jumlahWadah: a,
+              isiPerWadah: b,
+              ikonA: '🦋',
+              labelWadah: 'wadah',
+              simbolAkhir: 'Tiap wadah = $b',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -699,6 +1145,23 @@ class GeneratorSoal {
       pilihan: _opsiAngka(a * b, sebar: b, min: 1),
       jawabanBenar: '${a * b}',
       penjelasan: '$a ${isi.$1} berisi $b, jadi $a × $b = ${a * b}.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$a × $b = ${a * b}',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Ada $a ${isi.$1}, tiap ${isi.$1} berisi $b ${isi.$2}.',
+            labelAksi: 'Hitung semua',
+            spec: SpecPapanKelompok(
+              mode: ModePapanKelompok.arrayWadah,
+              jumlahWadah: a,
+              isiPerWadah: b,
+              ikonA: isi.$3,
+              labelWadah: isi.$1,
+              simbolAkhir: '$a × $b = ${a * b}',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -724,6 +1187,23 @@ class GeneratorSoal {
       jawabanBenar: '$kali × $isi',
       penjelasan:
           'Angka $isi dijumlahkan sebanyak $kali kali, jadi $kali × $isi.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$jumlahan = $kali × $isi',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Kelompokkan $kali suku $isi menjadi $kali × $isi.',
+            labelAksi: 'Ubah ke perkalian',
+            spec: SpecPapanKelompok(
+              mode: ModePapanKelompok.tautanBerulang,
+              jumlahWadah: kali,
+              isiPerWadah: isi,
+              ikonA: '🦋',
+              labelWadah: 'kali',
+              simbolAkhir: '$kali × $isi = ${kali * isi}',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -742,6 +1222,23 @@ class GeneratorSoal {
       pilihan: _opsiAngka(b, sebar: 2, min: 1),
       jawabanBenar: '$b',
       penjelasan: 'Cari angka yang jika dikali $a hasilnya $c. Jawabannya $b.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$c : $a = $b',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Bagikan $c benda rata ke $a wadah: isi 1 wadah = $b.',
+            labelAksi: 'Bagi rata',
+            spec: SpecPapanKelompok(
+              mode: ModePapanKelompok.bagiRataWadah,
+              jumlahWadah: a,
+              isiPerWadah: b,
+              ikonA: '🛶',
+              labelWadah: 'wadah',
+              simbolAkhir: '$c : $a = $b',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -758,6 +1255,23 @@ class GeneratorSoal {
       pilihan: _opsiAngka(a, sebar: 2, min: 1),
       jawabanBenar: '$a',
       penjelasan: '$c : $a = $b, karena $a × $b = $c.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$c : $a = $b',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Bungkus $c benda per kelompok isi $b -> ada $a kelompok.',
+            labelAksi: 'Bungkus per $b',
+            spec: SpecPapanKelompok(
+              mode: ModePapanKelompok.kelompokPerIsi,
+              jumlahWadah: a,
+              isiPerWadah: b,
+              ikonA: '🛶',
+              labelWadah: 'kelompok',
+              simbolAkhir: 'Terbentuk $a kelompok',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -777,6 +1291,23 @@ class GeneratorSoal {
       pilihan: _opsiAngka(b, sebar: 2, min: 1),
       jawabanBenar: '$b',
       penjelasan: 'Dibagi rata berarti $c : $a = $b.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$c : $a = $b kue',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Bagikan $c kue rata ke $a piring -> $b kue per piring.',
+            labelAksi: 'Bagi ke piring',
+            spec: SpecPapanKelompok(
+              mode: ModePapanKelompok.bagiRataWadah,
+              jumlahWadah: a,
+              isiPerWadah: b,
+              ikonA: '🍪',
+              labelWadah: 'piring',
+              simbolAkhir: '$c : $a = $b kue',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -792,6 +1323,23 @@ class GeneratorSoal {
       pilihan: _opsiAngka(b, sebar: 3, min: 1),
       jawabanBenar: '$b',
       penjelasan: 'Pembagian adalah kebalikan perkalian, jadi $c : $a = $b.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$a × $b = $c ↔ $c : $a = $b',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Putar kartu perkalian menjadi pembagian: $c : $a = $b.',
+            labelAksi: 'Putar kartu',
+            spec: SpecPapanKelompok(
+              mode: ModePapanKelompok.arrayBolakBalik,
+              jumlahWadah: a,
+              isiPerWadah: b,
+              ikonA: '🛶',
+              labelWadah: 'baris',
+              simbolAkhir: '$c : $a = $b',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -811,6 +1359,22 @@ class GeneratorSoal {
       pilihan: _acakUrutan(opsi),
       jawabanBenar: benar,
       penjelasan: 'Pembilang dan penyebut dikali $k: $p/$q = $benar.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$p/$q = $benar',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Belah tiap potong $p/$q menjadi $k bagian -> panjang tetap sama!',
+            labelAksi: 'Belah ×$k',
+            spec: SpecPapanPecahan(
+              mode: ModePapanPecahan.belahSenilai,
+              pembilangA: p,
+              penyebutA: q,
+              faktorPengali: k,
+              simbolAkhir: '$p/$q = $benar',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -832,6 +1396,24 @@ class GeneratorSoal {
       penjelasan:
           'Samakan penyebutnya: ${a * d}/${b * d} dan ${c * b}/${b * d}. '
           'Jadi $a/$b ${_kataBanding(tanda)} $c/$d.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$a/$b $tanda $c/$d',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Samakan kedua pita ke penyebut ${b * d}, lalu bandingkan panjangnya.',
+            labelAksi: 'Samakan penyebut',
+            spec: SpecPapanPecahan(
+              mode: ModePapanPecahan.samakanLaluBanding,
+              pembilangA: a,
+              penyebutA: b,
+              pembilangB: c,
+              penyebutB: d,
+              tandaBanding: tanda,
+              simbolAkhir: '${a * d}/${b * d} $tanda ${c * b}/${b * d}',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -855,6 +1437,22 @@ class GeneratorSoal {
       jawabanBenar: benar,
       penjelasan:
           'Ada $penyebut bagian sama besar, $pembilang diwarnai, jadi $benar.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$pembilang dari $penyebut = $benar',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Hitung $penyebut potongan sama besar, $pembilang bagian diwarnai.',
+            labelAksi: 'Sorot $benar',
+            spec: SpecPapanPecahan(
+              mode: ModePapanPecahan.potongLingkaran,
+              pembilangA: pembilang,
+              penyebutA: penyebut,
+              namaBenda: 'kue',
+              simbolAkhir: benar,
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -880,6 +1478,24 @@ class GeneratorSoal {
       pilihan: _opsiDekat(harga * n, [harga, 500, 1000], min: 500, tampil: _rp),
       jawabanBenar: _rp(harga * n),
       penjelasan: '$n × ${_rp(harga)} = ${_rp(harga * n)}.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$n × ${_rp(harga)} = ${_rp(harga * n)}',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Gabungkan $n kartu harga ${_rp(harga)} menjadi total belanja.',
+            labelAksi: 'Hitung total',
+            spec: SpecPapanKelompok(
+              mode: ModePapanKelompok.belanjaRupiah,
+              jumlahWadah: n,
+              isiPerWadah: 1,
+              hargaSatuan: harga,
+              ikonA: barang.$2,
+              labelWadah: barang.$1,
+              simbolAkhir: '$n × ${_rp(harga)} = ${_rp(harga * n)}',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -900,6 +1516,22 @@ class GeneratorSoal {
       jawabanBenar: formatAngka(hasil),
       penjelasan:
           'Susun ke bawah dan kerjakan per kolom. Hasilnya ${formatAngka(hasil)}.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '${formatAngka(a)} $op ${formatAngka(b)} = ${formatAngka(hasil)}',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Susun 5 digit per kolom, ketuk untuk melihat hasil penuh.',
+            labelAksi: 'Selesaikan kolom',
+            spec: SpecPapanNilaiTempat(
+              mode: ModeNilaiTempat.susunKolom,
+              angkaA: a,
+              angkaB: b,
+              operatorSimbol: op,
+              simbolAkhir: '${formatAngka(a)} $op ${formatAngka(b)} = ${formatAngka(hasil)}',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -921,6 +1553,23 @@ class GeneratorSoal {
       penjelasan:
           'Kembalian = uang dibayar - harga = ${_rp(bayar)} - ${_rp(harga)} '
           '= ${_rp(bayar - harga)}.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '${_rp(bayar)} - ${_rp(harga)} = ${_rp(bayar - harga)}',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Kurangkan harga dari uang bayar dengan susun kolom Rupiah.',
+            labelAksi: 'Hitung kembalian',
+            spec: SpecPapanNilaiTempat(
+              mode: ModeNilaiTempat.susunKolom,
+              angkaA: bayar,
+              angkaB: harga,
+              operatorSimbol: '-',
+              modeUang: true,
+              simbolAkhir: 'Kembalian = ${_rp(bayar - harga)}',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -937,6 +1586,22 @@ class GeneratorSoal {
       pilihan: _opsiDekat(a * b, [a, 10, 100], min: 1, tampil: formatAngka),
       jawabanBenar: formatAngka(a * b),
       penjelasan: '${formatAngka(a)} × $b = ${formatAngka(a * b)}.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '${formatAngka(a)} × $b = ${formatAngka(a * b)}',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Kalikan dari kolom satuan hingga ribuan untuk hasil ${formatAngka(a * b)}.',
+            labelAksi: 'Hitung susun kali',
+            spec: SpecPapanNilaiTempat(
+              mode: ModeNilaiTempat.susunKali,
+              angkaA: a,
+              angkaB: b,
+              operatorSimbol: '×',
+              simbolAkhir: '${formatAngka(a)} × $b = ${formatAngka(a * b)}',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -964,6 +1629,23 @@ class GeneratorSoal {
       penjelasan:
           'Penyebutnya sama, jadi jumlahkan pembilangnya: $a + $b = ${a + b}. '
           'Hasilnya $benar.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$a/$d + $b/$d = $benar',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Gabungkan arsiran $a/$d dan $b/$d pada pita berpotong $d.',
+            labelAksi: 'Gabung arsiran',
+            spec: SpecPapanPecahan(
+              mode: ModePapanPecahan.gabungPenyebutSama,
+              pembilangA: a,
+              penyebutA: d,
+              pembilangB: b,
+              penyebutB: d,
+              simbolAkhir: '$a/$d + $b/$d = $benar',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -988,6 +1670,23 @@ class GeneratorSoal {
       jawabanBenar: benar,
       penjelasan:
           'Penyebutnya sama, kurangkan pembilangnya: $a - $b = ${a - b}.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$a/$d - $b/$d = $benar',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Ambil $b/$d bagian dari $a/$d -> tersisa $benar.',
+            labelAksi: 'Ambil $b/$d',
+            spec: SpecPapanPecahan(
+              mode: ModePapanPecahan.ambilPenyebutSama,
+              pembilangA: a,
+              penyebutA: d,
+              pembilangB: b,
+              penyebutB: d,
+              simbolAkhir: '$a/$d - $b/$d = $benar',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -1019,6 +1718,24 @@ class GeneratorSoal {
         jawabanBenar: benar,
         penjelasan:
             'Samakan penyebut: $a/$d1 = ${a * k}/$d2. Lalu ${a * k}/$d2 + $b/$d2 = $benar.',
+        penjelasanInteraktif: PenjelasanInteraktifSpec(
+          judulRingkas: '$a/$d1 + $b/$d2 = $benar',
+          langkah: [
+            LangkahPenjelasan(
+              teksPendek: 'Samakan $a/$d1 jadi ${a * k}/$d2 dulu, lalu gabungkan dengan $b/$d2.',
+              labelAksi: 'Samakan & gabung',
+              spec: SpecPapanPecahan(
+                mode: ModePapanPecahan.samakanLaluGabung,
+                pembilangA: a,
+                penyebutA: d1,
+                pembilangB: b,
+                penyebutB: d2,
+                faktorPengali: k,
+                simbolAkhir: '${a * k}/$d2 + $b/$d2 = $benar',
+              ),
+            ),
+          ],
+        ),
       );
     }
   }
@@ -1045,6 +1762,24 @@ class GeneratorSoal {
       }, d),
       jawabanBenar: benar,
       penjelasan: 'Sisa berarti dikurangi: $a/$d - $b/$d = $benar kg.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: '$a/$d - $b/$d = $benar kg',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Kurangkan $b/$d kg yang dipakai dari $a/$d kg gula.',
+            labelAksi: 'Ambil $b/$d',
+            spec: SpecPapanPecahan(
+              mode: ModePapanPecahan.ambilPenyebutSama,
+              pembilangA: a,
+              penyebutA: d,
+              pembilangB: b,
+              penyebutB: d,
+              namaBenda: 'gula',
+              simbolAkhir: 'Sisa = $benar kg',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -1082,6 +1817,25 @@ class GeneratorSoal {
       jawabanBenar: '$kpk',
       penjelasan:
           'Kelipatan yang sama paling kecil dari $a dan $b adalah $kpk.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: 'KPK($a, $b) = $kpk',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Luncurkan 2 penanda lompat +$a dan +$b hingga bertemu di $kpk!',
+            labelAksi: 'Lompat bersama',
+            spec: SpecJalurLompat(
+              mode: ModeJalurLompat.duaPenandaKpk,
+              mulai: 0,
+              langkahA: a,
+              langkahB: b,
+              target: kpk,
+              labelA: '+$a',
+              labelB: '+$b',
+              simbolAkhir: 'Bertemu pertama di $kpk',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -1100,6 +1854,25 @@ class GeneratorSoal {
       pilihan: _opsiKpkFpb(f, [_kpk(a, b), min(a, b), f * 2]),
       jawabanBenar: '$f',
       penjelasan: 'Faktor yang sama paling besar dari $a dan $b adalah $f.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: 'FPB($a, $b) = $f',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Bagi $a dan $b sama rata ke kelompok terbanyak: $f kelompok!',
+            labelAksi: 'Bagi rata',
+            spec: SpecPapanKelompok(
+              mode: ModePapanKelompok.paketFpb,
+              jumlahWadah: f,
+              isiPerWadah: x,
+              isiKeduaPerWadah: y,
+              ikonA: '🔵',
+              ikonB: '🟡',
+              labelWadah: 'kelompok',
+              simbolAkhir: 'FPB($a, $b) = $f kelompok',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -1123,6 +1896,25 @@ class GeneratorSoal {
       pilihan: _opsiKpkFpb(kpk, [a * b, a + b, kpk + a]),
       jawabanBenar: '$kpk',
       penjelasan: 'Cari KPK dari $a dan $b, yaitu $kpk hari.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: 'Bertemu lagi hari ke-$kpk',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: '$n1 tiap $a hari dan $n2 tiap $b hari bertemu lagi di hari $kpk.',
+            labelAksi: 'Lompat jadwal',
+            spec: SpecJalurLompat(
+              mode: ModeJalurLompat.duaPenandaKpk,
+              mulai: 0,
+              langkahA: a,
+              langkahB: b,
+              target: kpk,
+              labelA: '$n1 (+$a)',
+              labelB: '$n2 (+$b)',
+              simbolAkhir: 'KPK($a, $b) = $kpk hari',
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -1144,6 +1936,25 @@ class GeneratorSoal {
       pilihan: _opsiKpkFpb(f, [_kpk(apel, jeruk), apel + jeruk, f + 1]),
       jawabanBenar: '$f',
       penjelasan: 'Cari FPB dari $apel dan $jeruk, yaitu $f keranjang.',
+      penjelasanInteraktif: PenjelasanInteraktifSpec(
+        judulRingkas: 'Paling banyak $f keranjang',
+        langkah: [
+          LangkahPenjelasan(
+            teksPendek: 'Bagi $apel apel & $jeruk jeruk sama rata ke $f keranjang.',
+            labelAksi: 'Bagi ke keranjang',
+            spec: SpecPapanKelompok(
+              mode: ModePapanKelompok.paketFpb,
+              jumlahWadah: f,
+              isiPerWadah: x,
+              isiKeduaPerWadah: y,
+              ikonA: '🍎',
+              ikonB: '🍊',
+              labelWadah: 'keranjang',
+              simbolAkhir: '$f keranjang ($x🍎 + $y🍊)',
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

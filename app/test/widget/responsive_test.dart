@@ -112,12 +112,11 @@ void main() {
           ),
         );
         await tester.pump(const Duration(seconds: 1));
-        expect(
-          ukuran.width >= 700
-              ? find.byType(NavigationRail)
-              : find.byType(NavigationBar),
-          findsOneWidget,
-        );
+        expect(find.byType(NavigationRail), findsNothing);
+        expect(find.byType(NavigationBar), findsNothing);
+        expect(find.text('MAIN'), findsOneWidget);
+        expect(find.text('Progres'), findsOneWidget);
+        expect(find.text('Lemari'), findsOneWidget);
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox());
       },

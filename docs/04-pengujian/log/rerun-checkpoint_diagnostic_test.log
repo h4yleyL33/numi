@@ -1,0 +1,15 @@
+00:00 +0: loading E:/belajar/rpl/numi/app/test/domain/checkpoint_diagnostic_test.dart
+00:00 +0: rute kelas 1 (true) pulih tiap respons tanpa mengganti blok
+00:00 +1: rute kelas 1 (false) pulih tiap respons tanpa mengganti blok
+00:00 +2: rute kelas 2 (true) pulih tiap respons tanpa mengganti blok
+00:00 +3: rute kelas 2 (false) pulih tiap respons tanpa mengganti blok
+00:00 +4: rute kelas 3 (true) pulih tiap respons tanpa mengganti blok
+00:00 +5: rute kelas 3 (false) pulih tiap respons tanpa mengganti blok
+00:00 +6: rute kelas 4 (true) pulih tiap respons tanpa mengganti blok
+00:00 +7: rute kelas 4 (false) pulih tiap respons tanpa mengganti blok
+00:00 +8: rute kelas 5 (true) pulih tiap respons tanpa mengganti blok
+00:00 +9: rute kelas 5 (false) pulih tiap respons tanpa mengganti blok
+00:00 +10: rute kelas 6 (true) pulih tiap respons tanpa mengganti blok
+00:00 +11: rute kelas 6 (false) pulih tiap respons tanpa mengganti blok
+00:00 +12: jawaban batas blok idempoten dan snapshot rute palsu ditolak
+00:00 +13: All tests passed!

@@ -3,14 +3,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/krayon.dart';
+import '../../core/widgets/latar_samudra_hidup.dart';
 import '../../core/widgets/tombol_numi.dart';
+import '../../data/models/catatan_belajar.dart';
 import '../../data/models/companion_message.dart';
 import '../../state/numi_controller.dart';
 import '../account/periksa_profil.dart';
 import '../diagnostic/diagnostic_intro_screen.dart';
 import '../mascot/numi_mascot.dart';
 import '../home/home_shell.dart';
-import '../../core/widgets/pulau_hias.dart';
+import '../skill_map/peta_kepulauan_25d.dart';
 import '../../core/widgets/transisi.dart';
 
 /// Cerita pembuka lalu pengisian profil (UC-008). Isi cerita mengikuti
@@ -32,17 +34,17 @@ class _AdeganCerita {
 
 const _cerita = [
   _AdeganCerita(
-    'Di tengah Samudra Angka ada dua belas pulau. Dulu setiap pulau punya mercusuar yang menyala terang.',
+    'Di Samudra Angka ada 12 pulau bercahaya.',
     EkspresiMaskot.senang,
     true,
   ),
   _AdeganCerita(
-    'Suatu malam Kabut Lupa datang dan memadamkan semua mercusuar. Pulau-pulau jadi gelap.',
+    'Kabut Lupa memadamkan semua mercusuar.',
     EkspresiMaskot.berpikir,
     false,
   ),
   _AdeganCerita(
-    'Aku Numi, kunang-kunang penjaga cahaya. Aku bisa menyalakan mercusuar lagi, tapi aku butuh teman yang pandai berhitung. Maukah kamu membantuku?',
+    'Aku Numi! Yuk berhitung dan nyalakan lagi pulaunya!',
     EkspresiMaskot.semangat,
     false,
   ),
@@ -124,7 +126,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      body: LatarKrayon(
+      body: LatarSamudraHidup(
+        scrimKontras: _posisi >= _cerita.length,
         child: SafeArea(
           child: Center(
             child: ConstrainedBox(
@@ -240,12 +243,26 @@ class _HalamanCerita extends StatelessWidget {
               Positioned(
                 left: 0,
                 bottom: 0,
-                child: PulauHias(menyala: adegan.pulauMenyala, ukuran: 90),
+                child: PulauIsometrik25D(
+                  topikId: 'T01',
+                  status: adegan.pulauMenyala
+                      ? StatusTopik.mastered
+                      : StatusTopik.terkunci,
+                  lebar: 108,
+                  tinggi: 90,
+                ),
               ),
               Positioned(
                 right: 0,
-                bottom: 6,
-                child: PulauHias(menyala: adegan.pulauMenyala, ukuran: 70),
+                bottom: 8,
+                child: PulauIsometrik25D(
+                  topikId: 'T12',
+                  status: adegan.pulauMenyala
+                      ? StatusTopik.mastered
+                      : StatusTopik.terkunci,
+                  lebar: 92,
+                  tinggi: 76,
+                ),
               ),
               Positioned(
                 top: 0,

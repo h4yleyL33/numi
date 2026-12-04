@@ -11,7 +11,18 @@ enum Fase {
   final String kelas;
 }
 
-/// Entitas Topik. Satu topik digambarkan sebagai satu pulau di peta.
+/// Tiga `Wilayah` geografis berkesinambungan pada peta `Samudra Angka`.
+enum Wilayah {
+  telukPagi('Teluk Pagi', 'Kelas 1-2'),
+  selatRamai('Selat Ramai', 'Kelas 3-4'),
+  lautanBintang('Lautan Bintang', 'Kelas 5-6');
+
+  const Wilayah(this.nama, this.rentangKelas);
+  final String nama;
+  final String rentangKelas;
+}
+
+/// Entitas Topik. Satu topik digambarkan sebagai satu `Pulau` di `Samudra Angka`.
 class Topik {
   const Topik({
     required this.id,
@@ -38,4 +49,11 @@ class Topik {
 
   /// Kalimat CP yang menjadi dasar topik ini.
   final String capaian;
+
+  /// `Wilayah` kanonik 1:1 dengan [fase] topik.
+  Wilayah get wilayah => switch (fase) {
+    Fase.a => Wilayah.telukPagi,
+    Fase.b => Wilayah.selatRamai,
+    Fase.c => Wilayah.lautanBintang,
+  };
 }

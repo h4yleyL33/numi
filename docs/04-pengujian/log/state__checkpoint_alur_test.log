@@ -1,0 +1,7 @@
+00:00 +0: loading E:/belajar/rpl/numi/app/test/state/checkpoint_alur_test.dart
+00:00 +0: commit lesson berhasil tetapi konfirmasi hilang: restart memakai receipt tanpa XP ganda
+00:00 +1: batas blok diagnostic: gagal tidak memajukan rute, retry/restart menjaga blok berikutnya
+00:00 +2: hasil diagnostic/referensi sesi hanya sekali; kelas profil berubah tidak mengganti titik awal sesi
+00:00 +3: lesson menahan pembahasan saat Lanjut gagal dan memulihkannya sesudah restart
+00:00 +4: lesson finalisasi gagal/retry/ganda tidak menggandakan XP, percobaan, riwayat atau bukti
+00:00 +5: All tests passed!

@@ -1,0 +1,32 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam dpi 144
+title Alur Rilis Numi - Gerbang Kualitas dan Evaluasi
+start
+:Persiapan\nTetapkan versi, commit, konfigurasi dan penanggung jawab;
+repeat
+  :Integrasi kode dan pengujian\nAnalyzer, tes Flutter, rules dan checkpoint;
+repeat while (Ada pemeriksaan gagal?) is (ya: perbaiki) not (tidak)
+:Build artefak kandidat\nAPK QA atau APK/AAB bertanda tangan distribusi;
+repeat
+  :Uji artefak yang sama di perangkat\nLogin, profil, belajar, offline, resume dan sinkronisasi;
+repeat while (Ada bug kritis?) is (ya: perbaiki dan build ulang) not (tidak)
+:Review tim / persetujuan rilis\nCatat hasil uji, checksum dan keterbatasan;
+:Distribusi bertahap\nTim internal -> pilot terbatas -> perluasan setelah evaluasi;
+if (Pemantauan menunjukkan masalah kritis?) then (ya)
+  :Hentikan perluasan; simpan data pengguna;\nperbaiki dan buat versi baru yang kompatibel;
+  :Ulangi gerbang pengujian sebelum distribusi;
+else (tidak)
+  :Serah terima\nArtefak, panduan, akses pengelola dan catatan rilis;
+endif
+:Catat evaluasi dan pekerjaan berikutnya;
+stop
+note right
+  Proses rilis saat ini manual.
+  Otomatisasi CI/CD dan pilot adalah rencana;
+  belum ada workflow GitHub Actions pada repository.
+end note
+@enduml

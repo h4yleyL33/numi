@@ -1,3 +1,5 @@
+import 'penjelasan_interaktif.dart';
+
 /// Bentuk soal. Kelas kecil lebih banyak memakai bentuk bergambar, kelas besar
 /// memakai simbol dan soal cerita (FR-004a, FR-004b).
 enum JenisSoal {
@@ -54,6 +56,7 @@ class Soal {
     this.gambarPecahan,
     this.pilihan = const [],
     this.pasangan = const [],
+    this.penjelasanInteraktif,
     this.skillId,
     this.versi = 'generator-v1',
   });
@@ -83,6 +86,7 @@ class Soal {
   final String jawabanBenar;
   final List<PasanganSoal> pasangan;
   final String penjelasan;
+  final PenjelasanInteraktifSpec? penjelasanInteraktif;
   String get kompetensiId => skillId ?? '$topikId-jangkar';
   String get statusValidasi => 'PENDING_EDUCATOR_REVIEW';
 
@@ -109,6 +113,8 @@ class Soal {
     'jawabanBenar': jawabanBenar,
     'pasangan': pasangan.map((p) => p.toJson()).toList(),
     'penjelasan': penjelasan,
+    if (penjelasanInteraktif != null)
+      'penjelasanInteraktif': penjelasanInteraktif!.toJson(),
   };
 
   factory Soal.fromJson(Map<String, dynamic> j) => Soal(
@@ -134,5 +140,10 @@ class Soal {
     jawabanBenar: j['jawabanBenar'] as String,
     pasangan: (j['pasangan'] as List).map(PasanganSoal.fromJson).toList(),
     penjelasan: j['penjelasan'] as String,
+    penjelasanInteraktif: j['penjelasanInteraktif'] == null
+        ? null
+        : PenjelasanInteraktifSpec.fromJson(
+            Map<String, dynamic>.from(j['penjelasanInteraktif'] as Map),
+          ),
   );
 }

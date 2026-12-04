@@ -477,7 +477,7 @@ class _GambarPecahan extends StatelessWidget {
   Widget build(BuildContext context) {
     if (pecahan.pembilang == 1 && pecahan.penyebut == 2) {
       return Image.asset(
-        'assets/krayon/jeruk-setengah.png',
+        'assets/krayon/jeruk-setengah.webp',
         width: 156,
         height: 156,
         fit: BoxFit.contain,

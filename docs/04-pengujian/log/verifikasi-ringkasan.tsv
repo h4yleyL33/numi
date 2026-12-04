@@ -1,0 +1,4 @@
+nama	exit	waktu	baris_terakhir	catatan
+analyze	0	29s	No issues found! (ran in 28.9s)	flutter analyze --no-pub
+build-web	0	78s	√ Built build\web	flutter build web --no-pub; peringatan font CupertinoIcons & wasm dry run
+proses	0	5s	LULUS mastery: writer dihentikan tanpa close; snapshot, respons pertama, posisi, versi dan urutan pulih identik.	dart run tool/verifikasi_checkpoint_proses.dart (3/3 LULUS)

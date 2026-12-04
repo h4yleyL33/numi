@@ -13,11 +13,13 @@ import 'data/repositories/cloud_profil_repository.dart';
 import 'data/repositories/local_numi_repository.dart';
 import 'data/repositories/buka_database.dart';
 import 'data/repositories/local_profil_repository.dart';
+import 'data/repositories/preferensi_petualangan_repository.dart';
 import 'data/repositories/firebase_akun_repository.dart';
 import 'features/account/akun_app.dart';
 import 'features/account/masuk_screen.dart';
 import 'firebase_options.dart';
 import 'state/numi_controller.dart';
+import 'state/preferensi_petualangan_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -66,10 +68,9 @@ Future<void> main() async {
   }
 
   // Demo pengembangan dipilih eksplisit, terpisah dari cache akun wali.
-  final repository = LocalNumiRepository(
-    await SharedPreferences.getInstance(),
-    database: await bukaDatabase(),
-  );
+  final prefs = await SharedPreferences.getInstance();
+  final db = await bukaDatabase();
+  final repository = LocalNumiRepository(prefs, database: db);
   final data = await repository.muat();
 
   runApp(
@@ -77,6 +78,9 @@ Future<void> main() async {
       overrides: [
         repositoryProvider.overrideWithValue(repository),
         dataAwalProvider.overrideWithValue(data),
+        preferensiPetualanganRepositoryProvider.overrideWithValue(
+          LocalPreferensiPetualanganRepository(database: db, prefs: prefs),
+        ),
       ],
       child: const NumiApp(),
     ),

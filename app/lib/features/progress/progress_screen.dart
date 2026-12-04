@@ -3,11 +3,12 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/audio/tombol_audio_anak.dart';
 import '../../core/config/app_config.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/tanggal.dart';
 import '../../core/widgets/bilah_progres.dart';
-import '../../core/widgets/krayon.dart';
+import '../../core/widgets/latar_samudra_hidup.dart';
 import '../../core/widgets/transisi.dart';
 import '../../data/content/daftar_lencana.dart';
 import '../../data/models/badge.dart';
@@ -32,13 +33,37 @@ class ProgressScreen extends ConsumerWidget {
     final level = progres.level(data.xp);
     final aktif = data.streakLog.map((l) => l.tanggal).toSet();
 
-    return LatarKrayon(
-      ilustrasi: 'progres',
-      child: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
-          children: [
-            Text('Progres', style: Theme.of(context).textTheme.headlineMedium),
+    return Scaffold(
+      body: LatarSamudraHidup(
+        scrimKontras: true,
+        child: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 720),
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
+                children: [
+              Row(
+                children: [
+                  if (Navigator.of(context).canPop())
+                    IconButton(
+                      tooltip: 'Kembali ke peta',
+                      icon: const Icon(
+                        Icons.arrow_back_rounded,
+                        size: 28,
+                        color: NumiWarna.tinta,
+                      ),
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                  Expanded(
+                    child: Text(
+                      'Progres',
+                      style: Theme.of(context).textTheme.headlineMedium,
+                    ),
+                  ),
+                  const TombolMuteAnak(),
+                ],
+              ),
             const SizedBox(height: 4),
             const Text(
               'Jejak petualanganmu',
@@ -170,10 +195,11 @@ class ProgressScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 24),
-            OutlinedButton.icon(
-              icon: const Icon(Icons.family_restroom_rounded),
-              label: const Text('Untuk orang tua'),
-              onPressed: () async {
+            _TombolGerbangWali(
+              onBukaLangsung: () => Navigator.of(context).push(
+                transisiPudar(ProgresWaliScreen(onReset: _konfirmasiUlang)),
+              ),
+              onKetukBiasa: () async {
                 if (!await bukaGerbangWali(context) || !context.mounted) return;
                 await Navigator.of(context).push(
                   transisiPudar(ProgresWaliScreen(onReset: _konfirmasiUlang)),
@@ -194,8 +220,11 @@ class ProgressScreen extends ConsumerWidget {
                 ),
               ],
             ),
-          ],
+            ],
+          ),
         ),
+      ),
+      ),
       ),
     );
   }
@@ -262,8 +291,35 @@ class _KartuStreakState extends State<_KartuStreak>
   late final AnimationController _api = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 900),
-  )..repeat(reverse: true);
+  );
+  bool _animasiBerjalan = false;
   static const _namaHari = ['Sn', 'Sl', 'Rb', 'Km', 'Jm', 'Sb', 'Mg'];
+
+  void _selaraskanApi() {
+    final aktif = !widget.terancam && !MediaQuery.disableAnimationsOf(context);
+    if (aktif == _animasiBerjalan) return;
+    _animasiBerjalan = aktif;
+    if (aktif) {
+      _api.repeat(reverse: true);
+    } else {
+      _api.stop();
+      _api.value = 0.0;
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _selaraskanApi();
+  }
+
+  @override
+  void didUpdateWidget(covariant _KartuStreak oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.terancam != widget.terancam) {
+      _selaraskanApi();
+    }
+  }
 
   @override
   void dispose() {
@@ -569,6 +625,128 @@ class _Lipatan extends StatelessWidget {
           ),
         ),
         children: children,
+      ),
+    );
+  }
+}
+
+/// Pintu Gerbang Wali: tahan 3 detik untuk membuka Ruang Wali secara cepat,
+/// atau ketuk biasa untuk membuka lewat tantangan hitung 2 digit.
+class _TombolGerbangWali extends StatefulWidget {
+  const _TombolGerbangWali({
+    required this.onBukaLangsung,
+    required this.onKetukBiasa,
+  });
+
+  final VoidCallback onBukaLangsung;
+  final VoidCallback onKetukBiasa;
+
+  @override
+  State<_TombolGerbangWali> createState() => _TombolGerbangWaliState();
+}
+
+class _TombolGerbangWaliState extends State<_TombolGerbangWali>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _tahan = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 3),
+  );
+  bool _sudahTerbukaTahan = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _tahan.addStatusListener((status) {
+      if (status == AnimationStatus.completed && mounted) {
+        _sudahTerbukaTahan = true;
+        _tahan.reset();
+        widget.onBukaLangsung();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _tahan.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTapDown: (_) {
+        _sudahTerbukaTahan = false;
+        _tahan.forward(from: 0);
+      },
+      onTapCancel: () => _tahan.reset(),
+      onTapUp: (_) {
+        final selesai = _sudahTerbukaTahan;
+        _tahan.reset();
+        if (!selesai) widget.onKetukBiasa();
+      },
+      child: AnimatedBuilder(
+        animation: _tahan,
+        builder: (context, _) => Container(
+          constraints: const BoxConstraints(minHeight: 52),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          decoration: BoxDecoration(
+            color: NumiWarna.kartu,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(
+              color: _tahan.isAnimating ? NumiWarna.malam : NumiWarna.garis,
+              width: _tahan.isAnimating ? 2 : 1.4,
+            ),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(
+                width: 24,
+                height: 24,
+                child: _tahan.value > 0
+                    ? CircularProgressIndicator(
+                        value: _tahan.value,
+                        strokeWidth: 3,
+                        color: NumiWarna.malam,
+                      )
+                    : const Icon(
+                        Icons.lock_outline_rounded,
+                        size: 20,
+                        color: NumiWarna.malam,
+                      ),
+              ),
+              const SizedBox(width: 10),
+              Flexible(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text(
+                      'Untuk orang tua',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        color: NumiWarna.tinta,
+                      ),
+                    ),
+                    Text(
+                      _tahan.isAnimating
+                          ? 'Terus tahan 3 detik...'
+                          : 'Tahan 3 detik atau ketuk untuk Ruang Wali',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 11.5,
+                        color: NumiWarna.tintaPudar,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

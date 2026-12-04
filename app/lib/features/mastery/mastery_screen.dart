@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/audio/layanan_audio_numi.dart';
+import '../../core/audio/tombol_audio_anak.dart';
 import '../../core/config/app_config.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/krayon.dart';
+import '../../core/widgets/latar_samudra_hidup.dart';
 import '../../core/widgets/pulau_hias.dart';
 import '../../core/widgets/tombol_numi.dart';
 import '../../data/content/generator_soal.dart';
@@ -11,8 +15,11 @@ import '../../data/models/catatan_belajar.dart';
 import '../../data/models/companion_message.dart';
 import '../../data/models/soal.dart';
 import '../../data/models/sesi_mastery.dart';
+import '../../data/content/daftar_topik.dart';
 import '../../data/models/topik.dart';
+import '../../domain/katalog_lemari_petualang.dart';
 import '../../state/numi_controller.dart';
+import '../adventure/perayaan_peta_tertunda.dart';
 import '../lesson/hasil_sesi_view.dart';
 import '../mascot/mascot_bubble.dart';
 import '../quiz/pemutar_soal.dart';
@@ -40,6 +47,7 @@ class _MasteryScreenState extends ConsumerState<MasteryScreen> {
   List<Soal>? _soalBaru;
   SesiMastery? _sesi;
   RingkasanSesi? _ringkasan;
+  List<ItemLemari> _hadiahLemariBaru = const [];
   Future<void> Function()? _cobaLagi;
 
   @override
@@ -51,6 +59,12 @@ class _MasteryScreenState extends ConsumerState<MasteryScreen> {
       _ringkasan = RingkasanSesi.fromJson(hasil);
       _tahap = _Tahap.hasil;
     }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      unawaited(
+        ref.read(layananAudioProvider).putarBgmWilayah(widget.topik.wilayah),
+      );
+    });
   }
 
   Future<void> _mulai() async {
@@ -103,12 +117,39 @@ class _MasteryScreenState extends ConsumerState<MasteryScreen> {
   Future<void> _selesai(List<Jawaban> jawaban) async {
     setState(() => _tahap = _Tahap.menyimpan);
     try {
+      final sebelum = ref.read(numiControllerProvider);
       final r = await ref
           .read(numiControllerProvider.notifier)
           .finalisasiMastery(widget.topik.id, _sesi!.id);
       if (!mounted) return;
+      final sesudah = ref.read(numiControllerProvider);
+      if (r.lulus) {
+        unawaited(
+          ref.read(layananAudioProvider).putarSfx(SfxNumi.mercusuarNyala),
+        );
+        final rekBaru = ref.read(learningPathProvider).rekomendasi(sesudah);
+        final topikBaru = rekBaru?.topik;
+        final semuaNyala = daftarTopik.every(
+          (item) => sesudah.statusTopik(item.id) == StatusTopik.mastered,
+        );
+        ref
+            .read(perayaanPetaTertundaProvider.notifier)
+            .jadwalkan(
+              PerayaanPetaTertunda(
+                topikLulusId: widget.topik.id,
+                topikTujuanBaruId: topikBaru?.id,
+                gantiWilayah:
+                    topikBaru != null && topikBaru.wilayah != widget.topik.wilayah,
+                semuaMercusuarMenyala: semuaNyala,
+              ),
+            );
+      }
       setState(() {
         _ringkasan = r;
+        _hadiahLemariBaru = KatalogLemariPetualang.hadiahBaruDariPerubahan(
+          sebelum,
+          sesudah,
+        );
         _tahap = _Tahap.hasil;
       });
     } catch (_) {
@@ -125,21 +166,26 @@ class _MasteryScreenState extends ConsumerState<MasteryScreen> {
   Widget build(BuildContext context) {
     final t = widget.topik;
     return Scaffold(
-      body: LatarKrayon(
+      body: LatarSamudraHidup(
         topikId: t.id,
+        scrimKontras: _tahap == _Tahap.soal,
+        mercusuarMenyala: _tahap == _Tahap.hasil && (_ringkasan?.lulus ?? false),
         child: switch (_tahap) {
           _Tahap.pembuka => SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(24),
               child: Column(
                 children: [
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: IconButton(
-                      color: NumiWarna.tinta,
-                      icon: const Icon(Icons.close_rounded, size: 30),
-                      onPressed: () => Navigator.of(context).pop(),
-                    ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      IconButton(
+                        color: NumiWarna.tinta,
+                        icon: const Icon(Icons.close_rounded, size: 30),
+                        onPressed: () => Navigator.of(context).pop(),
+                      ),
+                      const TombolMuteAnak(),
+                    ],
                   ),
                   const Spacer(),
                   const PulauHias(menyala: false, ukuran: 130),
@@ -220,6 +266,7 @@ class _MasteryScreenState extends ConsumerState<MasteryScreen> {
           ),
           _Tahap.hasil => HasilSesiView(
             pembahasan: PembahasanSesi(blok: [_sesi!]),
+            hadiahLemariBaru: _hadiahLemariBaru,
             catatan:
                 'Hasil dan XP sesi ini sudah tersimpan di perangkat ini. '
                 'Membuka hasil kembali tidak menambah XP.',

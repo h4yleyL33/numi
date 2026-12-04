@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/konfeti.dart';
 import '../../core/widgets/krayon.dart';
+import '../../core/widgets/lapisan_vfx_numi.dart';
 import '../../core/widgets/tombol_numi.dart';
+import '../../domain/katalog_lemari_petualang.dart';
 import '../../state/numi_controller.dart';
 import '../mascot/mascot_bubble.dart';
 
@@ -20,6 +21,7 @@ class HasilSesiView extends StatelessWidget {
     this.hiasan,
     this.catatan,
     this.pembahasan,
+    this.hadiahLemariBaru = const [],
   });
 
   final RingkasanSesi ringkasan;
@@ -31,6 +33,7 @@ class HasilSesiView extends StatelessWidget {
   final Widget? hiasan;
   final String? catatan;
   final Widget? pembahasan;
+  final List<ItemLemari> hadiahLemariBaru;
 
   @override
   Widget build(BuildContext context) {
@@ -39,16 +42,20 @@ class HasilSesiView extends StatelessWidget {
       children: [
         SafeArea(
           child: Padding(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
             child: Column(
               children: [
                 Expanded(
                   child: ListView(
+                    padding: const EdgeInsets.only(bottom: 12),
                     children: [
                       if (hiasan != null)
                         Container(
                           decoration: kertasKrayon('panel-mint'),
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
                           child: Center(child: hiasan!),
                         ),
                       Text(
@@ -58,7 +65,7 @@ class HasilSesiView extends StatelessWidget {
                       ),
                       if (catatan != null)
                         Text(catatan!, textAlign: TextAlign.center),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 10),
                       Row(
                         children: [
                           _Angka(
@@ -76,21 +83,30 @@ class HasilSesiView extends StatelessWidget {
                         ],
                       ),
                       if (r.levelNaik) ...[
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 6),
                         _Pita(
                           teks: 'Level naik ke ${r.levelSesudah}!',
                           ikon: '🚀',
                         ),
                       ],
                       for (final l in r.lencanaBaru) ...[
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 6),
                         _Pita(teks: 'Lencana baru: ${l.nama}', ikon: l.ikon),
                       ],
-                      const SizedBox(height: 24),
+                      if (hadiahLemariBaru.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        _Pita(
+                          teks:
+                              'Lemari Petualang baru: '
+                              '${hadiahLemariBaru.map((e) => e.nama).join(', ')}',
+                          ikon: hadiahLemariBaru.first.ikon,
+                        ),
+                      ],
+                      const SizedBox(height: 10),
                       MascotBubble(
                         teks: r.pesan.isi,
                         ekspresi: r.pesan.ekspresi,
-                        ukuranMaskot: 92,
+                        ukuranMaskot: 64,
                       ),
                       ?pembahasan,
                     ],
@@ -114,7 +130,7 @@ class HasilSesiView extends StatelessWidget {
             ),
           ),
         ),
-        if (r.lulus) const Positioned.fill(child: Konfeti()),
+        if (r.lulus) const Positioned.fill(child: LapisanVfxNumi.perayaanSesi()),
       ],
     );
   }
@@ -137,12 +153,12 @@ class _Angka extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 16),
+        padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(color: warna, width: 3),
-          boxShadow: [BoxShadow(color: warna, offset: const Offset(0, 5))],
+          boxShadow: [BoxShadow(color: warna, offset: const Offset(0, 4))],
         ),
         child: Column(
           children: [
@@ -157,7 +173,7 @@ class _Angka extends StatelessWidget {
               Text(
                 nilai,
                 style: const TextStyle(
-                  fontSize: 34,
+                  fontSize: 28,
                   fontWeight: FontWeight.w900,
                 ),
               )
@@ -169,7 +185,7 @@ class _Angka extends StatelessWidget {
                 builder: (context, v, _) => Text(
                   '+$v',
                   style: const TextStyle(
-                    fontSize: 34,
+                    fontSize: 28,
                     fontWeight: FontWeight.w900,
                   ),
                 ),
@@ -195,16 +211,16 @@ class _Pita extends StatelessWidget {
       curve: Curves.elasticOut,
       builder: (context, v, child) => Transform.scale(scale: v, child: child),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
             colors: [NumiWarna.ungu, NumiWarna.langit],
           ),
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(18),
         ),
         child: Row(
           children: [
-            Text(ikon, style: const TextStyle(fontSize: 28)),
+            Text(ikon, style: const TextStyle(fontSize: 22)),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -212,7 +228,7 @@ class _Pita extends StatelessWidget {
                 style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w900,
-                  fontSize: 17,
+                  fontSize: 15,
                 ),
               ),
             ),

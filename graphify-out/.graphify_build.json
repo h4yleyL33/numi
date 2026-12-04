@@ -1,0 +1,1 @@
+{"excludes": ["test/widget/goldens/**", "android/app/src/main/res/mipmap-*/*", "web/icons/**", "web/favicon.png"]}

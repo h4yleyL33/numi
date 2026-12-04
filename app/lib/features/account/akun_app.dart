@@ -9,8 +9,10 @@ import '../../data/models/siswa.dart';
 import '../../data/repositories/akun_repository.dart';
 import '../../data/repositories/local_profil_repository.dart';
 import '../../data/repositories/numi_repository.dart';
+import '../../data/repositories/preferensi_petualangan_repository.dart';
 import '../../data/repositories/profil_repository.dart';
 import '../../state/numi_controller.dart';
+import '../../state/preferensi_petualangan_controller.dart';
 import '../onboarding/onboarding_screen.dart';
 import '../onboarding/splash_screen.dart';
 import 'gerbang_wali.dart';
@@ -364,11 +366,20 @@ class _SesiWaliState extends State<_SesiWali> {
         ),
       );
     }
+    final repoProfil = _repository;
+    final repoPref = repoProfil is LocalProfilRepository
+        ? LocalPreferensiPetualanganRepository(
+            database: repoProfil.database,
+            databaseUntuk: repoProfil.databaseUntuk,
+          )
+        : LocalPreferensiPetualanganRepository();
     return ProviderScope(
       key: ValueKey('belajar-${aktif.generasi}'),
       overrides: [
         repositoryProvider.overrideWithValue(aktif.repository),
         dataAwalProvider.overrideWithValue(aktif.data),
+        preferensiPetualanganRepositoryProvider.overrideWithValue(repoPref),
+        aksiKelolaProfilProvider.overrideWithValue(_kelola),
       ],
       child: NumiApp(
         navigatorKey: _navigator,

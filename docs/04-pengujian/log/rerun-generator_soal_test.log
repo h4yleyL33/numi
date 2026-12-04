@@ -1,0 +1,28 @@
+00:00 +0: loading E:/belajar/rpl/numi/app/test/domain/generator_soal_test.dart
+00:00 +0: T01 Mengenal bilangan sampai 20 200 soal tingkat 1 selalu bisa dijawab
+00:00 +1: T01 Mengenal bilangan sampai 20 200 soal tingkat 2 selalu bisa dijawab
+00:00 +2: T02 Bilangan sampai 100 dan nilai tempat 200 soal tingkat 1 selalu bisa dijawab
+00:00 +3: T02 Bilangan sampai 100 dan nilai tempat 200 soal tingkat 2 selalu bisa dijawab
+00:00 +4: T03 Penjumlahan sampai 20 200 soal tingkat 1 selalu bisa dijawab
+00:00 +5: T03 Penjumlahan sampai 20 200 soal tingkat 2 selalu bisa dijawab
+00:00 +6: T04 Pengurangan sampai 20 200 soal tingkat 1 selalu bisa dijawab
+00:00 +7: T04 Pengurangan sampai 20 200 soal tingkat 2 selalu bisa dijawab
+00:00 +8: T05 Pecahan setengah dan seperempat 200 soal tingkat 1 selalu bisa dijawab
+00:00 +9: T05 Pecahan setengah dan seperempat 200 soal tingkat 2 selalu bisa dijawab
+00:00 +10: T06 Penjumlahan dan pengurangan sampai 1.000 200 soal tingkat 1 selalu bisa dijawab
+00:00 +11: T06 Penjumlahan dan pengurangan sampai 1.000 200 soal tingkat 2 selalu bisa dijawab
+00:00 +12: T07 Perkalian sampai 100 200 soal tingkat 1 selalu bisa dijawab
+00:00 +13: T07 Perkalian sampai 100 200 soal tingkat 2 selalu bisa dijawab
+00:00 +14: T08 Pembagian sampai 100 200 soal tingkat 1 selalu bisa dijawab
+00:00 +15: T08 Pembagian sampai 100 200 soal tingkat 2 selalu bisa dijawab
+00:00 +16: T09 Pecahan senilai dan membandingkan pecahan 200 soal tingkat 1 selalu bisa dijawab
+00:00 +17: T09 Pecahan senilai dan membandingkan pecahan 200 soal tingkat 2 selalu bisa dijawab
+00:00 +18: T10 Operasi hitung sampai 100.000 dan soal cerita 200 soal tingkat 1 selalu bisa dijawab
+00:00 +19: T10 Operasi hitung sampai 100.000 dan soal cerita 200 soal tingkat 2 selalu bisa dijawab
+00:00 +20: T11 Penjumlahan dan pengurangan pecahan 200 soal tingkat 1 selalu bisa dijawab
+00:00 +21: T11 Penjumlahan dan pengurangan pecahan 200 soal tingkat 2 selalu bisa dijawab
+00:00 +22: T12 KPK dan FPB 200 soal tingkat 1 selalu bisa dijawab
+00:00 +23: T12 KPK dan FPB 200 soal tingkat 2 selalu bisa dijawab
+00:00 +24: T04 tidak pernah menghasilkan pengurangan dengan hasil negatif
+00:00 +25: T05 hanya memakai pecahan setengah dan seperempat sesuai Fase A
+00:00 +26: All tests passed!

@@ -1,0 +1,5 @@
+00:00 +0: loading E:/belajar/rpl/numi/app/test/domain/sesi_mastery_test.dart
+00:00 +0: seluruh bentuk soal tetap sama setelah snapshot JSON
+00:00 +1: blok/identitas/konteks palsu dan respons di luar urutan ditolak
+00:00 +2: snapshot pulih persis dan command retry tidak mengganti respons pertama
+00:00 +3: All tests passed!

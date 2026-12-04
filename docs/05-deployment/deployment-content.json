@@ -1,0 +1,64 @@
+[
+  {
+    "title": "Deployment Numi",
+    "subtitle": "Materi Pertemuan 12 - Rekayasa Perangkat Lunak | 19 November 2026",
+    "body": [
+      "Numi adalah aplikasi Flutter untuk belajar numerasi siswa SD kelas 1-6. Dokumen ini menjelaskan penempatan aplikasi Android, layanan cloud, dan alur rilisnya. Penyusunan mengikuti materi: fase deployment (slide 19), pola deployment modern (slide 21-28), serta node, artefak, dan jalur komunikasi (slide 30-32).",
+      "Ruang lingkup: aplikasi Android QA yang sudah tersedia, dengan Firebase Authentication dan Cloud Firestore. Web sudah dapat dibangun tetapi belum ditetapkan sebagai layanan web publik pada tugas ini. Proses CI/CD otomatis dan pilot siswa dijelaskan sebagai rencana pengembangan.",
+      "Tim pengembang, sesuai README repository:",
+      "Yarfi Setya Nugraha - 140810240003 (Ketua)\nMuhammad Andri Firmansyah - 140810240009\nAlfrandiano Immanuel Rionaldo Holle - 140810247001\nKhalit Putra Afana - 140810240007\nNabil Rizky Aulia Utomo - 140810240045",
+      "Status saat dokumen disusun: prarilis v0.1.0-qa.20261119 tersedia melalui GitHub Releases privat. APK masih memakai tanda tangan debug untuk QA terbatas. APK produksi, validasi pendidik, serta uji perangkat fisik/API 26/RAM 2-4 GB belum dinyatakan selesai."
+    ]
+  },
+  {
+    "title": "1. Deployment diagram",
+    "image": "deployment-numi.png",
+    "caption": "Gambar 1. Penempatan komponen Numi saat berjalan pada Android dan layanan cloud yang dikelola Google.",
+    "body": [
+      "Diagram menunjukkan lokasi eksekusi, bukan urutan rilis. APK berjalan di perangkat Android; profil dan progres disimpan lokal. Login serta sinkronisasi menggunakan layanan cloud. GitHub Releases adalah saluran distribusi APK, bukan server yang menjalankan proses belajar pengguna."
+    ]
+  },
+  {
+    "title": "2. Penjelasan node, artefak, dan komunikasi",
+    "body": [
+      "Perangkat Android. HP wali/siswa merupakan device. Android 8.0 atau API 26 ke atas menjadi execution environment sesuai minSdk aplikasi. Artefak numi.apk memuat aplikasi Flutter, runtime, konten soal, aset, dan SDK Firebase.",
+      "Penyimpanan lokal. Sembast berada dalam penyimpanan privat aplikasi dan memisahkan database berdasarkan UID wali. Isinya meliputi profil, respons pertama, snapshot soal, checkpoint, progres, metadata sinkronisasi, dan cadangan konflik. SharedPreferences menyimpan izin cloud serta preferensi; bukan penyimpanan utama seluruh progres.",
+      "Google dan Firebase Authentication. Wali memilih akun Google; Firebase mengelola sesi dan UID yang dipakai aplikasi. Koneksi dilakukan melalui SDK dengan komunikasi terenkripsi. Token dikelola SDK, bukan disimpan sebagai bagian snapshot belajar.",
+      "Cloud Firestore. Database (default) di proyek numi-imun berada di asia-southeast2 (Jakarta). Satu dokumen profil pada wali/{uid}/profil/{profilId} menyimpan snapshot DataBelajar, sidik revisi versi, dan dasar. Aturan firestore.rules membatasi akses berdasarkan UID; firestore.indexes.json mengatur indeks.",
+      "Alur saat dipakai. Wali masuk, memilih/membuat profil nama dan kelas, lalu siswa menjalankan diagnostic, lesson, atau mastery. Jawaban dan checkpoint disimpan lokal sebelum layar maju. Hasil serta XP difinalisasi lokal sekali per sesi; kegagalan jaringan tidak menjadi syarat menyelesaikan blok belajar.",
+      "Sinkronisasi opsional. Setelah wali menyetujui, aplikasi mencoba mengirim perubahan tiap 30 detik selama sesi aktif. Pemulihan cloud diterapkan dari pemilih profil. Perbedaan revisi ditangani sebagai konflik: wali memilih versi dan kedua salinan dicadangkan. Data cloud yang tidak valid dipisahkan dari profil sehat.",
+      "Batas arsitektur. Tidak ada VPS, Cloud Functions, FCM, atau backend penilaian tepercaya yang sudah diimplementasikan. Hasil offline belum merupakan penilaian yang disahkan server. Karena itu layanan tersebut tidak ditampilkan sebagai komponen aktif."
+    ]
+  },
+  {
+    "title": "3. Alur deployment dan gerbang kualitas",
+    "image": "alur-rilis-numi.png",
+    "caption": "Gambar 2. Alur rilis yang diusulkan, dengan pemeriksaan sebelum distribusi dan evaluasi setelah rilis.",
+    "body": [
+      "Alur ini mengembangkan proses manual yang sudah digunakan menjadi prosedur rilis yang terdokumentasi. Persetujuan tim tetap diperlukan sebelum memperluas distribusi; diagram tidak menyatakan bahwa pipeline GitHub Actions atau pilot sudah berjalan."
+    ]
+  },
+  {
+    "title": "4. Prosedur menurut fase deployment",
+    "body": [
+      "Persiapan dan prosedur deployment. Tetapkan versi, commit sumber, ruang lingkup perubahan, penanggung jawab dan daftar uji. Pastikan applicationId id.ac.unpad.numi.numi, konfigurasi Firebase, provider Google, dan sidik sertifikat sesuai artefak. Simpan kunci privat di luar Git. Untuk produksi, siapkan penandatanganan distribusi; build release saat ini masih memakai kunci debug.",
+      "Gerbang pengujian. Dari app/, jalankan flutter pub get, flutter analyze --no-pub, flutter test --no-pub, dan verifikasi checkpoint proses. Jalankan pengujian Firebase Rules pada emulator sebelum menerapkan perubahan aturan cloud. Pemeriksaan gagal menghentikan kandidat rilis sampai diperbaiki. Catatan suite sebelum rilis QA menyebut 154 tes lulus dan analyzer bersih; angka itu bukan hasil uji ulang dokumen ini.",
+      "Deployment produk. Bangun APK kandidat dan uji berkas yang sama pada target Android. Periksa login/batal/logout, pergantian profil, diagnostic, lesson, mastery, offline, pemulihan setelah force-stop, sinkronisasi, konflik, dan pencegahan XP ganda. Catat checksum, versi, perangkat, serta hasil. Jika rules berubah, uji dan terapkan rules/indeks melalui jalur konfigurasi Firebase secara terpisah; jangan menimpa data profil pengguna.",
+      "Distribusi produk. Sesudah persetujuan tim, unggah APK, checksum, catatan rilis, dan panduan pemasangan ke GitHub Releases. Penguji membutuhkan akses repository privat. QA debug hanya untuk kelompok terbatas. Rencana Google Play memakai artefak dan penandatanganan yang sesuai jalur distribusinya setelah gerbang produksi terpenuhi.",
+      "Memindahkan kepemilikan produk. Ketua/PM mengoordinasikan serah terima ke pengelola yang disepakati. Paket serah terima berisi sumber, artefak, bukti uji, konfigurasi yang diperlukan, panduan pengguna, daftar akses GitHub/Firebase, pengelolaan kunci rilis, serta prosedur menangani gangguan. Penugasan teknis per anggota diputuskan tim, bukan diasumsikan dari biodata.",
+      "Menyelesaikan fase deployment. Cocokkan artefak terpasang dengan checksum, lakukan smoke test setelah instalasi, dan catat penerimaan serta masalah tersisa. Pengelola memantau laporan crash/ANR, kegagalan login/sinkronisasi, integritas progres dan pemakaian Firestore. Evaluasi menghasilkan perbaikan atau keputusan memperluas distribusi. Monitoring otomatis terpusat belum diklaim tersedia."
+    ]
+  },
+  {
+    "title": "5. Strategi rilis, pemulihan, dan acuan",
+    "body": [
+      "Pola yang dipilih: progressive exposure / ring-based deployment (slide 26). Ring 0 adalah tim internal; ring 1 merupakan rencana pilot wali/siswa terbatas setelah validasi pendidik dan kesiapan perangkat; ring berikutnya baru diperluas setelah evaluasi. Tahap pilot/perluasan belum terlaksana. Pemilihan ini mengurangi jumlah pengguna terdampak saat muncul masalah.",
+      "Hubungan dengan CI/CD. Kondisi sekarang adalah build, pemeriksaan, dan publikasi manual. Rencana continuous integration menjalankan analyzer, tes, dan build saat perubahan diintegrasikan; continuous delivery menyiapkan kandidat teruji dengan persetujuan sebelum distribusi. Tidak ada klaim continuous deployment otomatis ke pengguna. Feature flag jarak jauh, A/B test, blue-green, dan dark launch bukan mekanisme aktif Numi.",
+      "Kriteria perluasan. Kandidat melewati seluruh pemeriksaan wajib tanpa bug kritis yang diketahui: kehilangan progres, kebocoran lintas akun, gagal login, atau reward ganda. Hasil uji perangkat sasaran, versi artefak, dan persetujuan tim tercatat. Pilot pembelajaran memerlukan persetujuan konten pendidik. Perubahan skema harus kompatibel dengan versi aplikasi yang masih dipakai.",
+      "Jika ada masalah kritis. Hentikan perluasan dan arahkan penguji ke rilis yang dinyatakan aman. Pertahankan data lokal/cloud dan hindari uninstall sebagai langkah pemulihan otomatis. Pengembalian APK lama hanya dilakukan setelah kompatibilitas format data, tanda tangan, dan ketentuan versi Android dibuktikan; pilihan utama adalah pembaruan korektif dengan versionCode lebih tinggi. Rules lama hanya dipulihkan bila tetap aman dan kompatibel.",
+      "Acuan materi: [MATERI PERTEMUAN 12].pptx, slide 19, 21-28, 30-32 dan 36. Slide 36 meminta diagram beserta penjelasan dalam PDF; pengumpulan dilakukan oleh PM. Tenggat tertulis relatif terhadap praktikum berikutnya, sehingga tanggal kalender perlu mengikuti jadwal kelas.",
+      "Acuan proyek: README bagian Tim; app/lib/main.dart; app/android/app/build.gradle.kts; firebase/firebase.json; docs/03-implementasi/INSTAL-ANDROID.md; docs/04-pengujian/VERIFIKASI-RILIS.md.",
+      "Repository dan biodata: https://github.com/h4yleyL33/numi/blob/codex/init-development/README.md\nArtefak QA: https://github.com/h4yleyL33/numi/releases/tag/v0.1.0-qa.20261119\nBuild dan penandatanganan Android: https://docs.flutter.dev/deployment/android\nAturan akses Firestore: https://firebase.google.com/docs/firestore/security/get-started"
+    ]
+  }
+]

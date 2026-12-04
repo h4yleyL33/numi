@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/audio/layanan_audio_numi.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/utils/tanggal.dart';
 import '../../core/widgets/transisi.dart';
 import '../../data/content/daftar_lesson.dart';
@@ -20,6 +24,7 @@ class ProgresWaliScreen extends ConsumerWidget {
     final jalur = ref.watch(learningPathProvider);
     final saran = jalur.rekomendasi(data);
     final hariIni = ref.watch(jamProvider)();
+    final aksiKelolaProfil = ref.watch(aksiKelolaProfilProvider);
     final diagnostik = data.sesiDiagnostic;
     final hasilTes = [...data.hasilMastery]
       ..sort((a, b) => b.waktu.compareTo(a.waktu));
@@ -122,6 +127,21 @@ class ProgresWaliScreen extends ConsumerWidget {
                       '${data.streakLog.length} hari aktif tercatat.',
           ),
           const SizedBox(height: 24),
+          Text('Pengaturan suara', style: judul),
+          const SizedBox(height: 8),
+          _KartuPengaturanAudioWali(audio: ref.watch(layananAudioProvider)),
+          const SizedBox(height: 24),
+          if (aksiKelolaProfil != null) ...[
+            FilledButton.tonalIcon(
+              onPressed: () {
+                Navigator.of(context).pop();
+                aksiKelolaProfil();
+              },
+              icon: const Icon(Icons.switch_account_rounded),
+              label: const Text('Ganti profil anak'),
+            ),
+            const SizedBox(height: 12),
+          ],
           OutlinedButton.icon(
             onPressed: () => onReset(context, ref),
             icon: const Icon(Icons.restart_alt_rounded),
@@ -134,4 +154,185 @@ class ProgresWaliScreen extends ConsumerWidget {
 
   String _namaTopik(String id) =>
       daftarTopik.where((t) => t.id == id).firstOrNull?.nama ?? id;
+}
+
+class _KartuPengaturanAudioWali extends StatelessWidget {
+  const _KartuPengaturanAudioWali({required this.audio});
+
+  final LayananAudioNumi audio;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: audio,
+      builder: (context, _) {
+        final pref = audio.preferensi;
+        final ttsSiap = audio.ttsOfflineTersedia;
+        final statusLabel = switch (audio.statusTtsOffline) {
+          StatusTtsOffline.memeriksa => 'Memeriksa paket suara perangkat...',
+          StatusTtsOffline.tersedia => 'Suara baca soal offline (id-ID): Tersedia',
+          StatusTtsOffline.tidakTersedia =>
+            'Suara baca soal offline (id-ID): Belum terpasang',
+        };
+        return Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: NumiWarna.kartu,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: NumiWarna.garis),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (pref.muteAnak)
+                Container(
+                  margin: const EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: NumiWarna.cahayaMuda,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    children: [
+                      const Expanded(
+                        child: Text(
+                          'Mode senyap anak sedang aktif. Setelan volume di bawah tetap tersimpan.',
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                            color: NumiWarna.tinta,
+                          ),
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () => unawaited(audio.toggleMuteAnak()),
+                        child: const Text('Nyalakan'),
+                      ),
+                    ],
+                  ),
+                ),
+              _BarisKanalAudio(
+                judul: 'Musik Latar',
+                aktif: pref.bgmAktif,
+                volume: pref.volumeBgm,
+                onUbahAktif: (v) =>
+                    unawaited(audio.aturVolumeWali(bgmAktif: v)),
+                onUbahVolume: (v) =>
+                    unawaited(audio.aturVolumeWali(volumeBgm: v)),
+              ),
+              const Divider(height: 12),
+              _BarisKanalAudio(
+                judul: 'Efek Suara',
+                aktif: pref.sfxAktif,
+                volume: pref.volumeSfx,
+                onUbahAktif: (v) =>
+                    unawaited(audio.aturVolumeWali(sfxAktif: v)),
+                onUbahVolume: (v) =>
+                    unawaited(audio.aturVolumeWali(volumeSfx: v)),
+              ),
+              const Divider(height: 12),
+              _BarisKanalAudio(
+                judul: 'Suara Narasi & Baca Soal',
+                aktif: pref.suaraAktif,
+                volume: pref.volumeSuara,
+                onUbahAktif: (v) =>
+                    unawaited(audio.aturVolumeWali(suaraAktif: v)),
+                onUbahVolume: (v) =>
+                    unawaited(audio.aturVolumeWali(volumeSuara: v)),
+              ),
+              const SizedBox(height: 10),
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: ttsSiap
+                      ? NumiWarna.benarMuda
+                      : const Color(0xFFF3EFE6),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      statusLabel,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 13,
+                        color: NumiWarna.tinta,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      ttsSiap
+                          ? 'Pembaca soal otomatis aktif di kelas awal (Fase A) pada Android dan tersedia lewat tombol Bacakan.'
+                          : 'Bila ingin mengaktifkan pembaca soal offline di Android, buka Setelan perangkat > Aksesibilitas > Text-to-Speech, lalu unduh paket suara Bahasa Indonesia.',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: NumiWarna.tintaPudar,
+                        height: 1.35,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _BarisKanalAudio extends StatelessWidget {
+  const _BarisKanalAudio({
+    required this.judul,
+    required this.aktif,
+    required this.volume,
+    required this.onUbahAktif,
+    required this.onUbahVolume,
+  });
+
+  final String judul;
+  final bool aktif;
+  final double volume;
+  final ValueChanged<bool> onUbahAktif;
+  final ValueChanged<double> onUbahVolume;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                judul,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  color: NumiWarna.tinta,
+                ),
+              ),
+            ),
+            Text(
+              '${(volume * 100).round()}%',
+              style: const TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 12.5,
+                color: NumiWarna.tintaPudar,
+              ),
+            ),
+            const SizedBox(width: 6),
+            Switch(value: aktif, onChanged: onUbahAktif),
+          ],
+        ),
+        Slider(
+          value: volume.clamp(0.0, 1.0),
+          onChanged: aktif ? onUbahVolume : null,
+        ),
+      ],
+    );
+  }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/config/app_config.dart';
+import '../../core/widgets/latar_samudra_hidup.dart';
 import '../../core/widgets/transisi.dart';
 import '../../data/content/kalimat_maskot.dart';
 import '../../data/models/checkpoint_diagnostic.dart';
@@ -80,36 +81,40 @@ class _DiagnosticScreenState extends ConsumerState<DiagnosticScreen> {
     final sesi = _sesi;
     final blok = sesi?.blok.last;
     return Scaffold(
-      body: _gagal
-          ? GagalSimpanSesi(onCobaLagi: _cobaLagi!)
-          : _menyimpan
-          ? const Center(child: CircularProgressIndicator())
-          : SafeArea(
-              child: PemutarSoal(
-                key: ValueKey(blok!.id),
-                soal: blok.soal,
-                jawabanAwal: blok.jawaban,
-                konteks: blok.konteks,
-                umpanBalik: false,
-                nomorAwal:
-                    (sesi!.blok.length - 1) * AppConfig.soalDiagnosticPerTopik,
-                perkiraanTotal:
-                    AppConfig.maksTopikDiagnostic *
-                    AppConfig.soalDiagnosticPerTopik,
-                judul:
-                    'Numi: ${kalimatDiagnostic[(sesi.blok.length - 1) % kalimatDiagnostic.length]}',
-                simpanJawaban: (j) => ref
-                    .read(numiControllerProvider.notifier)
-                    .jawabDiagnostic(
-                      sesi.id,
-                      blok.commandId(
-                        blok.soal.indexWhere((s) => s.id == j.soalId),
+      body: LatarSamudraHidup(
+        topikId: blok?.soal.firstOrNull?.topikId,
+        scrimKontras: true,
+        child: _gagal
+            ? GagalSimpanSesi(onCobaLagi: _cobaLagi!)
+            : _menyimpan
+            ? const Center(child: CircularProgressIndicator())
+            : SafeArea(
+                child: PemutarSoal(
+                  key: ValueKey(blok!.id),
+                  soal: blok.soal,
+                  jawabanAwal: blok.jawaban,
+                  konteks: blok.konteks,
+                  umpanBalik: false,
+                  nomorAwal:
+                      (sesi!.blok.length - 1) * AppConfig.soalDiagnosticPerTopik,
+                  perkiraanTotal:
+                      AppConfig.maksTopikDiagnostic *
+                      AppConfig.soalDiagnosticPerTopik,
+                  judul:
+                      'Numi: ${kalimatDiagnostic[(sesi.blok.length - 1) % kalimatDiagnostic.length]}',
+                  simpanJawaban: (j) => ref
+                      .read(numiControllerProvider.notifier)
+                      .jawabDiagnostic(
+                        sesi.id,
+                        blok.commandId(
+                          blok.soal.indexWhere((s) => s.id == j.soalId),
+                        ),
+                        j,
                       ),
-                      j,
-                    ),
-                onSelesai: (_) => _topikSelesai(),
+                  onSelesai: (_) => _topikSelesai(),
+                ),
               ),
-            ),
+      ),
     );
   }
 }

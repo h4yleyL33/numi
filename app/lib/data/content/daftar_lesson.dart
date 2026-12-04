@@ -1,4 +1,5 @@
 import '../models/lesson.dart';
+import 'daftar_langkah_kenalan.dart';
 
 // Setiap topik punya dua lesson: Kenalan (penjelasan maskot lalu 5 soal) dan
 // Latihan (5 soal langsung). Mastery test terbuka setelah keduanya selesai.
@@ -82,6 +83,7 @@ List<Lesson> lessonUntuk(String topikId) {
       judul: isi.judul,
       tipe: TipeLesson.kenalan,
       penjelasan: isi.penjelasan,
+      langkahKenalan: langkahKenalanUntuk(topikId),
       contoh: isi.contoh,
     ),
     Lesson(

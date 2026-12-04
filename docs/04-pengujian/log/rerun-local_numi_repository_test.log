@@ -1,0 +1,5 @@
+00:00 +0: loading E:/belajar/rpl/numi/app/test/data/local_numi_repository_test.dart
+00:00 +0: hasil tulis false menjadi gagal simpan, bukan keberhasilan
+00:00 +1: hasil hapus false menjadi kegagalan yang dapat ditangani
+00:00 +2: profil kelas dan progres dapat dimuat ulang melalui repository lokal
+00:00 +3: All tests passed!

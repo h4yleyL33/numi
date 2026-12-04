@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../core/config/app_config.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/krayon.dart';
 import '../../core/widgets/teks_matematika.dart';
 import '../../core/widgets/tombol_numi.dart';
 import '../../data/models/companion_message.dart';
@@ -19,6 +18,7 @@ class BannerUmpanBalik extends StatelessWidget {
     required this.onLanjut,
     this.tampilkanXp = true,
     this.labelLanjut = 'Lanjut',
+    this.ringkasInteraktif = false,
   });
 
   final bool benar;
@@ -26,6 +26,10 @@ class BannerUmpanBalik extends StatelessWidget {
   final VoidCallback onLanjut;
   final bool tampilkanXp;
   final String labelLanjut;
+
+  /// Bila `true`, panggung atas sudah menampilkan `Penjelasan Interaktif`
+  /// visual, sehingga banner bawah tidak mengulang paragraf penjelasan.
+  final bool ringkasInteraktif;
 
   static const _pujian = [
     'Hebat!',
@@ -40,17 +44,31 @@ class BannerUmpanBalik extends StatelessWidget {
     final warna = benar ? NumiWarna.benar : NumiWarna.salah;
     final judul = benar
         ? _pujian[soal.id.hashCode.abs() % _pujian.length]
-        : 'Belum tepat, tidak apa-apa';
+        : (ringkasInteraktif ? 'Yuk lihat caranya!' : 'Belum tepat, tidak apa-apa');
 
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 1, end: 0),
-      duration: const Duration(milliseconds: 380),
+      duration: const Duration(milliseconds: 340),
       curve: Curves.easeOutCubic,
       builder: (context, v, child) =>
-          Transform.translate(offset: Offset(0, v * 260), child: child),
+          Transform.translate(offset: Offset(0, v * 220), child: child),
       child: Container(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
-        decoration: kertasKrayon(benar ? 'panel-mint' : 'panel-koral'),
+        padding: EdgeInsets.fromLTRB(
+          20,
+          ringkasInteraktif ? 12 : 16,
+          20,
+          ringkasInteraktif ? 14 : 18,
+        ),
+        decoration: BoxDecoration(
+          color: benar ? NumiWarna.benarMuda : const Color(0xFFFFEFE9),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
+          border: Border(
+            top: BorderSide(
+              color: benar ? NumiWarna.benar : NumiWarna.salah,
+              width: 2.5,
+            ),
+          ),
+        ),
         child: SafeArea(
           top: false,
           child: Column(
@@ -59,16 +77,47 @@ class BannerUmpanBalik extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  NumiMascot(ukuran: 64, ekspresi: EkspresiMaskot.semangat),
+                  NumiMascot(
+                    ukuran: ringkasInteraktif ? 50 : 60,
+                    ekspresi: benar
+                        ? EkspresiMaskot.senang
+                        : EkspresiMaskot.berpikir,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(
-                      judul,
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w900,
-                        color: Color.lerp(warna, Colors.black, 0.25),
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          judul,
+                          style: TextStyle(
+                            fontSize: ringkasInteraktif ? 19 : 21,
+                            fontWeight: FontWeight.w900,
+                            color: Color.lerp(warna, Colors.black, 0.25),
+                          ),
+                        ),
+                        if (!benar &&
+                            ringkasInteraktif &&
+                            soal.jenis != JenisSoal.pasangkan)
+                          Wrap(
+                            spacing: 6,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              const Text(
+                                'Jawaban:',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 13.5,
+                                  color: NumiWarna.tintaPudar,
+                                ),
+                              ),
+                              TeksPecahanAtauAngka(
+                                soal.jawabanBenar,
+                                ukuran: 19,
+                              ),
+                            ],
+                          ),
+                      ],
                     ),
                   ),
                   if (benar && tampilkanXp)
@@ -88,7 +137,7 @@ class BannerUmpanBalik extends StatelessWidget {
                     ),
                 ],
               ),
-              if (!benar) ...[
+              if (!benar && !ringkasInteraktif) ...[
                 const SizedBox(height: 4),
                 Wrap(
                   spacing: 8,
@@ -108,10 +157,10 @@ class BannerUmpanBalik extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text(
                   soal.penjelasan,
-                  style: const TextStyle(fontSize: 16, height: 1.4),
+                  style: const TextStyle(fontSize: 15.5, height: 1.38),
                 ),
               ],
-              const SizedBox(height: 16),
+              SizedBox(height: ringkasInteraktif ? 10 : 14),
               TombolNumi(label: labelLanjut, onTap: onLanjut),
             ],
           ),
