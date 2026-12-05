@@ -106,6 +106,10 @@ class NumiInteractive25DRig extends StatefulWidget {
   final int jumpTriggerEpoch;
   final ValueChanged<NumiTapEvent>? onTapNumi;
 
+  /// Nilai `jumpY` terakhir yang benar-benar digambar oleh painter (untuk uji regresi).
+  @visibleForTesting
+  static double debugLastRenderedJumpY = 0.0;
+
   @override
   State<NumiInteractive25DRig> createState() => _NumiInteractive25DRigState();
 }
@@ -143,6 +147,9 @@ class _NumiInteractive25DRigState extends State<NumiInteractive25DRig>
   );
 
   // Real gravity physics for tap-jump + laugh!
+  static const double _gravity = 1620.0;
+  static const double _maxPhysJumpY = 44.0;
+  static const double _launchVelY = 375.0; // peak = 375^2 / (2*1620) ~= 43.4
   double _physJumpY = 0.0;
   double _physVelY = 0.0;
   double _crouchTimer = 0.0; // >0 = anticipation crouch before launch!
@@ -227,9 +234,14 @@ class _NumiInteractive25DRigState extends State<NumiInteractive25DRig>
       _crouchTimer = 0.13; // crisp 130ms anticipation crouch!
       _squashSpring.impulse(-4.5);
     } else {
-      // Double-bounce mid-air boost!
-      _physVelY = math.max(_physVelY, 440.0);
-      _squashSpring.impulse(3.8);
+      // Batasi pantulan ulang di udara agar Numi tidak pernah terbang
+      // melewati batas panggung / layar saat diketuk atau ganti kostum cepat.
+      final sisaTinggi = math.max(0.0, _maxPhysJumpY - _physJumpY);
+      if (sisaTinggi > 6.0) {
+        final vMaks = math.sqrt(2.0 * _gravity * sisaTinggi);
+        _physVelY = math.min(math.max(_physVelY, 260.0), vMaks);
+      }
+      _squashSpring.impulse(2.2);
     }
     _laughTimer = 1.05;
   }
@@ -254,15 +266,18 @@ class _NumiInteractive25DRigState extends State<NumiInteractive25DRig>
       _crouchTimer -= dt;
       squashTarget = 0.84;
       if (_crouchTimer <= 0.0) {
-        _physVelY = 470.0; // launch upward!
-        _squashSpring.impulse(5.5);
-        _hairLagY.impulse(120.0);
-        _lanternSwing.impulse(3.2);
+        _physVelY = _launchVelY; // launch upward (terbatasi dalam panggung)
+        _squashSpring.impulse(4.8);
+        _hairLagY.impulse(100.0);
+        _lanternSwing.impulse(2.8);
       }
     } else if (_physJumpY > 0.0 || _physVelY > 0.0) {
-      const gravity = 1620.0;
       _physJumpY += _physVelY * dt;
-      _physVelY -= gravity * dt;
+      if (_physJumpY >= _maxPhysJumpY) {
+        _physJumpY = _maxPhysJumpY;
+        if (_physVelY > 0.0) _physVelY = 0.0;
+      }
+      _physVelY -= _gravity * dt;
       // Stretch upward while rising, ease near apex
       squashTarget = (1.0 + (_physVelY / 2400.0).clamp(-0.08, 0.14));
       if (_physJumpY <= 0.0) {
@@ -1035,8 +1050,11 @@ class _DynamicBellChibiPainter extends CustomPainter {
     canvas.restore();
 
     // 2. Apply jump height + elastic drag + volume-preserving squash-and-stretch!
+    final safeJumpY = rig.jumpY.clamp(0.0, 48.0);
+    NumiInteractive25DRig.debugLastRenderedJumpY = safeJumpY;
+    final safeDragY = (dragOffset.dy * 10.0).clamp(-10.0, 12.0);
     canvas.save();
-    canvas.translate(dragOffset.dx * 14.0, -rig.jumpY + dragOffset.dy * 10.0);
+    canvas.translate(dragOffset.dx * 14.0, -safeJumpY + safeDragY);
     canvas.scale(squashX, squashY);
 
     // Bell-Chibi Proportions (exact match to user's reference sketch!):

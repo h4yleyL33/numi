@@ -2,7 +2,7 @@ name: numi
 description: "Numi, aplikasi belajar numerasi dasar untuk siswa SD."
 publish_to: 'none'
 
-version: 0.1.0+1
+version: 0.2.1+2
 
 environment:
   sdk: ^3.13.4

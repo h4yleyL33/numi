@@ -17,27 +17,61 @@ class TeksMatematika extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final token = kalimat.split(' ').where((t) => t.isNotEmpty).toList();
+    final deretAngka =
+        token.length >= 4 &&
+        token.every((t) => t == '☐' || _angkaSaja.hasMatch(t));
     return Wrap(
       alignment: WrapAlignment.center,
       crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: ukuran * 0.25,
+      spacing: deretAngka ? ukuran * 0.32 : ukuran * 0.25,
       runSpacing: 8,
       children: [
-        for (final t in token)
-          if (t == '☐')
-            kotak ?? KotakKosong(ukuran: ukuran)
-          else if (_pecahan.hasMatch(t))
-            TeksPecahan(t, ukuran: ukuran, warna: warna)
-          else
-            Text(
-              t,
-              style: TextStyle(fontSize: ukuran, fontWeight: FontWeight.w900, color: warna ?? NumiWarna.tinta),
+        for (var i = 0; i < token.length; i++) ...[
+          _bangunToken(
+            token[i],
+            pakaiKoma: deretAngka && i < token.length - 1,
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _bangunToken(String t, {required bool pakaiKoma}) {
+    final isi = t == '☐'
+        ? (kotak ?? KotakKosong(ukuran: ukuran))
+        : _pecahan.hasMatch(t)
+        ? TeksPecahan(t, ukuran: ukuran, warna: warna)
+        : Text(
+            t,
+            style: TextStyle(
+              fontSize: ukuran,
+              fontWeight: FontWeight.w900,
+              color: warna ?? NumiWarna.tinta,
             ),
+          );
+    if (!pakaiKoma) return isi;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        isi,
+        Padding(
+          padding: EdgeInsets.only(left: ukuran * 0.06),
+          child: Text(
+            ',',
+            style: TextStyle(
+              fontSize: ukuran * 0.85,
+              fontWeight: FontWeight.w900,
+              color: warna ?? NumiWarna.tintaPudar,
+            ),
+          ),
+        ),
       ],
     );
   }
 
   static final _pecahan = RegExp(r'^\d+/\d+$');
+  static final _angkaSaja = RegExp(r'^\d+$');
 }
 
 class KotakKosong extends StatelessWidget {
@@ -64,6 +98,7 @@ class KotakKosong extends StatelessWidget {
         ),
       ),
       child: Center(
+        widthFactor: 1,
         child: isi == null
             ? Text('?', style: TextStyle(fontSize: ukuran * 0.8, color: NumiWarna.tintaPudar.withValues(alpha: 0.5), fontWeight: FontWeight.w900))
             : TeksPecahanAtauAngka(isi!, ukuran: ukuran),

@@ -1,17 +1,17 @@
 # Pengujian Numi — hasil lokal
 
-Pembaruan final 5 Desember 2026: seluruh 38 berkas pengujian Flutter (**197 kasus uji individu**) lulus penuh pasca-penyelesaian seluruh 12 latar `Pulau` 4 lapis, poles `Intro Pulau`, perbaikan kontras WCAG AA lintas 7 `JenisSoal` + bilah kuis + layar fallback/hasil, ringkasan diagnostic & status retensi wali (`ProgresWaliScreen`), serta perbaikan impor murni Dart pada `penjelasan_interaktif.dart` sehingga probe proses CLI kembali lulus 3/3. Detail rilis sebelumnya (17–19 November 2026) tersedia di [Verifikasi rilis Numi](VERIFIKASI-RILIS.md).
+Pembaruan final 5 Desember 2026 (`v0.2.1-qa.20261205`): seluruh 39 berkas pengujian Flutter (**200 kasus uji individu**) lulus penuh pasca-penyelesaian seluruh 12 latar `Pulau` 4 lapis, poles `Intro Pulau`, perbaikan kontras WCAG AA lintas 7 `JenisSoal` + bilah kuis + layar fallback/hasil, ringkasan diagnostic & status retensi wali (`ProgresWaliScreen`), perbaikan impor murni Dart pada `penjelasan_interaktif.dart` sehingga probe proses CLI kembali lulus 3/3, serta perbaikan QA perangkat fisik Android (layout horizontal `KotakKosong` & `_KartuSeret` + batas plafon lompatan fisika Numi di `Lemari Petualang`). Detail rilis sebelumnya (17–19 November 2026) tersedia di [Verifikasi rilis Numi](VERIFIKASI-RILIS.md).
 
 ## Rekap eksekusi final (5 Desember 2026)
 
 | Pemeriksaan | Perintah | Hasil |
 |---|---|---|
 | Analisis statis | `flutter analyze --no-pub` | Exit 0 (`No issues found!`) |
-| Suite uji Flutter lengkap | `flutter test --no-pub -r compact` | Exit 0 (`+197: All tests passed!`, 38 berkas: 22 berkas workbook 92 TC + 16 berkas lanjutan termasuk 60 fps, E2E 12 `Pulau`, kontras WCAG AA, dan retensi wali) |
+| Suite uji Flutter lengkap | `flutter test --no-pub -r compact` | Exit 0 (`+200: All tests passed!`, 39 berkas: 22 berkas workbook 92 TC + 17 berkas lanjutan termasuk 60 fps, E2E 12 `Pulau`, kontras WCAG AA, retensi wali, dan regresi layout soal & lompatan Lemari) |
 | Probe proses CLI Dart VM | `dart run tool/verifikasi_checkpoint_proses.dart` | Exit 0 (**3/3 LULUS**: `diagnostic`, `lesson`, `mastery` — writer dihentikan tanpa `close()`, snapshot, respons pertama, posisi, versi, dan urutan pulih identik) |
 | Build Web Release (Demo & Firebase `numi-imun`) | `flutter build web --release --no-pub --dart-define-from-file=firebase-web.local.json` | Exit 0 (`√ Built build\web` dalam 61,1 detik, tree-shake ikon 99,3%; mode demo lokal + live Chrome E2E `0` console error) |
-| Build APK Demo UAS Offline (AOT) | `flutter build apk --profile --no-pub --dart-define=NUMI_LOCAL_DEMO=true` | Exit 0 (`app-profile.apk`, `96.610.038` byte / `92,1 MB`, SHA-256 `78ab85693cba5571462ab17c4d5810a410459b80f4fe45150228d17a5bbbaaa8`) |
-| Build APK Release QA (`v0.2.0-qa.20261205`) | `flutter build apk --release --no-pub` (dengan `google-services.json` `numi-imun`) | Exit 0 (`numi-0.2.0-qa-20261205.apk` / `app-release.apk`, `72.544.390` byte / `69,18 MB`, SHA-256 `5be0f22cc65160c95f9c5ec6b24c848b80b90eb3a8aa01b48f260d4cf138e397`, `default_web_client_id` & `apksigner` SHA-1 `d8:9d:b5:...` terverifikasi dan terdaftar di Firebase `numi-imun`) |
+| Build APK Demo UAS Offline (AOT) | `flutter build apk --profile --no-pub --dart-define=NUMI_LOCAL_DEMO=true` | Exit 0 (`app-profile.apk`, `96.613.010` byte / `92,14 MB`, `0.2.1+2`, SHA-256 `a356d177064535f04a96e2f6bedf30c4404506ba0757d897c9bcb2602141b81b`) |
+| Build APK Release QA (`v0.2.1-qa.20261205`) | `flutter build apk --release --no-pub` (dengan `google-services.json` `numi-imun`) | Exit 0 (`numi-0.2.1-qa-20261205.apk` / `app-release.apk`, `72.544.394` byte / `69,18 MB`, `versionCode=2` / `0.2.1`, SHA-256 `704320a76366e99b05cd28304ddbd4664db2dd1a66b9b5e059e578e88d13fc6e`, `default_web_client_id` & `apksigner` SHA-1 `d8:9d:b5:...` terverifikasi dan terdaftar di Firebase `numi-imun`) |
 
 ---
 

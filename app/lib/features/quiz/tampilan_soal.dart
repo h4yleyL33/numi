@@ -611,24 +611,29 @@ class _SeretKeKotak extends StatelessWidget {
     return Column(
       children: [
         Container(
+          width: double.infinity,
+          alignment: Alignment.center,
           padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 12),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(28),
             border: Border.all(color: const Color(0xFFEDE7DA), width: 2),
           ),
-          child: TeksMatematika(
-            soal.kalimat!,
-            ukuran: 38,
-            kotak: DragTarget<String>(
-              onWillAcceptWithDetails: (_) => !terkunci,
-              onAcceptWithDetails: (d) => onIsi(d.data),
-              builder: (context, calon, _) => GestureDetector(
-                onTap: terkunci ? null : () => onIsi(null),
-                child: KotakKosong(
-                  ukuran: 38,
-                  isi: isi,
-                  sorot: calon.isNotEmpty,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: TeksMatematika(
+              soal.kalimat!,
+              ukuran: 38,
+              kotak: DragTarget<String>(
+                onWillAcceptWithDetails: (_) => !terkunci,
+                onAcceptWithDetails: (d) => onIsi(d.data),
+                builder: (context, calon, _) => GestureDetector(
+                  onTap: terkunci ? null : () => onIsi(null),
+                  child: KotakKosong(
+                    ukuran: 38,
+                    isi: isi,
+                    sorot: calon.isNotEmpty,
+                  ),
                 ),
               ),
             ),
@@ -699,7 +704,10 @@ class _KartuSeret extends StatelessWidget {
           ),
         ],
       ),
-      child: Center(child: TeksPecahanAtauAngka(nilai, ukuran: 28)),
+      child: Center(
+        widthFactor: 1,
+        child: TeksPecahanAtauAngka(nilai, ukuran: 28),
+      ),
     ),
   );
 
@@ -928,16 +936,21 @@ class _Bandingkan extends StatelessWidget {
     return Column(
       children: [
         Container(
+          width: double.infinity,
+          alignment: Alignment.center,
           padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 12),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(28),
             border: Border.all(color: const Color(0xFFEDE7DA), width: 2),
           ),
-          child: TeksMatematika(
-            soal.kalimat!,
-            ukuran: 40,
-            kotak: KotakKosong(ukuran: 40, isi: pilihan),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: TeksMatematika(
+              soal.kalimat!,
+              ukuran: 40,
+              kotak: KotakKosong(ukuran: 40, isi: pilihan),
+            ),
           ),
         ),
         const SizedBox(height: 24),

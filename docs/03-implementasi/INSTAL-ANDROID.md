@@ -1,15 +1,15 @@
 # Unduh dan pasang Numi di HP Android
 
-Rilis terbaru: **Numi 0.2.0 QA Android**, tag `v0.2.0-qa.20261205`.
+Rilis terbaru: **Numi 0.2.1 QA Android** (`0.2.1+2`), tag `v0.2.1-qa.20261205`.
 
-[Buka halaman Release terbaru (`v0.2.0-qa.20261205`)](https://github.com/h4yleyL33/numi/releases/tag/v0.2.0-qa.20261205) · [Arsip prarilis lama (`v0.1.0-qa.20261119`)](https://github.com/h4yleyL33/numi/releases/tag/v0.1.0-qa.20261119)
+[Buka halaman Release terbaru (`v0.2.1-qa.20261205`)](https://github.com/h4yleyL33/numi/releases/tag/v0.2.1-qa.20261205) · [Arsip prarilis sebelumnya (`v0.2.0-qa.20261205`)](https://github.com/h4yleyL33/numi/releases/tag/v0.2.0-qa.20261205) · [Arsip (`v0.1.0-qa.20261119`)](https://github.com/h4yleyL33/numi/releases/tag/v0.1.0-qa.20261119)
 
 ## Mengunduh APK
 
 1. Buka tautan Release di Chrome pada HP.
 2. Masuk ke akun GitHub yang memiliki akses ke repositori `h4yleyL33/numi`. Repositori ini privat; jika muncul 404, pastikan akun yang dipakai memiliki akses.
 3. Buka bagian **Assets**.
-4. Ketuk **numi-0.2.0-qa-20261205.apk** dan tunggu unduhan selesai. Ukurannya sekitar **69,2 MB** (`72.544.390` byte, jauh lebih ringan dibanding prarilis lama 205 MB karena kompilasi AOT `--release` dan tree-shaking ikon 99,7%). Berkas Source code ZIP/TAR bukan aplikasi yang dapat dipasang di Android.
+4. Ketuk **numi-0.2.1-qa-20261205.apk** dan tunggu unduhan selesai. Ukurannya sekitar **69,2 MB** (`72.544.394` byte, jauh lebih ringan dibanding prarilis `v0.1.0` 205 MB karena kompilasi AOT `--release` dan tree-shaking ikon 99,7%). Berkas Source code ZIP/TAR bukan aplikasi yang dapat dipasang di Android.
 
 ## Memasang dan membuka
 
@@ -32,20 +32,21 @@ Setelah penyelesaian seluruh tiket Peta 1 (13/13), Peta 2 (6/6), perbaikan kontr
 1. **APK Demo UAS Offline (direkomendasikan untuk demo langsung di HP Android tanpa internet/Firebase):**
    - Perintah: `flutter build apk --profile --no-pub --dart-define=NUMI_LOCAL_DEMO=true`
    - Berkas lokal: `app/build/app/outputs/flutter-apk/app-profile.apk`
-   - Ukuran: `96.610.038` byte (`92,1 MB`, kompilasi AOT 60 fps)
-   - SHA-256: `78ab85693cba5571462ab17c4d5810a410459b80f4fe45150228d17a5bbbaaa8`
+   - Ukuran: `96.613.010` byte (`92,14 MB`, kompilasi AOT 60 fps, versi `0.2.1+2`)
+   - SHA-256: `a356d177064535f04a96e2f6bedf30c4404506ba0757d897c9bcb2602141b81b`
    - Langsung membuka aplikasi penuh secara offline di Android 8.0/API 26+ tanpa memerlukan `google-services.json` atau login Google.
-2. **APK Release QA Resmi (`v0.2.0-qa.20261205` — Login Google & Firestore `numi-imun` aktif):**
+2. **APK Release QA Resmi (`v0.2.1-qa.20261205` — versi `0.2.1+2`, Login Google & Firestore `numi-imun` aktif):**
    - Perintah: `flutter build apk --release --no-pub` *(dengan `app/android/app/google-services.json` proyek `numi-imun` lokal & sidik jari SHA-1 `d8:9d:b5:...` + SHA-256 `e9:61:ed:...` terdaftar pada Firebase Console `Numi Android`)*
-   - Berkas lokal: `app/build/app/outputs/flutter-apk/numi-0.2.0-qa-20261205.apk` (salinan identik `app-release.apk`)
-   - Ukuran: `72.544.390` byte (`69,18 MB`, kompilasi AOT release, tree-shaking ikon 99,7%)
-   - SHA-256: `5be0f22cc65160c95f9c5ec6b24c848b80b90eb3a8aa01b48f260d4cf138e397`
-   - Verifikasi APK (`aapt2` + `apksigner`): `project_id = numi-imun`, `google_app_id = 1:262282560966:android:45eaa8dfe92a15af4cdec7`, dan `default_web_client_id` OAuth Google terverifikasi tertanam di dalam APK; penandatanganan debug valid (`SHA-1: d8:9d:b5:ea:fe:06:55:0a:66:fb:46:a1:77:fa:bd:97:82:86:ca:98`).
-   - Catatan upgrade: karena sertifikat debug mesin build baru berbeda dari `v0.1.0-qa.20261119`, pengguna yang masih memasang versi lama perlu **menghapus (uninstall) versi lama terlebih dahulu** (pastikan progres sudah disinkronkan ke cloud bila ingin dipertahankan) sebelum memasang `numi-0.2.0-qa-20261205.apk`.
+   - Berkas lokal: `app/build/app/outputs/flutter-apk/numi-0.2.1-qa-20261205.apk` (salinan identik `app-release.apk`)
+   - Ukuran: `72.544.394` byte (`69,18 MB`, kompilasi AOT release, tree-shaking ikon 99,7%)
+   - SHA-256: `704320a76366e99b05cd28304ddbd4664db2dd1a66b9b5e059e578e88d13fc6e`
+   - Verifikasi APK (`aapt2` + `apksigner`): `versionCode=2`, `versionName=0.2.1`, `project_id = numi-imun`, `google_app_id = 1:262282560966:android:45eaa8dfe92a15af4cdec7`, dan `default_web_client_id` OAuth Google terverifikasi tertanam di dalam APK; penandatanganan debug valid (`SHA-1: d8:9d:b5:ea:fe:06:55:0a:66:fb:46:a1:77:fa:bd:97:82:86:ca:98`).
+   - Perbaikan QA perangkat fisik pada `v0.2.1`: memperbaiki layout kotak kosong (`KotakKosong`) dan kartu seret (`_KartuSeret`) agar selalu sejajar horizontal satu baris (deret angka `7, 8, [?], 10`, perbandingan `4 [<] 8`, dll.) serta membatasi plafon tinggi lompatan fisika Numi di `Lemari Petualang` agar tidak pernah melampaui batas panggung/layar saat kostum diketuk berulang cepat.
+   - Catatan upgrade: pengguna `v0.2.0-qa.20261205` dapat langsung **Update** tanpa uninstall; pengguna `v0.1.0-qa.20261119` perlu uninstall versi lama terlebih dahulu karena tanda tangan mesin build berbeda.
 3. **Web Release dengan Firebase `numi-imun`:**
    - Perintah: `flutter build web --release --no-pub --dart-define-from-file=firebase-web.local.json`
    - Status: lulus (`exit 0`, 61,1 detik, tree-shaking ikon 99,3%; `firebase-web.local.json` gitignored).
-- Suite sebelum build: **197/197 tes lulus (38 berkas)**, `flutter analyze --no-pub` bersih, dan `dart run tool/verifikasi_checkpoint_proses.dart` **3/3 LULUS**.
+- Suite sebelum build: **200/200 tes lulus (39 berkas)**, `flutter analyze --no-pub` bersih, dan `dart run tool/verifikasi_checkpoint_proses.dart` **3/3 LULUS**.
 
 ## Status pengujian (prarilis QA `v0.1.0-qa.20261119`)
 

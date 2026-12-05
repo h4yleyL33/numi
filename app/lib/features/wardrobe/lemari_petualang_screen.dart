@@ -253,8 +253,11 @@ class _LemariPetualangScreenState extends ConsumerState<LemariPetualangScreen> {
                     return Column(
                       children: [
                         SizedBox(
-                          height: 196,
-                          child: Center(child: panggungNumi),
+                          height: 212,
+                          child: Align(
+                            alignment: Alignment.bottomCenter,
+                            child: panggungNumi,
+                          ),
                         ),
                         Expanded(child: daftarKoleksi),
                       ],
