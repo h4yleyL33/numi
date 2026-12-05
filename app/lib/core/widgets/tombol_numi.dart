@@ -39,41 +39,53 @@ class _TombolNumiState extends State<TombolNumi> {
   Widget build(BuildContext context) {
     final aktif = widget.onTap != null;
     if (widget.warna == NumiWarna.cahaya || widget.warna == NumiWarna.kartu) {
-      return Opacity(
-        opacity: aktif ? 1 : 0.58,
-        child: DecoratedBox(
-          decoration: kertasKrayon(
-            widget.warna == NumiWarna.cahaya ? 'tombol-utama' : 'tombol-putih',
-          ),
-          child: TextButton(
-            onPressed: widget.onTap,
-            style: TextButton.styleFrom(
-              minimumSize: Size(widget.lebar ?? 0, widget.tinggi + _tebal),
-              foregroundColor: widget.warnaTeks,
-              disabledForegroundColor: widget.warnaTeks,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              shape: RoundedRectangleBorder(
+      return DecoratedBox(
+        decoration: aktif
+            ? kertasKrayon(
+                widget.warna == NumiWarna.cahaya
+                    ? 'tombol-utama'
+                    : 'tombol-putih',
+              )
+            : BoxDecoration(
+                color: const Color(0xFFEAE3D2),
                 borderRadius: BorderRadius.circular(18),
-              ),
-              textStyle: const TextStyle(
-                fontFamily: 'Mali',
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (widget.ikon case final ikon?) ...[
-                  Icon(ikon),
-                  const SizedBox(width: 8),
+                border: Border.all(color: NumiWarna.garis, width: 2),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x1F0D2B38),
+                    blurRadius: 8,
+                    offset: Offset(0, 3),
+                  ),
                 ],
-                Flexible(
-                  child: Text(widget.label, textAlign: TextAlign.center),
-                ),
-              ],
+              ),
+        child: TextButton(
+          onPressed: widget.onTap,
+          style: TextButton.styleFrom(
+            minimumSize: Size(widget.lebar ?? 0, widget.tinggi + _tebal),
+            foregroundColor: widget.warnaTeks,
+            disabledForegroundColor: NumiWarna.tintaPudar,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
             ),
+            textStyle: const TextStyle(
+              fontFamily: 'Mali',
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (widget.ikon case final ikon?) ...[
+                Icon(ikon),
+                const SizedBox(width: 8),
+              ],
+              Flexible(
+                child: Text(widget.label, textAlign: TextAlign.center),
+              ),
+            ],
           ),
         ),
       );

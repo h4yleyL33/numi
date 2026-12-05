@@ -17,20 +17,12 @@ import 'data/repositories/preferensi_petualangan_repository.dart';
 import 'data/repositories/firebase_akun_repository.dart';
 import 'features/account/akun_app.dart';
 import 'features/account/masuk_screen.dart';
-import 'features/adventure/prototype_latar_preview.dart';
 import 'firebase_options.dart';
 import 'state/numi_controller.dart';
 import 'state/preferensi_petualangan_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  // Prototipe throwaway Tiket 05 (hanya debug + flag eksplisit; tidak pernah aktif di rilis).
-  const prototipeLatar = bool.fromEnvironment('NUMI_PROTOTYPE_LATAR');
-  if (prototipeLatar && kDebugMode) {
-    runApp(const PrototypeLatarPreviewApp());
-    return;
-  }
 
   const demo = bool.fromEnvironment('NUMI_LOCAL_DEMO');
   if (!demo || kReleaseMode) {

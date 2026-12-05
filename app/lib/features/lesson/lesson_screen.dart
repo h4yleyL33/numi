@@ -8,6 +8,7 @@ import '../../core/audio/tombol_audio_anak.dart';
 import '../../core/config/app_config.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/latar_samudra_hidup.dart';
+import '../../core/widgets/permukaan_kontras.dart';
 import '../../core/widgets/teks_matematika.dart';
 import '../../core/widgets/tombol_numi.dart';
 import '../../data/content/daftar_topik.dart';
@@ -292,9 +293,7 @@ class _KenalanState extends State<_Kenalan> {
           children: [
             Row(
               children: [
-                IconButton(
-                  tooltip: 'Keluar',
-                  icon: const Icon(Icons.close_rounded, size: 30),
+                TombolTutupKontras(
                   onPressed: () {
                     unawaited(
                       AudioNumiScope.mungkinDari(context)?.hentikanSuara(),
@@ -302,17 +301,25 @@ class _KenalanState extends State<_Kenalan> {
                     Navigator.of(context).pop();
                   },
                 ),
+                const SizedBox(width: 8),
                 Expanded(
-                  child: Text(
-                    widget.namaPulau,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w800,
-                      color: NumiWarna.tintaPudar,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: PilKontras(
+                      child: Text(
+                        widget.namaPulau,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w800,
+                          color: NumiWarna.tinta,
+                        ),
+                      ),
                     ),
                   ),
                 ),
-                if (widget.sudahPernahSelesai)
+                if (widget.sudahPernahSelesai) ...[
+                  const SizedBox(width: 6),
                   TextButton(
                     onPressed: () {
                       unawaited(
@@ -320,11 +327,21 @@ class _KenalanState extends State<_Kenalan> {
                       );
                       widget.onMulai();
                     },
+                    style: TextButton.styleFrom(
+                      backgroundColor: NumiWarna.kartu.withValues(alpha: 0.94),
+                      foregroundColor: NumiWarna.tinta,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18),
+                        side: const BorderSide(color: NumiWarna.garis),
+                      ),
+                    ),
                     child: const Text(
                       'Langsung latihan',
                       style: TextStyle(fontWeight: FontWeight.w800),
                     ),
                   ),
+                ],
+                const SizedBox(width: 6),
                 const TombolMuteAnak(),
               ],
             ),

@@ -7,6 +7,7 @@ import '../../core/audio/tombol_audio_anak.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/bilah_progres.dart';
 import '../../core/widgets/lapisan_vfx_numi.dart';
+import '../../core/widgets/permukaan_kontras.dart';
 import '../../core/widgets/tombol_numi.dart';
 import '../../data/content/daftar_topik.dart';
 import '../../data/models/catatan_belajar.dart';
@@ -236,12 +237,10 @@ class _PemutarSoalState extends State<PemutarSoal> {
             child: Column(
               children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(8, 4, 20, 8),
+          padding: const EdgeInsets.fromLTRB(12, 8, 16, 8),
           child: Row(
             children: [
-              IconButton(
-                tooltip: 'Keluar',
-                icon: const Icon(Icons.close_rounded, size: 30),
+              TombolTutupKontras(
                 onPressed: () {
                   unawaited(
                     AudioNumiScope.mungkinDari(context)?.hentikanSuara(),
@@ -249,6 +248,7 @@ class _PemutarSoalState extends State<PemutarSoal> {
                   Navigator.of(context).maybePop();
                 },
               ),
+              const SizedBox(width: 10),
               Expanded(
                 child: BilahProgres(
                   nilai: nomor / total,
@@ -256,12 +256,18 @@ class _PemutarSoalState extends State<PemutarSoal> {
                   latar: NumiWarna.kartu,
                 ),
               ),
-              const SizedBox(width: 8),
-              Text(
-                '$nomor/$total',
-                style: const TextStyle(
-                  fontWeight: FontWeight.w800,
-                  color: NumiWarna.tintaPudar,
+              const SizedBox(width: 10),
+              PilKontras(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
+                child: Text(
+                  '$nomor/$total',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    color: NumiWarna.tinta,
+                  ),
                 ),
               ),
               const SizedBox(width: 6),
@@ -270,20 +276,39 @@ class _PemutarSoalState extends State<PemutarSoal> {
           ),
         ),
         if (widget.judul != null)
-          Text(
-            widget.judul!,
-            style: const TextStyle(
-              fontWeight: FontWeight.w800,
-              color: NumiWarna.tintaPudar,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: PilKontras(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+              child: Text(
+                widget.judul!,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 13,
+                  color: NumiWarna.tinta,
+                ),
+              ),
             ),
           ),
         if (_gagalLanjut)
           const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20),
-            child: Text(
-              'Posisi belum berhasil disimpan. Coba lagi. '
-              'Jika tetap gagal, buka ulang profil.',
-              textAlign: TextAlign.center,
+            padding: EdgeInsets.fromLTRB(20, 6, 20, 0),
+            child: PilKontras(
+              warnaLatar: NumiWarna.salahMuda,
+              warnaGaris: NumiWarna.salah,
+              radius: 14,
+              padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              child: Text(
+                'Posisi belum berhasil disimpan. Coba lagi. '
+                'Jika tetap gagal, buka ulang profil.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: NumiWarna.tinta,
+                ),
+              ),
             ),
           ),
         Expanded(
@@ -440,10 +465,23 @@ class _PemutarSoalState extends State<PemutarSoal> {
                         if (_gagalSimpan)
                           const Padding(
                             padding: EdgeInsets.only(bottom: 8),
-                            child: Text(
-                              'Jawaban belum berhasil disimpan. '
-                              'Coba simpan lagi. Jika tetap gagal, buka ulang profil.',
-                              textAlign: TextAlign.center,
+                            child: PilKontras(
+                              warnaLatar: NumiWarna.salahMuda,
+                              warnaGaris: NumiWarna.salah,
+                              radius: 14,
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 8,
+                              ),
+                              child: Text(
+                                'Jawaban belum berhasil disimpan. '
+                                'Coba simpan lagi. Jika tetap gagal, buka ulang profil.',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  color: NumiWarna.tinta,
+                                ),
+                              ),
                             ),
                           ),
                         TombolNumi(

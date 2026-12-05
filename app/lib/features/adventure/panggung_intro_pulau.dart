@@ -7,6 +7,7 @@ import '../../core/audio/layanan_audio_numi.dart';
 import '../../core/audio/tombol_audio_anak.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/latar_samudra_hidup.dart';
+import '../../core/widgets/permukaan_kontras.dart';
 import '../../core/widgets/tombol_numi.dart';
 import '../../core/widgets/transisi.dart';
 import '../../data/content/daftar_topik.dart';
@@ -130,24 +131,20 @@ class _PanggungIntroPulauState extends State<PanggungIntroPulau> {
                     widget.tombolAudioPojok ?? const SizedBox(width: 48),
                     Expanded(
                       child: Center(
-                        child: Container(
+                        child: PilKontras(
+                          radius: 20,
+                          warnaGaris: NumiWarna.cahaya.withValues(alpha: 0.55),
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
+                            horizontal: 16,
                             vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: NumiWarna.kartu.withValues(alpha: 0.88),
-                            borderRadius: BorderRadius.circular(18),
-                            border: Border.all(
-                              color: NumiWarna.cahaya.withValues(alpha: 0.55),
-                              width: 1.4,
-                            ),
                           ),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
                                 topik.wilayah.nama,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
                                   fontSize: 11.5,
                                   fontWeight: FontWeight.w800,
@@ -156,8 +153,11 @@ class _PanggungIntroPulauState extends State<PanggungIntroPulau> {
                               ),
                               Text(
                                 topik.namaPulau,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 textAlign: TextAlign.center,
-                                style: Theme.of(context).textTheme.headlineSmall,
+                                style: Theme.of(context).textTheme.headlineSmall
+                                    ?.copyWith(color: NumiWarna.tinta),
                               ),
                             ],
                           ),

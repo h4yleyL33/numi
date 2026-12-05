@@ -64,11 +64,29 @@ class ProgresWaliScreen extends ConsumerWidget {
                     !hariIni.isBefore(periksaUlang) &&
                     status != StatusTopik.terkunci &&
                     status != StatusTopik.belumTersedia;
+                final lulusMastery = data.hasilMastery
+                    .where((h) => h.topikId == topik.id && h.lulus)
+                    .length;
                 final label =
                     bukti?.label ??
                     (status == StatusTopik.belumTersedia
                         ? 'Materi belum tersedia'
                         : 'Belum diukur');
+                final infoRetensi = switch ((
+                  periksaUlang,
+                  siapPeriksa,
+                  lulusMastery,
+                )) {
+                  (final jadwal?, true, _) =>
+                    'Siap periksa ulang (${kunciTanggal(jadwal)})'
+                        '${lulusMastery > 0 ? ' · $lulusMastery× lulus' : ''}',
+                  (final jadwal?, false, >= 2) =>
+                    'Retensi terkonfirmasi ($lulusMastery× lulus) · '
+                        'Periksa ulang ${kunciTanggal(jadwal)}',
+                  (final jadwal?, false, _) =>
+                    'Periksa ulang ${kunciTanggal(jadwal)}',
+                  _ => null,
+                };
                 return ListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(topik.nama),
@@ -79,8 +97,7 @@ class ProgresWaliScreen extends ConsumerWidget {
                         '${bukti.benar}/${bukti.total} benar · ${bukti.bantuan} bantuan · ${kunciTanggal(bukti.waktu)}',
                       if (lesson.isNotEmpty)
                         '${selesai.length}/${lesson.length} lesson selesai',
-                      if (periksaUlang != null)
-                        'Periksa ulang ${kunciTanggal(periksaUlang)}',
+                      ?infoRetensi,
                     ].join('\n'),
                   ),
                   trailing: siapPeriksa
@@ -99,16 +116,20 @@ class ProgresWaliScreen extends ConsumerWidget {
             ),
           const SizedBox(height: 16),
           Text('Hasil tes penempatan terakhir', style: judul),
+          const SizedBox(height: 8),
           if (data.hasilDiagnostic.isEmpty)
             const Text('Tes penempatan belum selesai.')
-          else ...[
-            if (diagnostik != null && diagnostik.ditutup)
-              Text(kunciTanggal(diagnostik.jawaban.last.waktu)),
-            for (final hasil in data.hasilDiagnostic)
-              Text(
-                '${_namaTopik(hasil.topikId)} · ${hasil.benar}/${hasil.total} benar',
-              ),
-          ],
+          else
+            _RingkasanDiagnosticWali(
+              hasil: data.hasilDiagnostic,
+              tanggal:
+                  diagnostik != null &&
+                      diagnostik.ditutup &&
+                      diagnostik.jawaban.isNotEmpty
+                  ? kunciTanggal(diagnostik.jawaban.last.waktu)
+                  : null,
+              namaTopik: _namaTopik,
+            ),
           const SizedBox(height: 24),
           Text('Tes penguasaan terakhir', style: judul),
           if (hasilTes.isEmpty) const Text('Belum ada tes penguasaan.'),
@@ -154,6 +175,72 @@ class ProgresWaliScreen extends ConsumerWidget {
 
   String _namaTopik(String id) =>
       daftarTopik.where((t) => t.id == id).firstOrNull?.nama ?? id;
+}
+
+class _RingkasanDiagnosticWali extends StatelessWidget {
+  const _RingkasanDiagnosticWali({
+    required this.hasil,
+    required this.tanggal,
+    required this.namaTopik,
+  });
+
+  final List<DiagnosticResult> hasil;
+  final String? tanggal;
+  final String Function(String) namaTopik;
+
+  @override
+  Widget build(BuildContext context) {
+    final totalBenar = hasil.fold<int>(0, (s, e) => s + e.benar);
+    final totalSoal = hasil.fold<int>(0, (s, e) => s + e.total);
+    final perluLatihan = hasil
+        .where((e) => e.statusPenguasaan == StatusTopik.perluLatihan)
+        .length;
+    final siapLanjut = hasil.length - perluLatihan;
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: NumiWarna.kartu,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: NumiWarna.garis),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '${hasil.length} topik diuji · $totalBenar/$totalSoal benar'
+            '${tanggal == null ? '' : ' · $tanggal'}',
+            style: const TextStyle(
+              fontWeight: FontWeight.w800,
+              color: NumiWarna.tinta,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '$siapLanjut indikasi siap lanjut · $perluLatihan perlu latihan',
+            style: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: NumiWarna.tintaPudar,
+            ),
+          ),
+          const Divider(height: 16),
+          for (final item in hasil)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Text(
+                '${namaTopik(item.topikId)} · ${item.benar}/${item.total} benar · '
+                '${item.statusPenguasaan == StatusTopik.perluLatihan ? 'Perlu latihan' : 'Siap lanjut'}',
+                style: const TextStyle(
+                  fontSize: 13.5,
+                  color: NumiWarna.tinta,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }
 
 class _KartuPengaturanAudioWali extends StatelessWidget {

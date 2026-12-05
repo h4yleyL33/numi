@@ -1,6 +1,6 @@
 # Progress Implementasi Terkini & Daftar Skill yang Digunakan
 
-> Diperbarui: **4 Desember 2026** · Branch aktif: `codex/init-development` · Repo: `h4yleyL33/numi`
+> Diperbarui: **5 Desember 2026** · Branch aktif: `codex/init-development` · Repo: `h4yleyL33/numi`
 
 Dokumen ini merangkum **status progres nyata** aplikasi **Numi** (*Numi Adventure Experience*, stabilisasi, dan optimasi 60 fps) beserta **skill & plugin agent** yang digunakan sepanjang pengembangan di workspace ini.
 
@@ -54,17 +54,24 @@ Lihat peta aktif di [`.scratch/numi-stabilitas-performa-dan-dunia/map.md`](../..
 | **[02 — Eliminasi 5 Bottleneck Performa 60 FPS](../../.scratch/numi-stabilitas-performa-dan-dunia/issues/02-eliminasi-bottleneck-60fps-peta-numi-dan-latar.md)** | `resolved` | Rebuild 60 fps pada 12 `PulauTopik` di `SkillMapScreen` diputus; 11 ticker `_denyut` idle dimatikan; `LatarLautStatisPetaPainter`, `PulauIsometrik25D`, dan `PelukisLatarStatisPulau` dipisah ke `RepaintBoundary` statis (0 `computeMetrics()` per frame); 4× `MaskFilter.blur` di `Numi` diganti radial gradient halus. |
 | **[03 — Suite Tes E2E & Audit Keamanan 12 Pulau](../../.scratch/numi-stabilitas-performa-dan-dunia/issues/03-suite-tes-e2e-dan-audit-alur-menyeluruh.md)** | `resolved` | Audit navigasi/ref/timer/animasi menambal timer bocor di `HomeShell` (`_tundaCek`) & guard `disableAnimations` di `_KartuStreak`; menambah suite E2E lengkap + smoke render seluruh 12 `Pulau` (`Intro Pulau` & `Kenalan`) di Portrait (`390×844`) dan Landscape (`1280×720`). |
 | **[04 — Rancangan Komposisi 12 Latar Pulau & Bioma Peta](../../.scratch/numi-stabilitas-performa-dan-dunia/issues/04-rancangan-komposisi-12-latar-pulau-dan-bioma-peta.md)** | `resolved` | Mengunci katalog 12 `Pulau` (rumah/bangunan khas, pohon/semak/perairan, fauna/gerak ringan, waktu fajar→malam), aturan bingkai tepi dengan scrim tipis (~24–34%), variasi bioma 3 `Wilayah` di peta, polesan ringan `Intro Pulau`, serta arsitektur 5 modul di `app/lib/core/widgets/latar/`. |
-| **[05 — Prototipe Visual 3 Pulau Percontohan (`T01`, `T07`, `T12`) & Bioma Peta](../../.scratch/numi-stabilitas-performa-dan-dunia/issues/05-prototipe-latar-kaya-pulau-percontohan-dan-peta.md)** | `resolved` | Membangun *seam* modular latar statis ter-cache untuk `T01`, `T07`, `T12` + bioma 3 `Wilayah` peta. |
-| **[06 — Implementasi 9 Pulau Sisa & Verifikasi Akhir 4 Lapis](../../.scratch/numi-stabilitas-performa-dan-dunia/issues/06-implementasi-9-pulau-sisa-dan-verifikasi-akhir-4-lapis.md)** | `resolved` | Menuntaskan 9 latar `Pulau` sisa (`T02`–`T06`, `T08`–`T11`) dan polesan ringan `Intro Pulau`, lulus `flutter analyze` (0 issue), 194/194 tes otomatis, build Web & APK release, serta perekaman 17 tangkapan layar antarmuka final. |
+| **[05 — Prototipe Visual 3 Pulau Percontohan (`T01`, `T07`, `T12`) & Bioma Peta](../../.scratch/numi-stabilitas-performa-dan-dunia/issues/05-prototipe-latar-kaya-pulau-percontohan-dan-peta.md)** | `resolved` | Membangun *seam* modular latar statis ter-cache untuk `T01`, `T07`, `T12` + bioma 3 `Wilayah` peta, memverifikasi visual Chrome, menambahkan permukaan kontras WCAG AA (`PermukaanKontras` & `TombolNumi` nonaktif solid), lalu membersihkan prototipe *throwaway*. |
+| **[06 — Implementasi 9 Pulau Sisa & Verifikasi Akhir 4 Lapis](../../.scratch/numi-stabilitas-performa-dan-dunia/issues/06-implementasi-9-pulau-sisa-dan-verifikasi-akhir-4-lapis.md)** | `resolved` | Menuntaskan 9 latar `Pulau` sisa (`T02`–`T06`, `T08`–`T11`), polesan `Intro Pulau`, kontras seluruh 7 `JenisSoal` + layar fallback/hasil, ringkasan diagnostic & status retensi pada `ProgresWaliScreen`, lulus `flutter analyze` (0 issue), **197/197 tes lulus**, dan build Web release. |
 
 ---
 
-## 3. Verifikasi Terakhir (Kondisi Commit Ini)
+## 3. Verifikasi Terakhir (Kondisi Terbaru)
 
-Seluruh perubahan terakhir pada kode aplikasi (`app/`) telah diverifikasi sebelum push:
+Seluruh perubahan terakhir pada kode aplikasi (`app/`) telah diverifikasi:
 - `flutter analyze --no-pub`: **No issues found!** (`0` warning/error).
-- `flutter test --no-pub -r compact`: **194/194 All tests passed!**
+- `flutter test --no-pub -r compact`: **197/197 All tests passed!**
   - 178 tes unit, domain, state/checkpoint, widget, & responsif eksisting
   - 5 tes regresi *stuck* hitung kerikil (`app/test/widget/stuck_hitung_kerikil_regresi_test.dart`)
   - 6 tes arsitektur performa 60 fps (`app/test/widget/performa_60fps_arsitektur_test.dart`)
   - 5 tes E2E alur utama & smoke 12 `Pulau` Portrait/Landscape (`app/test/widget/e2e_alur_dan_12_pulau_test.dart`)
+  - 2 tes regresi kontras 7 `JenisSoal`, `PemutarSoal`, `TombolNumi`, `Intro Pulau`, `HasilSesiView`, & `GagalSimpanSesi` (`app/test/widget/kontras_soal_dan_latar_test.dart`)
+  - 1 tes tambahan ringkasan diagnostic terstruktur & status retensi pada `ProgresWaliScreen` (`app/test/widget/progres_wali_test.dart`)
+- `flutter build web --release --no-pub`: **Lulus (`√ Built build\web`)**.
+- `dart run tool/verifikasi_checkpoint_proses.dart`: **3/3 LULUS (`diagnostic`, `lesson`, `mastery`)**.
+- `flutter build apk --profile --no-pub --dart-define=NUMI_LOCAL_DEMO=true`: **Lulus (`app-profile.apk`, 92,1 MB)** untuk demo UAS offline di Android.
+- `flutter build apk --release --no-pub`: **Lulus (`app-release.apk`, 69,2 MB)**.
+- Launcher demo 1-klik (`demo-uas.ps1`) dan panduan presentasi (`docs/03-presentasi/PANDUAN-DEMO-UAS.md`) tersedia.

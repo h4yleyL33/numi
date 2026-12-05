@@ -1,8 +1,8 @@
-import 'package:flutter/foundation.dart';
-
 /// Kontrak deklaratif 5 pola manipulatif generik `Penjelasan Interaktif`
 /// (menutup 100% dari 12 `Pulau` & 48 templat `GeneratorSoal` tanpa `switch (topikId)`).
-@immutable
+///
+/// Tetap murni Dart tanpa impor `package:flutter` agar probe CLI Dart VM
+/// (`tool/verifikasi_checkpoint_proses.dart`) dapat berjalan di luar runtime UI.
 sealed class SpecManipulatif {
   const SpecManipulatif();
 
@@ -31,7 +31,6 @@ enum ModeMejaBenda {
   fokusPasangan,
 }
 
-@immutable
 class SpecMejaBenda extends SpecManipulatif {
   const SpecMejaBenda({
     required this.mode,
@@ -92,7 +91,6 @@ enum ModeNilaiTempat {
   susunLaluBanding,
 }
 
-@immutable
 class SpecPapanNilaiTempat extends SpecManipulatif {
   const SpecPapanNilaiTempat({
     required this.mode,
@@ -147,7 +145,6 @@ class SpecPapanNilaiTempat extends SpecManipulatif {
 /// Pola 3: **Jalur Lompat** (urutan bilangan, lompat maju/mundur, dan 2 penanda ritme KPK).
 enum ModeJalurLompat { urutan, lompatMaju, lompatMundur, duaPenandaKpk }
 
-@immutable
 class SpecJalurLompat extends SpecManipulatif {
   const SpecJalurLompat({
     required this.mode,
@@ -205,7 +202,6 @@ enum ModePapanKelompok {
   paketFpb,
 }
 
-@immutable
 class SpecPapanKelompok extends SpecManipulatif {
   const SpecPapanKelompok({
     required this.mode,
@@ -268,7 +264,6 @@ enum ModePapanPecahan {
   samakanLaluGabung,
 }
 
-@immutable
 class SpecPapanPecahan extends SpecManipulatif {
   const SpecPapanPecahan({
     required this.mode,
@@ -320,7 +315,6 @@ class SpecPapanPecahan extends SpecManipulatif {
 }
 
 /// Satu langkah mini-eksperimen dalam `Penjelasan Interaktif`.
-@immutable
 class LangkahPenjelasan {
   const LangkahPenjelasan({
     required this.teksPendek,
@@ -356,7 +350,6 @@ class LangkahPenjelasan {
 }
 
 /// Kontrak visual opsional pada [Soal] untuk *In-Place Stage Swap* saat jawaban salah.
-@immutable
 class PenjelasanInteraktifSpec {
   const PenjelasanInteraktifSpec({
     required this.judulRingkas,

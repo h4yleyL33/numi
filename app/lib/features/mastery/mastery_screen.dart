@@ -8,6 +8,7 @@ import '../../core/audio/tombol_audio_anak.dart';
 import '../../core/config/app_config.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/latar_samudra_hidup.dart';
+import '../../core/widgets/permukaan_kontras.dart';
 import '../../core/widgets/pulau_hias.dart';
 import '../../core/widgets/tombol_numi.dart';
 import '../../data/content/generator_soal.dart';
@@ -179,9 +180,7 @@ class _MasteryScreenState extends ConsumerState<MasteryScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      IconButton(
-                        color: NumiWarna.tinta,
-                        icon: const Icon(Icons.close_rounded, size: 30),
+                      TombolTutupKontras(
                         onPressed: () => Navigator.of(context).pop(),
                       ),
                       const TombolMuteAnak(),
@@ -189,24 +188,34 @@ class _MasteryScreenState extends ConsumerState<MasteryScreen> {
                   ),
                   const Spacer(),
                   const PulauHias(menyala: false, ukuran: 130),
-                  Text(
-                    widget.periksaUlang
-                        ? 'Periksa ulang ${t.namaPulau}'
-                        : 'Mercusuar ${t.namaPulau}',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: NumiWarna.tinta,
-                      fontSize: 26,
-                      fontWeight: FontWeight.w900,
+                  const SizedBox(height: 8),
+                  KartuPertanyaanKontras(
+                    child: Text(
+                      widget.periksaUlang
+                          ? 'Periksa ulang ${t.namaPulau}'
+                          : 'Mercusuar ${t.namaPulau}',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: NumiWarna.tinta,
+                        fontSize: 24,
+                        fontWeight: FontWeight.w900,
+                      ),
                     ),
                   ),
-                  const SizedBox(height: 20),
-                  if (_sesi != null && !_sesi!.selesai)
-                    Text(
-                      '${_sesi!.jawaban.length}/5 jawaban tersimpan di perangkat ini.',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: NumiWarna.tinta),
+                  const SizedBox(height: 16),
+                  if (_sesi != null && !_sesi!.selesai) ...[
+                    PilKontras(
+                      child: Text(
+                        '${_sesi!.jawaban.length}/5 jawaban tersimpan di perangkat ini.',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: NumiWarna.tinta,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ),
+                    const SizedBox(height: 10),
+                  ],
                   const MascotBubble(
                     ekspresi: EkspresiMaskot.semangat,
                     teks:
@@ -245,21 +254,37 @@ class _MasteryScreenState extends ConsumerState<MasteryScreen> {
             child: Center(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Text(
-                      'Sesi belum berhasil disimpan. Coba lagi. '
-                      'Jika tetap gagal, buka ulang profil untuk memuat data terbaru.',
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 16),
-                    TombolNumi(label: 'Coba simpan lagi', onTap: _cobaLagi),
-                    TextButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      child: const Text('Kembali ke Peta'),
-                    ),
-                  ],
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 460),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const KartuPertanyaanKontras(
+                        child: Text(
+                          'Sesi belum berhasil disimpan. Coba lagi. '
+                          'Jika tetap gagal, buka ulang profil untuk memuat data terbaru.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: NumiWarna.tinta,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      TombolNumi(
+                        label: 'Coba simpan lagi',
+                        lebar: double.infinity,
+                        onTap: _cobaLagi,
+                      ),
+                      const SizedBox(height: 10),
+                      TombolNumi(
+                        label: 'Kembali ke Peta',
+                        warna: NumiWarna.kartu,
+                        lebar: double.infinity,
+                        onTap: () => Navigator.of(context).pop(),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

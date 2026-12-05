@@ -7,6 +7,7 @@ import 'package:numi/data/models/bukti_skill.dart';
 import 'package:numi/data/models/catatan_belajar.dart';
 import 'package:numi/data/models/data_belajar.dart';
 import 'package:numi/data/models/siswa.dart';
+import 'package:numi/features/progress/progres_wali_screen.dart';
 import 'package:numi/features/progress/progress_screen.dart';
 import 'package:numi/state/numi_controller.dart';
 
@@ -86,4 +87,89 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });
+
+  testWidgets(
+    'ProgresWaliScreen menampilkan ringkasan diagnostic terstruktur dan status retensi mastery',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(390, 844));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final waktu1 = DateTime(2026, 11, 10);
+      final waktu2 = DateTime(2026, 11, 16);
+      final data = DataBelajar(
+        siswa: Siswa(id: 'uji-ret', nama: 'Bima', kelas: 3, dibuatPada: waktu1),
+        aksesMateri: const {
+          'T01': AksesMateri(topikId: 'T01', terbuka: true, alasan: 'Terbuka'),
+        },
+        hasilDiagnostic: const [
+          DiagnosticResult(
+            topikId: 'T01',
+            benar: 2,
+            total: 2,
+            statusPenguasaan: StatusTopik.siapLanjut,
+          ),
+          DiagnosticResult(
+            topikId: 'T02',
+            benar: 1,
+            total: 2,
+            statusPenguasaan: StatusTopik.perluLatihan,
+          ),
+        ],
+        buktiSkill: {
+          'T01': BuktiSkill(
+            topikId: 'T01',
+            skillId: 'T01-jangkar',
+            status: StatusBukti.buktiAwal,
+            benar: 5,
+            total: 5,
+            bantuan: 0,
+            sumberSesi: 'mastery-2',
+            waktu: waktu2,
+            versiKebijakan: 'numi-pilot-v1',
+            versiButir: const ['kelas-3-v1'],
+          ),
+        },
+        hasilMastery: [
+          MasteryResult(
+            topikId: 'T01',
+            skor: 100,
+            lulus: true,
+            waktu: waktu1,
+          ),
+          MasteryResult(
+            topikId: 'T01',
+            skor: 100,
+            lulus: true,
+            waktu: waktu2,
+          ),
+        ],
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            dataAwalProvider.overrideWithValue(data),
+            jamProvider.overrideWithValue(() => DateTime(2026, 11, 18)),
+          ],
+          child: MaterialApp(
+            theme: NumiTema.terang,
+            home: ProgresWaliScreen(onReset: (_, _) async {}),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(
+        find.textContaining('Retensi terkonfirmasi (2× lulus)'),
+        findsOneWidget,
+      );
+      final ringkasanDiag = find.textContaining('2 topik diuji · 3/4 benar');
+      await tester.scrollUntilVisible(ringkasanDiag, 300);
+      expect(ringkasanDiag, findsOneWidget);
+      expect(
+        find.text('1 indikasi siap lanjut · 1 perlu latihan'),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

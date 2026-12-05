@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/permukaan_kontras.dart';
 import '../../core/widgets/teks_matematika.dart';
 import '../../data/models/soal.dart';
 
@@ -53,17 +54,23 @@ class _TampilanSoalState extends State<TampilanSoal> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (soal.jenis != JenisSoal.soalCerita) ...[
-          Text(
-            soal.pertanyaan,
-            style: tema.headlineSmall,
-            textAlign: TextAlign.center,
+          KartuPertanyaanKontras(
+            child: Text(
+              soal.pertanyaan,
+              style: tema.headlineSmall?.copyWith(color: NumiWarna.tinta),
+              textAlign: TextAlign.center,
+            ),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 16),
         ],
         switch (soal.jenis) {
           JenisSoal.hitungBenda => _HitungBenda(soal: soal),
           JenisSoal.pecahanGambar => Center(
-            child: _GambarPecahan(pecahan: soal.gambarPecahan!),
+            child: KartuPertanyaanKontras(
+              radius: 28,
+              padding: const EdgeInsets.all(18),
+              child: _GambarPecahan(pecahan: soal.gambarPecahan!),
+            ),
           ),
           JenisSoal.soalCerita => _KartuCerita(soal: soal),
           JenisSoal.seretKeKotak => const SizedBox.shrink(),
@@ -627,14 +634,17 @@ class _SeretKeKotak extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 22),
-        Text(
-          terkunci ? '' : 'Seret atau ketuk kartu angka',
-          style: const TextStyle(
-            color: NumiWarna.tintaPudar,
-            fontWeight: FontWeight.w600,
+        const SizedBox(height: 18),
+        if (!terkunci)
+          const PilKontras(
+            child: Text(
+              'Seret atau ketuk kartu angka',
+              style: TextStyle(
+                color: NumiWarna.tinta,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ),
-        ),
         const SizedBox(height: 10),
         Wrap(
           alignment: WrapAlignment.center,
@@ -788,13 +798,16 @@ class _PasangkanState extends State<_Pasangkan> {
     final kiri = widget.soal.pasangan;
     return Column(
       children: [
-        Text(
-          _kiriAktif == null
-              ? 'Ketuk kartu kiri, lalu pasangannya di kanan'
-              : 'Sekarang ketuk pasangannya',
-          style: const TextStyle(
-            color: NumiWarna.tintaPudar,
-            fontWeight: FontWeight.w600,
+        PilKontras(
+          child: Text(
+            _kiriAktif == null
+                ? 'Ketuk kartu kiri, lalu pasangannya di kanan'
+                : 'Sekarang ketuk pasangannya',
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: NumiWarna.tinta,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
         const SizedBox(height: 12),
@@ -861,7 +874,9 @@ class _KartuPasang extends StatelessWidget {
         height: 72,
         transform: Matrix4.translationValues(aktif ? 6 : 0, 0, 0),
         decoration: BoxDecoration(
-          color: warna?.withValues(alpha: 0.15) ?? Colors.white,
+          color: warna != null
+              ? Color.lerp(Colors.white, warna, 0.22)!
+              : Colors.white,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(color: garis, width: 3),
           boxShadow: [BoxShadow(color: garis, offset: const Offset(0, 4))],

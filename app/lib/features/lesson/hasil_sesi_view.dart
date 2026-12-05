@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/krayon.dart';
 import '../../core/widgets/lapisan_vfx_numi.dart';
+import '../../core/widgets/permukaan_kontras.dart';
 import '../../core/widgets/tombol_numi.dart';
 import '../../domain/katalog_lemari_petualang.dart';
 import '../../state/numi_controller.dart';
@@ -58,13 +59,32 @@ class HasilSesiView extends StatelessWidget {
                           ),
                           child: Center(child: hiasan!),
                         ),
-                      Text(
-                        judul,
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.headlineMedium,
+                      KartuPertanyaanKontras(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 8,
+                        ),
+                        radius: 18,
+                        child: Column(
+                          children: [
+                            Text(
+                              judul,
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.headlineMedium
+                                  ?.copyWith(color: NumiWarna.tinta),
+                            ),
+                            if (catatan != null)
+                              Text(
+                                catatan!,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  color: NumiWarna.tintaPudar,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                          ],
+                        ),
                       ),
-                      if (catatan != null)
-                        Text(catatan!, textAlign: TextAlign.center),
                       const SizedBox(height: 10),
                       Row(
                         children: [

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/krayon.dart';
+import '../../core/widgets/permukaan_kontras.dart';
 import '../../core/widgets/tombol_numi.dart';
 import '../../core/widgets/transisi.dart';
 import '../../data/content/daftar_topik.dart';
@@ -74,10 +75,21 @@ class DiagnosticResultScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 20),
-                    const Text(
-                      'Hasil ini indikasi dari sampel soal, bukan penguasaan seluruh materi.',
-                      style: TextStyle(color: NumiWarna.tinta),
+                    const SizedBox(height: 16),
+                    const PilKontras(
+                      radius: 16,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 10,
+                      ),
+                      child: Text(
+                        'Hasil ini indikasi dari sampel soal, bukan penguasaan seluruh materi.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: NumiWarna.tinta,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 12),
                     for (final (i, t) in daftarTopik.indexed)

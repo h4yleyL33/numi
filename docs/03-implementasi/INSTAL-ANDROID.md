@@ -25,7 +25,28 @@ Jika Numi dengan penandatanganan yang sama sudah terpasang, Android dapat menawa
 
 Pada perangkat yang menerapkan verifikasi developer Android, izin sumber unduhan saja mungkin belum cukup. Jika pesan ini muncul, gunakan [alur resmi Google untuk aplikasi developer yang belum diverifikasi](https://support.google.com/android/answer/17588095?hl=en). Proses tambahan tersebut dapat mencakup penundaan keamanan **24 jam**; kondisi ini bergantung pada perangkat dan kebijakan yang diterapkan.
 
-## Status pengujian
+## Pembaruan build lokal siap Demo UAS (5 Desember 2026)
+
+Setelah penyelesaian seluruh tiket Peta 1 (13/13), Peta 2 (6/6), perbaikan kontras WCAG AA lintas 7 `JenisSoal` + layar fallback/hasil, ringkasan diagnostic & status retensi wali, dan pembersihan prototipe *throwaway*, tersedia dua artefak APK lokal terbaru:
+
+1. **APK Demo UAS Offline (direkomendasikan untuk demo langsung di HP Android tanpa internet/Firebase):**
+   - Perintah: `flutter build apk --profile --no-pub --dart-define=NUMI_LOCAL_DEMO=true`
+   - Berkas lokal: `app/build/app/outputs/flutter-apk/app-profile.apk`
+   - Ukuran: `96.610.038` byte (`92,1 MB`, kompilasi AOT 60 fps)
+   - SHA-256: `78ab85693cba5571462ab17c4d5810a410459b80f4fe45150228d17a5bbbaaa8`
+   - Langsung membuka aplikasi penuh secara offline di Android 8.0/API 26+ tanpa memerlukan `google-services.json` atau login Google.
+2. **APK Release lokal:**
+   - Perintah: `flutter build apk --release --no-pub`
+   - Berkas lokal: `app/build/app/outputs/flutter-apk/app-release.apk`
+   - Ukuran: `72.541.122` byte (`69,2 MB`)
+   - SHA-256: `8d2bf23e54b64e9138a2468e9ccdc78203cb0bcf15b45d2b0c89c0ce7bbfeb69`
+   - Catatan: build release tetap memberlakukan autentikasi Firebase Auth wajib (`!demo || kReleaseMode`) dan menggunakan `signingConfigs.getByName("debug")` tanpa `android/app/google-services.json` lokal. Untuk distribusi resmi di GitHub Releases dengan login Google & Firestore aktif, tambahkan SHA-1/SHA-256 mesin build ke Firebase Console (`numi-imun` → `id.ac.unpad.numi.numi`) lalu tempatkan berkas `google-services.json` terbaru sebelum membangun ulang.
+3. **Web Release dengan Firebase `numi-imun`:**
+   - Perintah: `flutter build web --release --no-pub --dart-define-from-file=firebase-web.local.json`
+   - Status: lulus (`exit 0`, 61,1 detik, tree-shaking ikon 99,3%; `firebase-web.local.json` gitignored).
+- Suite sebelum build: **197/197 tes lulus (38 berkas)**, `flutter analyze --no-pub` bersih, dan `dart run tool/verifikasi_checkpoint_proses.dart` **3/3 LULUS**.
+
+## Status pengujian (prarilis QA `v0.1.0-qa.20261119`)
 
 Ini **prarilis QA dengan penandatanganan debug**, untuk pengujian terbatas. Konten masih menunggu validasi pendidik dan APK distribusi produksi belum disiapkan.
 

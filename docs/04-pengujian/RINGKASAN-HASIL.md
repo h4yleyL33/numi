@@ -1,8 +1,23 @@
 # Pengujian Numi — hasil lokal
 
-Pembaruan 17 November 2026 tersedia di [Verifikasi rilis Numi](VERIFIKASI-RILIS.md). Catatan di bawah menyimpan hasil historis dan keterlacakan bukti workbook.
+Pembaruan final 5 Desember 2026: seluruh 38 berkas pengujian Flutter (**197 kasus uji individu**) lulus penuh pasca-penyelesaian seluruh 12 latar `Pulau` 4 lapis, poles `Intro Pulau`, perbaikan kontras WCAG AA lintas 7 `JenisSoal` + bilah kuis + layar fallback/hasil, ringkasan diagnostic & status retensi wali (`ProgresWaliScreen`), serta perbaikan impor murni Dart pada `penjelasan_interaktif.dart` sehingga probe proses CLI kembali lulus 3/3. Detail rilis sebelumnya (17–19 November 2026) tersedia di [Verifikasi rilis Numi](VERIFIKASI-RILIS.md).
 
-Tanggal eksekusi ulang: 2026-11-11. Branch workspace terverifikasi `codex/init-development`; workbook dan bukti masih lokal, belum dikomit. Catatan lama yang menyebut `rebuild/numi-mvp` sudah usang untuk branch saat ini.
+## Rekap eksekusi final (5 Desember 2026)
+
+| Pemeriksaan | Perintah | Hasil |
+|---|---|---|
+| Analisis statis | `flutter analyze --no-pub` | Exit 0 (`No issues found!`) |
+| Suite uji Flutter lengkap | `flutter test --no-pub -r compact` | Exit 0 (`+197: All tests passed!`, 38 berkas: 22 berkas workbook 92 TC + 16 berkas lanjutan termasuk 60 fps, E2E 12 `Pulau`, kontras WCAG AA, dan retensi wali) |
+| Probe proses CLI Dart VM | `dart run tool/verifikasi_checkpoint_proses.dart` | Exit 0 (**3/3 LULUS**: `diagnostic`, `lesson`, `mastery` — writer dihentikan tanpa `close()`, snapshot, respons pertama, posisi, versi, dan urutan pulih identik) |
+| Build Web Release (Demo & Firebase `numi-imun`) | `flutter build web --release --no-pub --dart-define-from-file=firebase-web.local.json` | Exit 0 (`√ Built build\web` dalam 61,1 detik, tree-shake ikon 99,3%; mode demo lokal + live Chrome E2E `0` console error) |
+| Build APK Demo UAS Offline (AOT) | `flutter build apk --profile --no-pub --dart-define=NUMI_LOCAL_DEMO=true` | Exit 0 (`app-profile.apk`, `96.610.038` byte / `92,1 MB`, SHA-256 `78ab85693cba5571462ab17c4d5810a410459b80f4fe45150228d17a5bbbaaa8`) |
+| Build APK Release lokal | `flutter build apk --release --no-pub` | Exit 0 (`app-release.apk`, `72.541.122` byte / `69,2 MB`, SHA-256 `8d2bf23e54b64e9138a2468e9ccdc78203cb0bcf15b45d2b0c89c0ce7bbfeb69`, signing debug, tanpa `google-services.json` lokal) |
+
+---
+
+## Catatan historis baseline (11–12 November 2026)
+
+Tanggal eksekusi ulang baseline: 2026-11-11. Branch workspace terverifikasi `codex/init-development`; workbook dan bukti masih lokal, belum dikomit. Catatan lama yang menyebut `rebuild/numi-mvp` sudah usang untuk branch saat ini.
 
 ## Ringkasan uji Flutter
 

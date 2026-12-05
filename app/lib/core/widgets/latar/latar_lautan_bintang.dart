@@ -435,7 +435,7 @@ class LatarLautanBintang {
     );
     _lukisTiangLenteraTebing(
       canvas,
-      Offset(w * (lanskap ? 0.20 : 0.25) + px * 0.42, h * 0.85),
+      Offset(w * (lanskap ? 0.20 : 0.24) + px * 0.42, h * 0.78),
       s,
     );
 

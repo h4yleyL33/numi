@@ -6,10 +6,10 @@ Blocked by: 03, 05
 
 ## Answer
 
-Seluruh 9 latar Pulau sisa (`T02`–`T06`, `T08`–`T11`) dan polesan ringan `PanggungIntroPulau` (pil header kontras adaptif, kartu dialog `alpha 0.94`, transisi `fade + slide-up`) telah diimplementasikan dan diverifikasi pada 4 Desember 2026:
-- `flutter analyze --no-pub`: 0 issue.
-- `flutter test --no-pub`: 194/194 tes lulus (37 berkas uji termasuk 6 tes performa 60 fps dan 5 tes E2E & smoke 12 Pulau Portrait/Landscape).
-- Build Web & APK Release terverifikasi beserta tangkapan layar nyata seluruh layar utama.
+Seluruh 9 latar Pulau sisa (`T02`–`T06`, `T08`–`T11`), polesan ringan `PanggungIntroPulau` (pil header kontras adaptif, kartu dialog `alpha 0.94`, transisi `fade + slide-up`), perbaikan kontras WCAG AA lintas seluruh 7 `JenisSoal` + bilah kuis + layar fallback/hasil (`PermukaanKontras`, `TombolNumi` nonaktif solid), dan pembersihan prototipe *throwaway* telah diimplementasikan dan diverifikasi:
+- `flutter analyze --no-pub`: **0 issue**.
+- `flutter test --no-pub -r compact`: **197/197 tes lulus** (termasuk 6 tes performa 60 fps, 5 tes E2E & smoke 12 `Pulau` Portrait/Landscape, tes regresi kontras 7 jenis soal + fallback `T12`, serta tes ringkasan retensi & diagnostic `ProgresWaliScreen`).
+- Verifikasi visual Chrome (Portrait `390×844` & Landscape), build Web release, dan APK release terverifikasi.
 
 ## Question
 
