@@ -77,8 +77,8 @@ I06/I07 masih parsial. Rincian cakupan 12 butir awal, migrasi, dan batas bukti a
 
 - [x] Irisan mastery lokal: database transaksi, snapshot butir/versi/urutan, command ID tetap, respons pertama+cursor, gagal/retry, resume dan finalisasi reward sekali per sesi.
 - [x] Checkpoint lesson dan diagnostic adaptif: blok berikutnya atomik, pemulihan pembahasan/Lanjut, retry hasil akhir, finalisasi aktivitas/reward sekali per sesi.
-- [x] Tampilkan pengiriman tertunda dan konflik. Simpan dasar revisi dan sidik kiriman saat retry.
-- [ ] Selesaikan penyelesaian konflik dari UI dan verifikasi proses Android dihentikan.
+- [x] Tampilkan pengiriman tertunda dan konflik (termasuk otomatis saat startup & bersih saat sinkronisasi dimatikan), sediakan dialog penyelesaian konflik dari UI dengan pencadangan lokal kedua salinan, serta simpan dasar revisi dan sidik kiriman saat retry.
+- [ ] Verifikasi proses Android dihentikan (*force-stop*) pada perangkat fisik selain emulator API 35.
 - Penerimaan: command ID tetap dan deduplikasi; jawaban berbeda tidak menimpa pertama; finalisasi ulang tidak menggandakan XP; status lokal/pending/synced/konflik dibedakan.
 - Verifikasi: repository failure/retry/restart, proses Android dihentikan, konflik dua perangkat, emulator cloud.
 - Dependensi: I05–I07. Berkas: session/response models, adapter durabel lokal, cloud repository, quiz/controller/bootstrap.
@@ -89,7 +89,8 @@ I08 masih parsial. [Catatan checkpoint mastery](../docs/03-implementasi/CHECKPOI
 
 ## I09 — Jalur belajar dan lesson
 
-- [ ] Satu MAIN menentukan lesson/mastery; dukungan visual/suara tersedia sesuai kebutuhan pada seluruh kelas; seret memiliki alternatif ketuk.
+- [x] Satu tombol utama `MAIN` menentukan lesson/mastery (termasuk penolakan topik terkunci meski ada checkpoint lama dan rotasi *Jelajah Ulang* 12/12); dukungan visual (`Penjelasan Interaktif` 5 pola) & suara 3 lapis (`LayananAudioNumi` + TTS `id-ID` offline) tersedia pada seluruh kelas; soal seret memiliki alternatif ketuk & aksesibilitas TalkBack.
+- [ ] Observasi langsung pada perangkat fisik bersama siswa (pilot) dan validasi pendidik.
 - Penerimaan: rekomendasi menjelaskan bukti/prasyarat; lesson memberi pembahasan; satu tindakan utama dan hasil Lanjut; hapus data di ruang wali.
 - Verifikasi: domain learning path, widget alur, aksesibilitas dan observasi perangkat.
 - Dependensi: I06–I08. Berkas: home/peta/topik/lesson/quiz, bantuan, learning path.

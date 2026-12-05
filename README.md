@@ -8,13 +8,14 @@ Kelas membantu menentukan titik awal, sementara rancangan pembelajaran mengikuti
 kemampuan per keterampilan. Profil berisi nama panggilan dan satu kelas 1–6. Rancangan terbaru
 memakai akun Google wali dan beberapa profil anak. Adapter serta alur profil lokal per akun
 sudah tersedia. Aplikasi Android dan Web terdaftar di proyek Firebase `numi-imun`.
-Sinkronisasi per profil tersedia dengan persetujuan wali dan diuji di Firebase Emulator.
-Rilis masih memerlukan verifikasi login Google dan runtime Android.
+Sinkronisasi per profil tersedia dengan persetujuan wali dan terverifikasi pada Firebase Emulator
+serta perangkat Android fisik (Login Google & Firestore aktif pada prarilis QA **`v0.3.0-qa.20261206`** / `0.3.0+4`).
 
 Baseline pengembangan berdasarkan seluruh PRD serta PPL/doktek Bab I–III tersedia di
 [`docs/03-implementasi`](docs/03-implementasi/README.md). Urutan dan kriteria pekerjaan ada di
 [`tasks/plan.md`](tasks/plan.md) dan [`tasks/todo.md`](tasks/todo.md).
-Rangkuman **progress terkini (*Numi Adventure Experience*, perbaikan stabilitas & 60 fps, serta daftar skill/plugin AI yang digunakan)** tersedia di [`docs/03-implementasi/PROGRESS-SAAT-INI.md`](docs/03-implementasi/PROGRESS-SAAT-INI.md).
+Rangkuman **progress terkini hingga `v0.3.0-qa.20261206` (19/19 bug audit QA tuntas, 221/221 tes lulus, serta panduan handoff lengkap untuk melanjutkan di laptop rekan tim)** tersedia di [`docs/03-implementasi/PROGRESS-SAAT-INI.md`](docs/03-implementasi/PROGRESS-SAAT-INI.md).
+Panduan unduh & instal APK Android tersedia di [`docs/03-implementasi/INSTAL-ANDROID.md`](docs/03-implementasi/INSTAL-ANDROID.md).
 
 Proyek mata kuliah Rekayasa Perangkat Lunak, Teknik Informatika Unpad, semester ganjil 2026.
 Metodologi Waterfall, 13 minggu (7 September sampai 6 Desember 2026).
@@ -131,8 +132,9 @@ flutter run -d chrome --dart-define=NUMI_LOCAL_DEMO=true
 Demo memakai `LocalNumiRepository` dan tersedia pada build non-release. Alur akun memakai
 Google/Firebase dan database belajar lokal per UID. Wali dapat mengaktifkan sinkronisasi dari
 pemilih profil. Konfigurasi SDK, pengujian emulator, dan perintah membuat APK ada di
-[panduan Firebase](firebase/README.md). Bukti verifikasi dan pekerjaan tersisa ada di
-[catatan verifikasi rilis](docs/04-pengujian/VERIFIKASI-RILIS.md).
+[panduan Firebase](firebase/README.md) dan [panduan handoff tim](docs/03-implementasi/PROGRESS-SAAT-INI.md#3-panduan-melanjutkan-di-laptop-rekan-tim-handoff-setup).
+Bukti verifikasi terbaru (**221/221 tes lulus, 0 issue analyzer, probe 3/3 LULUS**) dan pekerjaan tersisa ada di
+[ringkasan hasil pengujian](docs/04-pengujian/RINGKASAN-HASIL.md) serta [catatan verifikasi rilis](docs/04-pengujian/VERIFIKASI-RILIS.md).
 
 ## Tautan kerja
 
