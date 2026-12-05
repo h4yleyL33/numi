@@ -1,17 +1,17 @@
 # Pengujian Numi — hasil lokal
 
-Pembaruan final 5 Desember 2026 (`v0.2.1-qa.20261205`): seluruh 39 berkas pengujian Flutter (**200 kasus uji individu**) lulus penuh pasca-penyelesaian seluruh 12 latar `Pulau` 4 lapis, poles `Intro Pulau`, perbaikan kontras WCAG AA lintas 7 `JenisSoal` + bilah kuis + layar fallback/hasil, ringkasan diagnostic & status retensi wali (`ProgresWaliScreen`), perbaikan impor murni Dart pada `penjelasan_interaktif.dart` sehingga probe proses CLI kembali lulus 3/3, serta perbaikan QA perangkat fisik Android (layout horizontal `KotakKosong` & `_KartuSeret` + batas plafon lompatan fisika Numi di `Lemari Petualang`). Detail rilis sebelumnya (17–19 November 2026) tersedia di [Verifikasi rilis Numi](VERIFIKASI-RILIS.md).
+Pembaruan final 5 Desember 2026 (`v0.2.2-qa.20261205`): seluruh 39 berkas pengujian Flutter (**201 kasus uji individu**) lulus penuh pasca-penyelesaian seluruh 12 latar `Pulau` 4 lapis, poles `Intro Pulau`, perbaikan kontras WCAG AA lintas 7 `JenisSoal` + bilah kuis + layar fallback/hasil, ringkasan diagnostic & status retensi wali (`ProgresWaliScreen`), perbaikan impor murni Dart pada `penjelasan_interaktif.dart` sehingga probe proses CLI kembali lulus 3/3, serta perbaikan QA perangkat fisik Android (layout horizontal `KotakKosong` & `_KartuSeret`, batas plafon lompatan fisika Numi di `Lemari Petualang`, dan penyambung tepi laut peta `Samudra Angka` bebas bocor overscroll). Detail rilis sebelumnya (17–19 November 2026) tersedia di [Verifikasi rilis Numi](VERIFIKASI-RILIS.md).
 
 ## Rekap eksekusi final (5 Desember 2026)
 
 | Pemeriksaan | Perintah | Hasil |
 |---|---|---|
 | Analisis statis | `flutter analyze --no-pub` | Exit 0 (`No issues found!`) |
-| Suite uji Flutter lengkap | `flutter test --no-pub -r compact` | Exit 0 (`+200: All tests passed!`, 39 berkas: 22 berkas workbook 92 TC + 17 berkas lanjutan termasuk 60 fps, E2E 12 `Pulau`, kontras WCAG AA, retensi wali, dan regresi layout soal & lompatan Lemari) |
+| Suite uji Flutter lengkap | `flutter test --no-pub -r compact` | Exit 0 (`+201: All tests passed!`, 39 berkas: 22 berkas workbook 92 TC + 17 berkas lanjutan termasuk 60 fps, E2E 12 `Pulau`, kontras WCAG AA, retensi wali, serta regresi layout soal, lompatan Lemari, & overscroll peta) |
 | Probe proses CLI Dart VM | `dart run tool/verifikasi_checkpoint_proses.dart` | Exit 0 (**3/3 LULUS**: `diagnostic`, `lesson`, `mastery` — writer dihentikan tanpa `close()`, snapshot, respons pertama, posisi, versi, dan urutan pulih identik) |
 | Build Web Release (Demo & Firebase `numi-imun`) | `flutter build web --release --no-pub --dart-define-from-file=firebase-web.local.json` | Exit 0 (`√ Built build\web` dalam 61,1 detik, tree-shake ikon 99,3%; mode demo lokal + live Chrome E2E `0` console error) |
-| Build APK Demo UAS Offline (AOT) | `flutter build apk --profile --no-pub --dart-define=NUMI_LOCAL_DEMO=true` | Exit 0 (`app-profile.apk`, `96.613.010` byte / `92,14 MB`, `0.2.1+2`, SHA-256 `a356d177064535f04a96e2f6bedf30c4404506ba0757d897c9bcb2602141b81b`) |
-| Build APK Release QA (`v0.2.1-qa.20261205`) | `flutter build apk --release --no-pub` (dengan `google-services.json` `numi-imun`) | Exit 0 (`numi-0.2.1-qa-20261205.apk` / `app-release.apk`, `72.544.394` byte / `69,18 MB`, `versionCode=2` / `0.2.1`, SHA-256 `704320a76366e99b05cd28304ddbd4664db2dd1a66b9b5e059e578e88d13fc6e`, `default_web_client_id` & `apksigner` SHA-1 `d8:9d:b5:...` terverifikasi dan terdaftar di Firebase `numi-imun`) |
+| Build APK Demo UAS Offline (AOT) | `flutter build apk --profile --no-pub --build-name=0.2.2 --build-number=3 --dart-define=NUMI_LOCAL_DEMO=true` | Exit 0 (`app-profile.apk`, `96.531.090` byte / `92,06 MB`, `0.2.2+3`, SHA-256 `0e0720418269628ee87c17b6f88f02839df5ef91f01587d4f4627a0fb6aacfd2`) |
+| Build APK Release QA (`v0.2.2-qa.20261205`) | `flutter build apk --release --no-pub --build-name=0.2.2 --build-number=3` (dengan `google-services.json` `numi-imun`) | Exit 0 (`numi-0.2.2-qa-20261205.apk` / `app-release.apk`, `72.544.394` byte / `69,18 MB`, `versionCode=3` / `0.2.2`, SHA-256 `0b693f4f4780d3d0aa6e185bd8f43a34346bdc2f595b58b13a7d38e650b318b4`, `default_web_client_id` & `apksigner` SHA-1 `d8:9d:b5:...` terverifikasi dan terdaftar di Firebase `numi-imun`) |
 
 ---
 

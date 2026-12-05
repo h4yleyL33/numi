@@ -287,12 +287,36 @@ class _SkillMapScreenState extends ConsumerState<SkillMapScreen>
 
           return Stack(
             children: [
+              // 0. Lapisan penyambung tepi laut (exact edge colors) agar latar
+              // global (langit/ombak) tidak pernah bocor saat mentok atas/bawah.
+              Positioned.fill(
+                child: DecoratedBox(
+                  key: const ValueKey('latar-penyambung-peta'),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: horizontal
+                          ? Alignment.centerLeft
+                          : Alignment.bottomCenter,
+                      end: horizontal
+                          ? Alignment.centerRight
+                          : Alignment.topCenter,
+                      colors: const [
+                        PaletSamudraPeta.telukPagiAtas,
+                        PaletSamudraPeta.telukPagiAtas,
+                        PaletSamudraPeta.lautanBintangBawah,
+                        PaletSamudraPeta.lautanBintangBawah,
+                      ],
+                      stops: const [0.0, 0.5, 0.5, 1.0],
+                    ),
+                  ),
+                ),
+              ),
               // 1. Kanvas peta kepulauan 2.5D penuh layar (gulir vertikal / horizontal).
               Positioned.fill(
                 child: SingleChildScrollView(
                   controller: _scrollCtrl,
                   scrollDirection: horizontal ? Axis.horizontal : Axis.vertical,
-                  physics: const BouncingScrollPhysics(),
+                  physics: const ClampingScrollPhysics(),
                   child: SizedBox(
                     width: kanvasW,
                     height: kanvasH,

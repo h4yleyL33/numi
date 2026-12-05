@@ -9,6 +9,7 @@ import 'package:numi/data/models/soal.dart';
 import 'package:numi/data/repositories/preferensi_petualangan_repository.dart';
 import 'package:numi/features/mascot/numi_interactive_25d_rig.dart';
 import 'package:numi/features/quiz/tampilan_soal.dart';
+import 'package:numi/features/skill_map/skill_map_screen.dart';
 import 'package:numi/features/wardrobe/lemari_petualang_screen.dart';
 import 'package:numi/state/numi_controller.dart';
 import 'package:numi/state/preferensi_petualangan_controller.dart';
@@ -186,6 +187,47 @@ void main() {
       expect(puncakJumpY, greaterThan(10.0));
       expect(puncakJumpY, lessThanOrEqualTo(48.0));
       expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'peta Samudra Angka memakai ClampingScrollPhysics & latar penyambung tepi agar tidak bocor saat mentok',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      final awal = DataBelajar(
+        siswa: Siswa(
+          id: 'regresi-peta',
+          nama: 'Yo',
+          kelas: 5,
+          dibuatPada: DateTime(2026, 12, 5),
+        ),
+      );
+      final repo = RepositoryMemori()..tersimpan = awal;
+      final prefRepo = MemoriPreferensiPetualanganRepository();
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            repositoryProvider.overrideWithValue(repo),
+            dataAwalProvider.overrideWithValue(awal),
+            preferensiPetualanganRepositoryProvider.overrideWithValue(prefRepo),
+          ],
+          child: MaterialApp(
+            theme: NumiTema.terang,
+            home: const Scaffold(body: SkillMapScreen()),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(find.byKey(const ValueKey('latar-penyambung-peta')), findsOneWidget);
+      final scrollView = tester.widget<SingleChildScrollView>(
+        find.byType(SingleChildScrollView),
+      );
+      expect(scrollView.physics, isA<ClampingScrollPhysics>());
     },
   );
 }
