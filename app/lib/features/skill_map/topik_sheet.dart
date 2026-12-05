@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/audio/layanan_audio_numi.dart';
+import '../../core/audio/tombol_audio_anak.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/chip_status.dart';
 import '../../core/widgets/tombol_numi.dart';
@@ -72,6 +74,8 @@ class TopikSheet extends ConsumerWidget {
     }
 
     void putarUlangCerita() {
+      final container = ProviderScope.containerOf(context, listen: false);
+      final audio = container.read(layananAudioProvider);
       final nav = Navigator.of(context);
       nav.pop();
       final nama = data.siswa?.namaPanggilan ?? 'Teman';
@@ -81,7 +85,19 @@ class TopikSheet extends ConsumerWidget {
             spec: introPulauUntuk(topik.id),
             namaPanggilan: nama,
             fase: topik.fase,
-            onSelesai: () => Navigator.of(navCtx).pop(),
+            tombolAudioPojok: TombolMuteAnak(layanan: audio),
+            onPutarKetukan: (langkah) => unawaited(
+              audio.putarNarasiOgg(
+                langkah.kunciAudioOgg,
+                teksFallback: langkah.teksUntuk(nama),
+                fase: topik.fase,
+              ),
+            ),
+            onHentikanAudio: () => unawaited(audio.hentikanSuara()),
+            onSelesai: () {
+              unawaited(audio.hentikanSuara());
+              Navigator.of(navCtx).pop();
+            },
           ),
         ),
       );

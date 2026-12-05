@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/batas_utf16_formatter.dart';
 import '../../core/widgets/krayon.dart';
 import '../../core/widgets/latar_samudra_hidup.dart';
 import '../../core/widgets/tombol_numi.dart';
@@ -364,7 +365,7 @@ class _FormProfil extends StatelessWidget {
                 child: TextField(
                   controller: nama,
                   textCapitalization: TextCapitalization.words,
-                  maxLength: 30,
+                  inputFormatters: const [BatasUtf16Formatter(30)],
                   onChanged: (_) => onUbah(),
                   style: const TextStyle(
                     fontSize: 17,

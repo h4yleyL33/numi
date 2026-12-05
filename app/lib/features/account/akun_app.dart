@@ -99,6 +99,7 @@ class _SesiWaliState extends State<_SesiWali> {
   bool _menunggu = false;
   String? _pesan;
   int _generasi = 0;
+  bool _dialogTerbuka = false;
   final _navigator = GlobalKey<NavigatorState>();
   GlobalKey<NavigatorState> _navigatorProfil = GlobalKey<NavigatorState>();
   Timer? _ulangSinkron;
@@ -118,7 +119,9 @@ class _SesiWaliState extends State<_SesiWali> {
     super.initState();
     final cloud = _cloud;
     if (cloud != null) {
-      cloud.kirimKeCloud();
+      if (cloud.cloudAktif) {
+        unawaited(_ulangKirim(cloud, paksaSegarkan: true));
+      }
       _ulangSinkron = Timer.periodic(const Duration(seconds: 30), (_) {
         if (!cloud.cloudAktif) return;
         unawaited(_ulangKirim(cloud));
@@ -126,11 +129,22 @@ class _SesiWaliState extends State<_SesiWali> {
     }
   }
 
-  Future<void> _ulangKirim(LocalProfilRepository repo) async {
+  Future<void> _ulangKirim(
+    LocalProfilRepository repo, {
+    bool paksaSegarkan = false,
+  }) async {
     final sebelum = repo.hasilSinkron;
+    final konflikSebelum = repo.konflik.length;
     final sesudah = await repo.sinkron(tarik: false);
-    if (mounted && _aktif == null && !_menunggu && sebelum != sesudah) {
-      setState(() => _pesan = null);
+    final berubah =
+        sebelum != sesudah || konflikSebelum != repo.konflik.length;
+    if (mounted &&
+        _aktif == null &&
+        !_menunggu &&
+        (berubah || (paksaSegarkan && sesudah != HasilSinkronProfil.lokal))) {
+      setState(() {
+        if (berubah) _pesan = null;
+      });
     }
   }
 
@@ -142,34 +156,40 @@ class _SesiWaliState extends State<_SesiWali> {
 
   Future<void> _aturSinkron(LocalProfilRepository repo) async {
     final dialogContext = _navigatorProfil.currentState?.overlay?.context;
-    if (dialogContext == null || _menunggu) return;
-    final pilihan = await showDialog<bool>(
-      context: dialogContext,
-      builder: (context) => AlertDialog(
-        title: const Text('Sinkronisasi antarperangkat'),
-        content: const Text(
-          'Akun wali ini dapat menyimpan nama panggilan, kelas, jawaban, dan '
-          'progres anak ke Firebase untuk dipakai di perangkat lain. '
-          'Mematikan sinkronisasi di perangkat ini menghentikan pengiriman '
-          'berikutnya. Salinan yang sudah tersimpan tetap tersedia.',
-        ),
-        actions: [
-          if (repo.cloudAktif)
+    if (dialogContext == null || _menunggu || _dialogTerbuka) return;
+    _dialogTerbuka = true;
+    final bool? pilihan;
+    try {
+      pilihan = await showDialog<bool>(
+        context: dialogContext,
+        builder: (context) => AlertDialog(
+          title: const Text('Sinkronisasi antarperangkat'),
+          content: const Text(
+            'Akun wali ini dapat menyimpan nama panggilan, kelas, jawaban, dan '
+            'progres anak ke Firebase untuk dipakai di perangkat lain. '
+            'Mematikan sinkronisasi di perangkat ini menghentikan pengiriman '
+            'berikutnya. Salinan yang sudah tersimpan tetap tersedia.',
+          ),
+          actions: [
+            if (repo.cloudAktif)
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: const Text('Matikan di perangkat ini'),
+              ),
             TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text('Matikan di perangkat ini'),
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Batal'),
             ),
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Batal'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(repo.cloudAktif ? 'Sinkronkan sekarang' : 'Setujui'),
-          ),
-        ],
-      ),
-    );
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(repo.cloudAktif ? 'Sinkronkan sekarang' : 'Setujui'),
+            ),
+          ],
+        ),
+      );
+    } finally {
+      _dialogTerbuka = false;
+    }
     if (!mounted || pilihan == null || _menunggu) return;
     _gantiGenerasi();
     setState(() => _menunggu = true);
@@ -230,40 +250,52 @@ class _SesiWaliState extends State<_SesiWali> {
 
   Future<void> _atasiKonflik(LocalProfilRepository repo) async {
     final contextDialog = _navigatorProfil.currentState?.overlay?.context;
-    if (_menunggu || contextDialog == null || repo.konflik.isEmpty) return;
+    if (_menunggu ||
+        _dialogTerbuka ||
+        contextDialog == null ||
+        !repo.cloudAktif ||
+        repo.konflik.isEmpty) {
+      return;
+    }
+    _dialogTerbuka = true;
     final konflik = repo.konflik.first;
     String ringkas(DataBelajar data) =>
         '${data.siswa!.nama}, kelas ${data.siswa!.kelas}\n'
         '${data.xp} XP · ${data.progresLesson.values.where((l) => l.selesai).length} lesson selesai\n'
         '${data.hasilMastery.length} percobaan mastery';
-    final gunakanCloud = await showDialog<bool>(
-      context: contextDialog,
-      builder: (context) => AlertDialog(
-        title: const Text('Pilih progres yang dipakai'),
-        content: SingleChildScrollView(
-          child: Text(
-            'Perangkat ini:\n${ringkas(konflik.lokal)}\n\n'
-            'Cloud:\n${ringkas(konflik.cloud)}\n\n'
-            'Pilihan ini mengganti progres profil dengan salinan yang dipilih. '
-            'Kedua salinan dicadangkan di perangkat ini sebelum perubahan.',
+    final bool? gunakanCloud;
+    try {
+      gunakanCloud = await showDialog<bool>(
+        context: contextDialog,
+        builder: (context) => AlertDialog(
+          title: const Text('Pilih progres yang dipakai'),
+          content: SingleChildScrollView(
+            child: Text(
+              'Perangkat ini:\n${ringkas(konflik.lokal)}\n\n'
+              'Cloud:\n${ringkas(konflik.cloud)}\n\n'
+              'Pilihan ini mengganti progres profil dengan salinan yang dipilih. '
+              'Kedua salinan dicadangkan di perangkat ini sebelum perubahan.',
+            ),
           ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Batal'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Pakai cloud'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Pakai perangkat ini'),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Batal'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Pakai cloud'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Pakai perangkat ini'),
-          ),
-        ],
-      ),
-    );
+      );
+    } finally {
+      _dialogTerbuka = false;
+    }
     if (!mounted || gunakanCloud == null || _menunggu) return;
     _gantiGenerasi();
     setState(() => _menunggu = true);
@@ -334,7 +366,7 @@ class _SesiWaliState extends State<_SesiWali> {
                   alignment: Alignment.centerRight,
                   child: Wrap(
                     children: [
-                      if (cloud.konflik.isNotEmpty)
+                      if (cloud.cloudAktif && cloud.konflik.isNotEmpty)
                         TextButton.icon(
                           onPressed: () => _atasiKonflik(cloud),
                           icon: const Icon(Icons.compare_arrows),
@@ -392,10 +424,34 @@ class _SesiWaliState extends State<_SesiWali> {
   }
 }
 
-class _BilahWali extends StatelessWidget {
+class _BilahWali extends StatefulWidget {
   const _BilahWali({required this.onKelola, required this.navigator});
   final VoidCallback onKelola;
   final GlobalKey<NavigatorState> navigator;
+
+  @override
+  State<_BilahWali> createState() => _BilahWaliState();
+}
+
+class _BilahWaliState extends State<_BilahWali> {
+  bool _gerbangTerbuka = false;
+
+  Future<void> _bukaGerbang() async {
+    if (_gerbangTerbuka) return;
+    final dialogContext = widget.navigator.currentState?.overlay?.context;
+    if (dialogContext == null) return;
+    _gerbangTerbuka = true;
+    try {
+      if (await bukaGerbangWali(dialogContext) &&
+          mounted &&
+          dialogContext.mounted) {
+        widget.onKelola();
+      }
+    } finally {
+      _gerbangTerbuka = false;
+    }
+  }
+
   @override
   Widget build(BuildContext context) => Material(
     child: SafeArea(
@@ -406,13 +462,7 @@ class _BilahWali extends StatelessWidget {
           icon: const Icon(Icons.family_restroom_rounded),
           label: const Text('Ruang wali'),
           style: TextButton.styleFrom(minimumSize: const Size(120, 48)),
-          onPressed: () async {
-            final dialogContext = navigator.currentState?.overlay?.context;
-            if (dialogContext == null) return;
-            if (await bukaGerbangWali(dialogContext) && dialogContext.mounted) {
-              onKelola();
-            }
-          },
+          onPressed: _bukaGerbang,
         ),
       ),
     ),

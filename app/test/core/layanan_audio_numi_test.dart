@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,6 +19,10 @@ class _FakeBackendAudio implements BackendAudioNumi {
   bool ttsTersedia;
   bool narasiTersedia;
   bool sudahInit = false;
+  int hitungInit = 0;
+  Completer<void>? tundaInit;
+  Completer<void>? tundaBgm;
+  Completer<void>? tundaTts;
   double volumeGlobal = 1.0;
   double volumeBgmTerakhir = 0.5;
   double volumeSfxTerakhir = 1.0;
@@ -29,16 +35,28 @@ class _FakeBackendAudio implements BackendAudioNumi {
   int hitungHentiTts = 0;
   VoidCallback? _onSelesaiNarasi;
   VoidCallback? _onSelesaiTts;
+  VoidCallback? _onInterupsiJeda;
+  VoidCallback? _onInterupsiPulih;
+  VoidCallback? _onAudioNoisy;
 
   void selesaikanNarasi() => _onSelesaiNarasi?.call();
   void selesaikanTts() => _onSelesaiTts?.call();
+  void picuInterupsiJeda() => _onInterupsiJeda?.call();
+  void picuInterupsiPulih() => _onInterupsiPulih?.call();
+  void picuAudioNoisy() => _onAudioNoisy?.call();
 
   @override
   Future<bool> inisialisasi({
     required VoidCallback onInterupsiJeda,
     required VoidCallback onInterupsiDuck,
     required VoidCallback onInterupsiPulih,
+    VoidCallback? onAudioNoisy,
   }) async {
+    hitungInit++;
+    _onInterupsiJeda = onInterupsiJeda;
+    _onInterupsiPulih = onInterupsiPulih;
+    _onAudioNoisy = onAudioNoisy;
+    if (tundaInit != null) await tundaInit!.future;
     sudahInit = true;
     return true;
   }
@@ -60,6 +78,7 @@ class _FakeBackendAudio implements BackendAudioNumi {
 
   @override
   Future<void> putarBgm(String assetPath, {required double volume}) async {
+    if (tundaBgm != null) await tundaBgm!.future;
     bgmAktif = assetPath;
     volumeBgmTerakhir = volume;
     bgmDijeda = false;
@@ -102,6 +121,7 @@ class _FakeBackendAudio implements BackendAudioNumi {
     required double kecepatan,
     required VoidCallback onSelesai,
   }) async {
+    if (tundaTts != null) await tundaTts!.future;
     if (!ttsTersedia) return false;
     ttsDibaca.add(teks);
     volumeSuaraTerakhir = volume;
@@ -319,6 +339,82 @@ void main() {
         ),
         isFalse,
       );
+    });
+
+    test('Bug #4: becomingNoisy menjeda BGM tanpa mematikannya permanen', () async {
+      final fake = _FakeBackendAudio();
+      final layanan = LayananAudioNumi(
+        backend: fake,
+        modeWeb: false,
+        aktifkanLifecycle: false,
+      );
+      addTearDown(layanan.dispose);
+
+      await layanan.muatPreferensi();
+      await layanan.putarBgmWilayah(Wilayah.telukPagi);
+      expect(fake.bgmDijeda, isFalse);
+
+      // Cabut earphone -> BGM terjeda seketika.
+      fake.picuAudioNoisy();
+      expect(fake.bgmDijeda, isTrue);
+
+      // Pindah wilayah atau buka mute lagi -> BGM pulih normal.
+      await layanan.putarBgmWilayah(Wilayah.selatRamai);
+      expect(fake.bgmDijeda, isFalse);
+      expect(fake.bgmAktif, 'assets/audio/bgm/bgm_selat_ramai.ogg');
+    });
+
+    test('Bug #14: mute saat BGM masih memuat mencegah BGM menyala terlambat', () async {
+      final completer = Completer<void>();
+      final fake = _FakeBackendAudio()..tundaBgm = completer;
+      final layanan = LayananAudioNumi(
+        backend: fake,
+        modeWeb: false,
+        aktifkanLifecycle: false,
+      );
+      addTearDown(layanan.dispose);
+
+      await layanan.muatPreferensi();
+      final tugasBgm = layanan.putarBgmWilayah(Wilayah.lautanBintang);
+      await Future<void>.delayed(Duration.zero);
+      // Anak/pengguna langsung mute sebelum file BGM selesai dimuat.
+      await layanan.toggleMuteAnak();
+      completer.complete();
+      await tugasBgm;
+
+      expect(fake.bgmDijeda, isTrue);
+    });
+
+    test('Bug #17: inisialisasi paralel hanya dipanggil sekali & aman saat dispose tengah TTS', () async {
+      final tundaInit = Completer<void>();
+      final tundaTts = Completer<void>();
+      final fake = _FakeBackendAudio(ttsTersedia: true)
+        ..tundaInit = tundaInit
+        ..tundaTts = tundaTts;
+      final layanan = LayananAudioNumi(
+        backend: fake,
+        modeWeb: false,
+        aktifkanLifecycle: false,
+      );
+
+      // Dua pemanggilan paralel sebelum init selesai -> hanya 1 inisialisasi backend.
+      final f1 = layanan.putarBgmWilayah(Wilayah.telukPagi);
+      final f2 = layanan.putarSfx(SfxNumi.jawabanBenar);
+      await Future<void>.delayed(Duration.zero);
+      tundaInit.complete();
+      await Future.wait([f1, f2]);
+      expect(fake.hitungInit, 1);
+
+      await layanan.periksaTtsOffline();
+      // Mulai TTS lalu dispose layanan sebelum TTS selesai dimulai -> tidak crash ValueNotifier.
+      final tugasTts = layanan.bacakanTeks('2 + 3 = 5', fase: Fase.a);
+      await Future<void>.delayed(Duration.zero);
+      layanan.dispose();
+      tundaTts.complete();
+      final ok = await tugasTts;
+      expect(ok, isFalse);
+      // Callback onSelesai yang datang terlambat juga aman.
+      fake.selesaikanTts();
     });
   });
 

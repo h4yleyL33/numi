@@ -19,6 +19,7 @@ import '../domain/diagnostic_engine.dart';
 import '../domain/learning_path_service.dart';
 import '../domain/progress_service.dart';
 import '../domain/skill_map_service.dart';
+import 'preferensi_petualangan_controller.dart';
 
 /// Diisi di main.dart dengan repository yang sudah siap.
 final repositoryProvider = Provider<NumiRepository>(
@@ -137,11 +138,14 @@ class NumiController extends Notifier<DataBelajar> {
 
   Future<SesiMastery> mulaiMastery(String topikId, List<Soal> soal) =>
       _antrekan(() async {
+        final status = state.statusTopik(topikId);
+        if (status == StatusTopik.terkunci ||
+            status == StatusTopik.belumTersedia) {
+          throw StateError('Topik belum terbuka.');
+        }
         final lama = state.sesiMastery[topikId];
         if (lama != null && !lama.selesai) return lama;
-        if (!ref.read(learningPathProvider).siapMastery(topikId, state) ||
-            state.statusTopik(topikId) == StatusTopik.terkunci ||
-            state.statusTopik(topikId) == StatusTopik.belumTersedia) {
+        if (!ref.read(learningPathProvider).siapMastery(topikId, state)) {
           throw StateError('Selesaikan lesson sebelum mulai mastery.');
         }
         final id =
@@ -229,15 +233,17 @@ class NumiController extends Notifier<DataBelajar> {
     Lesson lesson,
     List<Soal> soal,
   ) => _antrekan(() async {
-    final lama = state.sesiLesson[lesson.id];
-    if (lama != null && !lama.selesai) return lama;
     final daftar = lessonUntuk(lesson.topikId);
     final indeks = daftar.indexWhere((l) => l.id == lesson.id);
     final status = state.statusTopik(lesson.topikId);
     if (indeks < 0 ||
         status == StatusTopik.terkunci ||
-        status == StatusTopik.belumTersedia ||
-        (indeks > 0 && !state.lessonSelesai(daftar[indeks - 1].id))) {
+        status == StatusTopik.belumTersedia) {
+      throw StateError('Lesson belum dapat dibuka.');
+    }
+    final lama = state.sesiLesson[lesson.id];
+    if (lama != null && !lama.selesai) return lama;
+    if (indeks > 0 && !state.lessonSelesai(daftar[indeks - 1].id)) {
       throw StateError('Lesson belum dapat dibuka.');
     }
     final waktu = _sekarang;
@@ -564,11 +570,18 @@ class NumiController extends Notifier<DataBelajar> {
   });
 
   Future<void> mulaiUlang() => _antrekan(() async {
+    final profilId = state.siswa?.id ?? '';
     final repo = _repo;
     await repo.hapus();
     if (!ref.mounted) return;
+    if (profilId.isNotEmpty) {
+      await ref.read(preferensiPetualanganRepositoryProvider).reset(profilId);
+    }
+    if (!ref.mounted) return;
     final data = await repo.muat();
-    if (ref.mounted) state = data;
+    if (!ref.mounted) return;
+    state = data;
+    ref.read(resetPreferensiEpochProvider.notifier).naikkan();
   });
 
   BuktiSkill _buatBukti(

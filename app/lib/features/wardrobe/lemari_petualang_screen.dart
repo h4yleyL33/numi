@@ -433,7 +433,7 @@ class _KartuAksesorisPulau extends StatelessWidget {
                 : NumiWarna.kartu.withValues(alpha: 0.65)),
       borderRadius: BorderRadius.circular(18),
       child: InkWell(
-        onTap: terbuka ? onTap : null,
+        onTap: (terbuka || dipakai) ? onTap : null,
         borderRadius: BorderRadius.circular(18),
         child: Container(
           padding: const EdgeInsets.all(10),

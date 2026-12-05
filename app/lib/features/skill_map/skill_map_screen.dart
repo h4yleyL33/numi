@@ -120,8 +120,15 @@ class _SkillMapScreenState extends ConsumerState<SkillMapScreen>
 
   void _mulaiPerayaanJikaAda(PerayaanPetaTertunda? tertunda) {
     if (tertunda == null) return;
+    // Tunggu sampai layar peta benar-benar tampil paling atas (bukan tertutup
+    // oleh layar hasil MasteryScreen) agar SFX tidak bunyi dobel dan animasi
+    // perayaan baru mulai saat anak kembali ke peta.
+    final ruteAktif = ModalRoute.of(context)?.isCurrent ?? true;
+    if (!TickerMode.valuesOf(context).enabled || !ruteAktif) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      final masihAktif = ModalRoute.of(context)?.isCurrent ?? true;
+      if (!TickerMode.valuesOf(context).enabled || !masihAktif) return;
       final diambil = ref.read(perayaanPetaTertundaProvider.notifier).ambil();
       if (diambil == null) return;
       if (MediaQuery.disableAnimationsOf(context)) return;

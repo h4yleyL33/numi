@@ -50,6 +50,7 @@ class _GoogleUser extends Fake implements GoogleSignInAccount {
 
 class _Google extends Fake implements GoogleSignIn {
   int inisialisasi = 0;
+  bool gagalInisialisasiSekali = false;
   bool batal = false;
   bool gagalKeluar = false;
   String? token = 'token-khusus-pengujian';
@@ -61,6 +62,10 @@ class _Google extends Fake implements GoogleSignIn {
     String? hostedDomain,
   }) async {
     inisialisasi++;
+    if (gagalInisialisasiSekali) {
+      gagalInisialisasiSekali = false;
+      throw StateError('Play Services sementara sibuk');
+    }
   }
 
   @override
@@ -142,6 +147,21 @@ void main() {
       await repo.keluar();
       expect(repo.uidAktif, isNull);
       expect(await repo.perubahanAkun.first, isNull);
+    },
+  );
+
+  test(
+    'Bug #19: gagal inisialisasi Google pertama tidak mengunci percobaan login berikutnya',
+    () async {
+      final firebase = _Firebase();
+      final google = _Google()..gagalInisialisasiSekali = true;
+      final repo = FirebaseAkunRepository(firebase, google: google, web: false);
+      await expectLater(repo.masukGoogle(), throwsStateError);
+      expect(google.inisialisasi, 1);
+
+      expect(await repo.masukGoogle(), HasilMasuk.berhasil);
+      expect(google.inisialisasi, 2);
+      expect(repo.uidAktif, 'wali-a');
     },
   );
 }

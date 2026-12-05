@@ -12,6 +12,7 @@ import '../../core/widgets/latar_samudra_hidup.dart';
 import '../../core/widgets/transisi.dart';
 import '../../data/content/daftar_lencana.dart';
 import '../../data/models/badge.dart';
+import '../../data/models/catatan_belajar.dart';
 import '../../data/models/companion_message.dart';
 import '../../state/numi_controller.dart';
 import '../account/gerbang_wali.dart';
@@ -173,27 +174,7 @@ class ProgressScreen extends ConsumerWidget {
               style: TextStyle(color: NumiWarna.tintaPudar),
             ),
             const SizedBox(height: 12),
-            SizedBox(
-              height: 200,
-              child: PageView.builder(
-                controller: PageController(viewportFraction: 0.46),
-                padEnds: false,
-                itemCount: daftarLencana.length,
-                itemBuilder: (context, i) {
-                  final l = daftarLencana[i];
-                  final milik = data.lencana
-                      .where((x) => x.badgeId == l.id)
-                      .firstOrNull;
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 12),
-                    child: KartuLencana(
-                      lencana: l,
-                      diperoleh: milik?.waktuDiperoleh,
-                    ),
-                  );
-                },
-              ),
-            ),
+            _KaroselLencana(lencanaDimiliki: data.lencana),
             const SizedBox(height: 24),
             _TombolGerbangWali(
               onBukaLangsung: () => Navigator.of(context).push(
@@ -750,4 +731,46 @@ class _TombolGerbangWaliState extends State<_TombolGerbangWali>
       ),
     );
   }
+}
+
+class _KaroselLencana extends StatefulWidget {
+  const _KaroselLencana({required this.lencanaDimiliki});
+
+  final List<SiswaLencana> lencanaDimiliki;
+
+  @override
+  State<_KaroselLencana> createState() => _KaroselLencanaState();
+}
+
+class _KaroselLencanaState extends State<_KaroselLencana> {
+  late final PageController _ctrl = PageController(viewportFraction: 0.46);
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    height: 200,
+    child: PageView.builder(
+      controller: _ctrl,
+      padEnds: false,
+      itemCount: daftarLencana.length,
+      itemBuilder: (context, i) {
+        final l = daftarLencana[i];
+        final milik = widget.lencanaDimiliki
+            .where((x) => x.badgeId == l.id)
+            .firstOrNull;
+        return Padding(
+          padding: const EdgeInsets.only(right: 12),
+          child: KartuLencana(
+            lencana: l,
+            diperoleh: milik?.waktuDiperoleh,
+          ),
+        );
+      },
+    ),
+  );
 }

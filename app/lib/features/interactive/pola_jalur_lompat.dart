@@ -163,7 +163,7 @@ class PolaJalurLompat extends StatelessWidget {
             spacing: 5,
             runSpacing: 5,
             children: [
-              for (final v in angka.take(8))
+              for (final v in angka)
                 AnimatedContainer(
                   duration: const Duration(milliseconds: 300),
                   padding: const EdgeInsets.symmetric(

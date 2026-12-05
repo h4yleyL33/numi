@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/batas_utf16_formatter.dart';
 import '../../data/models/siswa.dart';
 import '../../data/repositories/profil_repository.dart';
 import '../../core/widgets/tombol_numi.dart';
@@ -200,8 +201,11 @@ class _FormProfilState extends State<_FormProfil> {
             children: [
               TextField(
                 controller: _nama,
-                maxLength: 30,
-                decoration: const InputDecoration(labelText: 'Nama panggilan'),
+                inputFormatters: const [BatasUtf16Formatter(30)],
+                decoration: InputDecoration(
+                  labelText: 'Nama panggilan',
+                  counterText: '${_nama.text.length}/30',
+                ),
                 onChanged: (_) => setState(() {}),
               ),
               const SizedBox(height: 16),

@@ -55,6 +55,10 @@ class LocalProfilRepository implements ProfilRepository {
     if (!await _prefs.setBool(_kunciIzinCloud, aktif)) {
       throw StateError('Izin sinkronisasi belum tersimpan.');
     }
+    if (!aktif) {
+      _konflik.clear();
+      hasilSinkron = HasilSinkronProfil.lokal;
+    }
   }
 
   void kirimKeCloud() {

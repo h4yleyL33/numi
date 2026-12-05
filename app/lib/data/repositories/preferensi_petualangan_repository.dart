@@ -71,6 +71,7 @@ class PreferensiPetualangan {
 abstract class PreferensiPetualanganRepository {
   Future<PreferensiPetualangan> muat(String profilId);
   Future<void> simpan(String profilId, PreferensiPetualangan pref);
+  Future<void> reset(String profilId);
 }
 
 /// Implementasi produksi memakai store Sembast lokal **`preferensi-petualangan`**
@@ -155,6 +156,21 @@ class LocalPreferensiPetualanganRepository
       }
     }
   }
+
+  @override
+  Future<void> reset(String profilId) async {
+    if (profilId.isEmpty) return;
+    try {
+      final db = await _db();
+      if (db != null) {
+        await _store.record(profilId).delete(db);
+      }
+    } catch (_) {}
+    try {
+      final p = prefs ?? await SharedPreferences.getInstance();
+      await p.remove(_kunciPrefs(profilId));
+    } catch (_) {}
+  }
 }
 
 /// Implementasi memori untuk unit & widget test.
@@ -169,5 +185,10 @@ class MemoriPreferensiPetualanganRepository
   @override
   Future<void> simpan(String profilId, PreferensiPetualangan pref) async {
     _data[profilId] = pref;
+  }
+
+  @override
+  Future<void> reset(String profilId) async {
+    _data.remove(profilId);
   }
 }

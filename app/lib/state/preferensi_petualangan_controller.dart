@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/models/data_belajar.dart';
 import '../data/repositories/preferensi_petualangan_repository.dart';
 import '../domain/katalog_lemari_petualang.dart';
 import '../features/mascot/numi_mascot_contract.dart';
@@ -14,6 +15,19 @@ final preferensiPetualanganRepositoryProvider =
     Provider<PreferensiPetualanganRepository>(
       (ref) => MemoriPreferensiPetualanganRepository(),
     );
+
+/// Sinyal satu arah (tanpa siklus provider) yang dinaikkan ketika profil
+/// anak direset dari Ruang Orang Tua agar [PreferensiPetualanganController]
+/// ikut membangun ulang state bersih.
+class _ResetPreferensiEpoch extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void naikkan() => state = state + 1;
+}
+
+final resetPreferensiEpochProvider =
+    NotifierProvider<_ResetPreferensiEpoch, int>(_ResetPreferensiEpoch.new);
 
 final preferensiPetualanganProvider =
     NotifierProvider<PreferensiPetualanganController, PreferensiPetualangan>(
@@ -36,6 +50,7 @@ class PreferensiPetualanganController extends Notifier<PreferensiPetualangan> {
 
   @override
   PreferensiPetualangan build() {
+    ref.watch(resetPreferensiEpochProvider);
     final profilId =
         ref.watch(numiControllerProvider.select((d) => d.siswa?.id)) ?? '';
     _profilAktifId = profilId;
@@ -50,12 +65,48 @@ class PreferensiPetualanganController extends Notifier<PreferensiPetualangan> {
               _profilAktifId != profilId) {
             return;
           }
-          state = pref;
+          final bersih = _bersihkanTerhadapProgres(
+            pref,
+            ref.read(numiControllerProvider),
+          );
+          state = bersih;
+          if (bersih != pref) {
+            await _repo.simpan(profilId, bersih);
+          }
         }),
       );
     }
     return const PreferensiPetualangan();
   }
+
+  PreferensiPetualangan _bersihkanTerhadapProgres(
+    PreferensiPetualangan pref,
+    DataBelajar data,
+  ) {
+    final terbuka = KatalogLemariPetualang.hitungKoleksiTerbuka(data);
+    var lemari = pref.lemari;
+    final idSet = KatalogLemariPetualang.idSetUntukTema(lemari.tema);
+    if (!terbuka.contains(idSet)) {
+      lemari = lemari.copyWith(tema: TemaPakaian.telukPagi);
+    }
+    final pin = lemari.aksesorisPulauId;
+    if (pin != null && !terbuka.contains(pin)) {
+      lemari = lemari.copyWith(hapusAksesorisPulau: true);
+    }
+    if (lemari == pref.lemari) return pref;
+    return pref.copyWith(lemari: lemari);
+  }
+
+  /// Mereset seluruh preferensi kosmetik & status intro pulau untuk profil aktif
+  /// (dipanggil ketika progres profil dihapus dari Ruang Orang Tua).
+  Future<void> resetProfil() => _antrekan(() async {
+    if (!ref.mounted) return;
+    state = const PreferensiPetualangan();
+    final id = _profilAktifId;
+    if (id.isNotEmpty) {
+      await _repo.reset(id);
+    }
+  });
 
   Future<void> _ubah(
     PreferensiPetualangan Function(PreferensiPetualangan saatIni) transform,

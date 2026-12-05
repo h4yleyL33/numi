@@ -85,9 +85,14 @@ class KotakKosong extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
-      constraints: BoxConstraints(minWidth: ukuran * 1.5),
-      height: ukuran * 1.45,
-      padding: EdgeInsets.symmetric(horizontal: ukuran * 0.2),
+      constraints: BoxConstraints(
+        minWidth: ukuran * 1.5,
+        minHeight: ukuran * 1.55,
+      ),
+      padding: EdgeInsets.symmetric(
+        horizontal: ukuran * 0.22,
+        vertical: ukuran * 0.14,
+      ),
       decoration: BoxDecoration(
         color: sorot ? NumiWarna.cahayaMuda : (isi == null ? Colors.white : NumiWarna.cahayaMuda.withValues(alpha: 0.5)),
         borderRadius: BorderRadius.circular(ukuran * 0.3),

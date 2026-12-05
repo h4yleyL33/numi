@@ -1383,7 +1383,10 @@ class GeneratorSoal {
     final d = _acak(2, 8);
     final a = _acak(1, b - 1);
     final c = _acak(1, d - 1);
-    final tanda = _tanda(a * d, c * b);
+    final penyebutSama = _kpk(b, d);
+    final pA = a * (penyebutSama ~/ b);
+    final pB = c * (penyebutSama ~/ d);
+    final tanda = _tanda(pA, pB);
     return Soal(
       id: 'T09-banding-$a-$b-$c-$d',
       topikId: 'T09',
@@ -1394,13 +1397,14 @@ class GeneratorSoal {
       pilihan: const ['<', '=', '>'],
       jawabanBenar: tanda,
       penjelasan:
-          'Samakan penyebutnya: ${a * d}/${b * d} dan ${c * b}/${b * d}. '
+          'Samakan penyebutnya: $pA/$penyebutSama dan $pB/$penyebutSama. '
           'Jadi $a/$b ${_kataBanding(tanda)} $c/$d.',
       penjelasanInteraktif: PenjelasanInteraktifSpec(
         judulRingkas: '$a/$b $tanda $c/$d',
         langkah: [
           LangkahPenjelasan(
-            teksPendek: 'Samakan kedua pita ke penyebut ${b * d}, lalu bandingkan panjangnya.',
+            teksPendek:
+                'Samakan kedua pita ke penyebut $penyebutSama, lalu bandingkan panjangnya.',
             labelAksi: 'Samakan penyebut',
             spec: SpecPapanPecahan(
               mode: ModePapanPecahan.samakanLaluBanding,
@@ -1409,7 +1413,7 @@ class GeneratorSoal {
               pembilangB: c,
               penyebutB: d,
               tandaBanding: tanda,
-              simbolAkhir: '${a * d}/${b * d} $tanda ${c * b}/${b * d}',
+              simbolAkhir: '$pA/$penyebutSama $tanda $pB/$penyebutSama',
             ),
           ),
         ],

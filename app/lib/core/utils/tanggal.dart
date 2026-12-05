@@ -13,9 +13,9 @@ DateTime dariKunciTanggal(String kunci) {
 }
 
 int selisihHari(DateTime dari, DateTime ke) {
-  final a = DateTime(dari.year, dari.month, dari.day);
-  final b = DateTime(ke.year, ke.month, ke.day);
-  return b.difference(a).inHours ~/ 24;
+  final a = DateTime.utc(dari.year, dari.month, dari.day);
+  final b = DateTime.utc(ke.year, ke.month, ke.day);
+  return b.difference(a).inDays;
 }
 
 /// 12500 menjadi "12.500", mengikuti penulisan angka di buku pelajaran SD.

@@ -36,7 +36,16 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
     } else {
       tujuan = const HomeShell();
     }
-    Navigator.of(context).pushReplacement(transisiPudar(tujuan));
+    final nav = Navigator.of(context);
+    final routeIni = ModalRoute.of(context);
+    if (routeIni != null && !routeIni.isCurrent && routeIni.isActive) {
+      // Bila dialog (mis. Gerbang Wali) terbuka di atas SplashScreen, ganti
+      // route SplashScreen di bawahnya agar dialog tidak tertimpa dan tombol
+      // Back tidak pernah kembali ke SplashScreen yang membeku.
+      nav.replace(oldRoute: routeIni, newRoute: transisiPudar(tujuan));
+    } else {
+      nav.pushReplacement(transisiPudar(tujuan));
+    }
   }
 
   @override

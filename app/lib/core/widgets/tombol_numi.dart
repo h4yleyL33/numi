@@ -97,16 +97,15 @@ class _TombolNumiState extends State<TombolNumi> {
       button: true,
       enabled: aktif,
       label: widget.label,
+      onTap: aktif ? widget.onTap : null,
       child: GestureDetector(
+        excludeFromSemantics: true,
+        onTap: aktif ? widget.onTap : null,
         onTapDown: aktif ? (_) => setState(() => _ditekan = true) : null,
         onTapCancel: () => setState(() => _ditekan = false),
-        onTapUp: aktif
-            ? (_) {
-                setState(() => _ditekan = false);
-                widget.onTap!();
-              }
-            : null,
-        child: SizedBox(
+        onTapUp: aktif ? (_) => setState(() => _ditekan = false) : null,
+        child: ExcludeSemantics(
+          child: SizedBox(
           width: widget.lebar,
           height: widget.tinggi + _tebal,
           child: Stack(
@@ -161,6 +160,7 @@ class _TombolNumiState extends State<TombolNumi> {
               ),
             ],
           ),
+        ),
         ),
       ),
     );

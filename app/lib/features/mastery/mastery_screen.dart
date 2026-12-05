@@ -124,6 +124,7 @@ class _MasteryScreenState extends ConsumerState<MasteryScreen> {
           .finalisasiMastery(widget.topik.id, _sesi!.id);
       if (!mounted) return;
       final sesudah = ref.read(numiControllerProvider);
+      final sesiTerbaru = sesudah.sesiMastery[widget.topik.id];
       if (r.lulus) {
         unawaited(
           ref.read(layananAudioProvider).putarSfx(SfxNumi.mercusuarNyala),
@@ -146,6 +147,7 @@ class _MasteryScreenState extends ConsumerState<MasteryScreen> {
             );
       }
       setState(() {
+        if (sesiTerbaru != null) _sesi = sesiTerbaru;
         _ringkasan = r;
         _hadiahLemariBaru = KatalogLemariPetualang.hadiahBaruDariPerubahan(
           sebelum,

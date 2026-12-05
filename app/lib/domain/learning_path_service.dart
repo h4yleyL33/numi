@@ -47,6 +47,12 @@ class LearningPathService {
     return DateTime(waktu.year, waktu.month, waktu.day + 5);
   }
 
+  bool _terbukaUntukBelajar(DataBelajar data, String topikId) {
+    final status = data.statusTopik(topikId);
+    return status != StatusTopik.terkunci &&
+        status != StatusTopik.belumTersedia;
+  }
+
   /// Prioritas target `MAIN`:
   /// 1. Lanjutkan `sesiLesson` / `sesiMastery` yang belum selesai.
   /// 2. `Pulau` berstatus `perluLatihan` ber-urutan terendah.
@@ -57,9 +63,9 @@ class LearningPathService {
     final urut = [...topik]..sort((a, b) => a.urutan.compareTo(b.urutan));
     if (urut.isEmpty) return null;
 
-    // 1a. Lanjutkan lesson tertunda.
+    // 1a. Lanjutkan lesson tertunda (hanya bila pulau masih terbuka).
     final lessonTertunda = data.sesiLesson.values
-        .where((s) => !s.selesai)
+        .where((s) => !s.selesai && _terbukaUntukBelajar(data, s.topikId))
         .firstOrNull;
     if (lessonTertunda != null) {
       final lesson = lessonUntuk(lessonTertunda.topikId)
@@ -78,9 +84,9 @@ class LearningPathService {
       }
     }
 
-    // 1b. Lanjutkan mastery tertunda.
+    // 1b. Lanjutkan mastery tertunda (hanya bila pulau masih terbuka).
     final tertunda = data.sesiMastery.values
-        .where((s) => !s.selesai)
+        .where((s) => !s.selesai && _terbukaUntukBelajar(data, s.topikId))
         .firstOrNull;
     if (tertunda != null) {
       final t = urut.where((x) => x.id == tertunda.topikId).firstOrNull;
@@ -142,7 +148,13 @@ class LearningPathService {
       (t) => data.statusTopik(t.id) == StatusTopik.mastered,
     );
     if (semuaMastered) {
-      final rotasi = data.hasilMastery.length % urut.length;
+      final totalUlang =
+          data.hasilMastery.length +
+          data.progresLesson.values.fold<int>(
+            0,
+            (total, p) => total + p.jumlahPercobaan,
+          );
+      final rotasi = totalUlang % urut.length;
       final t = urut[rotasi];
       final daftar = lessonUntuk(t.id);
       return Rekomendasi(

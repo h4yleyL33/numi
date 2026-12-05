@@ -34,9 +34,13 @@ class FirebaseAkunRepository implements AkunRepository {
         );
       } else {
         const clientId = String.fromEnvironment('NUMI_GOOGLE_SERVER_CLIENT_ID');
-        await (_inisialisasiGoogle ??= _google.initialize(
-          serverClientId: clientId.isEmpty ? null : clientId,
-        ));
+        final inisialisasi = _inisialisasiGoogle ??= _google
+            .initialize(serverClientId: clientId.isEmpty ? null : clientId)
+            .catchError((Object err, StackTrace st) {
+              _inisialisasiGoogle = null;
+              Error.throwWithStackTrace(err, st);
+            });
+        await inisialisasi;
         final user = await _google.authenticate();
         final token = user.authentication.idToken;
         if (token == null || token.isEmpty) {
