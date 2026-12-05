@@ -1,15 +1,15 @@
 # Unduh dan pasang Numi di HP Android
 
-Rilis: **Numi 0.1.0 QA Android**, tag `v0.1.0-qa.20261119`.
+Rilis terbaru: **Numi 0.2.0 QA Android**, tag `v0.2.0-qa.20261205`.
 
-[Buka halaman Release](https://github.com/h4yleyL33/numi/releases/tag/v0.1.0-qa.20261119)
+[Buka halaman Release terbaru (`v0.2.0-qa.20261205`)](https://github.com/h4yleyL33/numi/releases/tag/v0.2.0-qa.20261205) · [Arsip prarilis lama (`v0.1.0-qa.20261119`)](https://github.com/h4yleyL33/numi/releases/tag/v0.1.0-qa.20261119)
 
 ## Mengunduh APK
 
 1. Buka tautan Release di Chrome pada HP.
 2. Masuk ke akun GitHub yang memiliki akses ke repositori `h4yleyL33/numi`. Repositori ini privat; jika muncul 404, pastikan akun yang dipakai memiliki akses.
 3. Buka bagian **Assets**.
-4. Ketuk **numi-0.1.0-qa-20261119.apk** dan tunggu unduhan selesai. Ukurannya sekitar **205 MB**. Berkas Source code ZIP/TAR bukan aplikasi yang dapat dipasang di Android.
+4. Ketuk **numi-0.2.0-qa-20261205.apk** dan tunggu unduhan selesai. Ukurannya sekitar **69,2 MB** (`72.544.390` byte, jauh lebih ringan dibanding prarilis lama 205 MB karena kompilasi AOT `--release` dan tree-shaking ikon 99,7%). Berkas Source code ZIP/TAR bukan aplikasi yang dapat dipasang di Android.
 
 ## Memasang dan membuka
 
@@ -35,12 +35,13 @@ Setelah penyelesaian seluruh tiket Peta 1 (13/13), Peta 2 (6/6), perbaikan kontr
    - Ukuran: `96.610.038` byte (`92,1 MB`, kompilasi AOT 60 fps)
    - SHA-256: `78ab85693cba5571462ab17c4d5810a410459b80f4fe45150228d17a5bbbaaa8`
    - Langsung membuka aplikasi penuh secara offline di Android 8.0/API 26+ tanpa memerlukan `google-services.json` atau login Google.
-2. **APK Release lokal:**
-   - Perintah: `flutter build apk --release --no-pub`
-   - Berkas lokal: `app/build/app/outputs/flutter-apk/app-release.apk`
-   - Ukuran: `72.541.122` byte (`69,2 MB`)
-   - SHA-256: `8d2bf23e54b64e9138a2468e9ccdc78203cb0bcf15b45d2b0c89c0ce7bbfeb69`
-   - Catatan: build release tetap memberlakukan autentikasi Firebase Auth wajib (`!demo || kReleaseMode`) dan menggunakan `signingConfigs.getByName("debug")` tanpa `android/app/google-services.json` lokal. Untuk distribusi resmi di GitHub Releases dengan login Google & Firestore aktif, tambahkan SHA-1/SHA-256 mesin build ke Firebase Console (`numi-imun` → `id.ac.unpad.numi.numi`) lalu tempatkan berkas `google-services.json` terbaru sebelum membangun ulang.
+2. **APK Release QA Resmi (`v0.2.0-qa.20261205` — Login Google & Firestore `numi-imun` aktif):**
+   - Perintah: `flutter build apk --release --no-pub` *(dengan `app/android/app/google-services.json` proyek `numi-imun` lokal & sidik jari SHA-1 `d8:9d:b5:...` + SHA-256 `e9:61:ed:...` terdaftar pada Firebase Console `Numi Android`)*
+   - Berkas lokal: `app/build/app/outputs/flutter-apk/numi-0.2.0-qa-20261205.apk` (salinan identik `app-release.apk`)
+   - Ukuran: `72.544.390` byte (`69,18 MB`, kompilasi AOT release, tree-shaking ikon 99,7%)
+   - SHA-256: `5be0f22cc65160c95f9c5ec6b24c848b80b90eb3a8aa01b48f260d4cf138e397`
+   - Verifikasi APK (`aapt2` + `apksigner`): `project_id = numi-imun`, `google_app_id = 1:262282560966:android:45eaa8dfe92a15af4cdec7`, dan `default_web_client_id` OAuth Google terverifikasi tertanam di dalam APK; penandatanganan debug valid (`SHA-1: d8:9d:b5:ea:fe:06:55:0a:66:fb:46:a1:77:fa:bd:97:82:86:ca:98`).
+   - Catatan upgrade: karena sertifikat debug mesin build baru berbeda dari `v0.1.0-qa.20261119`, pengguna yang masih memasang versi lama perlu **menghapus (uninstall) versi lama terlebih dahulu** (pastikan progres sudah disinkronkan ke cloud bila ingin dipertahankan) sebelum memasang `numi-0.2.0-qa-20261205.apk`.
 3. **Web Release dengan Firebase `numi-imun`:**
    - Perintah: `flutter build web --release --no-pub --dart-define-from-file=firebase-web.local.json`
    - Status: lulus (`exit 0`, 61,1 detik, tree-shaking ikon 99,3%; `firebase-web.local.json` gitignored).

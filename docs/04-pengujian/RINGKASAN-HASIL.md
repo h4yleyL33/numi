@@ -11,7 +11,7 @@ Pembaruan final 5 Desember 2026: seluruh 38 berkas pengujian Flutter (**197 kasu
 | Probe proses CLI Dart VM | `dart run tool/verifikasi_checkpoint_proses.dart` | Exit 0 (**3/3 LULUS**: `diagnostic`, `lesson`, `mastery` — writer dihentikan tanpa `close()`, snapshot, respons pertama, posisi, versi, dan urutan pulih identik) |
 | Build Web Release (Demo & Firebase `numi-imun`) | `flutter build web --release --no-pub --dart-define-from-file=firebase-web.local.json` | Exit 0 (`√ Built build\web` dalam 61,1 detik, tree-shake ikon 99,3%; mode demo lokal + live Chrome E2E `0` console error) |
 | Build APK Demo UAS Offline (AOT) | `flutter build apk --profile --no-pub --dart-define=NUMI_LOCAL_DEMO=true` | Exit 0 (`app-profile.apk`, `96.610.038` byte / `92,1 MB`, SHA-256 `78ab85693cba5571462ab17c4d5810a410459b80f4fe45150228d17a5bbbaaa8`) |
-| Build APK Release lokal | `flutter build apk --release --no-pub` | Exit 0 (`app-release.apk`, `72.541.122` byte / `69,2 MB`, SHA-256 `8d2bf23e54b64e9138a2468e9ccdc78203cb0bcf15b45d2b0c89c0ce7bbfeb69`, signing debug, tanpa `google-services.json` lokal) |
+| Build APK Release QA (`v0.2.0-qa.20261205`) | `flutter build apk --release --no-pub` (dengan `google-services.json` `numi-imun`) | Exit 0 (`numi-0.2.0-qa-20261205.apk` / `app-release.apk`, `72.544.390` byte / `69,18 MB`, SHA-256 `5be0f22cc65160c95f9c5ec6b24c848b80b90eb3a8aa01b48f260d4cf138e397`, `default_web_client_id` & `apksigner` SHA-1 `d8:9d:b5:...` terverifikasi dan terdaftar di Firebase `numi-imun`) |
 
 ---
 
